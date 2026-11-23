@@ -1,6 +1,6 @@
 # AI-Based Knowledge Retrieval Platform
 
-An AI-based knowledge retrieval platform that allows users to upload documents, process their content, generate semantic embeddings and retrieve relevant information using natural language queries. Milestone 2.1 adds deterministic query understanding before retrieval.
+An AI-based knowledge retrieval platform that allows users to upload documents, process their content, generate semantic embeddings and retrieve relevant information using natural language queries. Milestone 2.1 adds deterministic query understanding, and Milestone 2.2 adds a modular Retrieval Agent.
 
 ## 1. Current Features
 
@@ -14,6 +14,9 @@ An AI-based knowledge retrieval platform that allows users to upload documents, 
 - Configure chunk size, overlap and the number of retrieved results.
 - Classify clear queries as factual, procedural or comparative before retrieval.
 - Flag ambiguous queries for a future clarification workflow, with an explainable routing decision and confidence score.
+- Route clear queries through the Retrieval Agent, which applies configurable Top-K and relevance-score filtering.
+- Return structured retrieval results with source, chunk ID, cosine distance, relevance score and available metadata.
+- Deduplicate exact retrieved text and replace previous chunks when a source file is re-ingested.
 
 ## 2. Technology Stack
 
@@ -38,8 +41,8 @@ An AI-based knowledge retrieval platform that allows users to upload documents, 
 5. **Embedding Generation:** Sentence Transformers converts each chunk into a numerical embedding.
 6. **Storage:** Document chunks, source information and serialized embeddings are stored in SQLite.
 7. **Query Understanding:** A deterministic standard-library classifier identifies factual, procedural, comparative or ambiguous intent. It returns an explainable confidence score and routing decision.
-8. **Semantic Retrieval:** Clear queries are converted into embeddings and compared with stored document embeddings using cosine similarity. Ambiguous queries are flagged for clarification and are not retrieved until refined.
-9. **Result Display:** The application displays the query-understanding decision and, when retrieval is routed, the most relevant passages, source filenames and similarity distances.
+8. **Retrieval Agent:** Clear queries are passed to a modular agent that reuses semantic search, removes exact duplicate chunks, converts cosine distance to a relevance score (`1 - distance`), applies the configured threshold and selects Top-K results. Ambiguous queries are not retrieved until refined.
+9. **Result Display:** The application displays query classification, relevance score, cosine distance, chunk ID and genuinely available metadata for each retrieved passage.
 
 ## 4. Installation and Setup
 
@@ -122,12 +125,12 @@ The SQLite database is generated locally when the application runs and is exclud
 
 ## 6. Current Implementation Limitations
 
-This repository contains the initial document ingestion and semantic retrieval implementation.
+This repository contains document ingestion, deterministic query understanding and thresholded semantic retrieval.
 
 The following capabilities are planned for subsequent development:
 
 - LLM-based response generation using Gemini or another suitable language model.
-- Multi-agent orchestration beyond the implemented Query Understanding Agent.
+- Multi-agent orchestration beyond the implemented Query Understanding and Retrieval Agents.
 - Interactive query clarification; M2.1 currently flags ambiguous queries only.
 - Conversation memory.
 - Source citation generation in natural-language responses.

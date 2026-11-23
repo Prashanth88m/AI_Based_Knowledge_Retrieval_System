@@ -1,9 +1,9 @@
 import streamlit as st
 
 from src.document_loader import extract_text
-from src.query_understanding import understand_query
+from src.retrieval_agent import retrieve
 from src.text_chunker import split_text
-from src.vector_store import add_chunks, search_chunks
+from src.vector_store import add_chunks
 
 st.set_page_config(page_title="Knowledge Retrieval Platform", page_icon="📚", layout="wide")
 st.title("AI-Based Knowledge Retrieval Platform")
@@ -53,10 +53,23 @@ with st.sidebar:
 st.subheader("Ask your knowledge base")
 query = st.text_input("Enter a question about your uploaded documents")
 top_k = st.slider("Number of passages to retrieve", min_value=1, max_value=5, value=3)
+min_relevance_score = st.slider(
+    "Minimum relevance score",
+    min_value=0.0,
+    max_value=1.0,
+    value=0.30,
+    step=0.05,
+    help="Results use 1 - cosine distance, so higher scores are more relevant.",
+)
 
 if st.button("Search knowledge base", disabled=not query.strip()):
     try:
-        query_result = understand_query(query.strip())
+        retrieval_response = retrieve(
+            query.strip(),
+            top_k=top_k,
+            min_relevance_score=min_relevance_score,
+        )
+        query_result = retrieval_response.query_understanding
         with st.expander("Query understanding", expanded=False):
             st.write(f"Query type: {query_result.query_type}")
             st.write(f"Classification confidence: {query_result.classification_confidence:.0%}")
@@ -68,15 +81,33 @@ if st.button("Search knowledge base", disabled=not query.strip()):
                 "This query needs clarification before retrieval. "
                 "Clarification interaction will be added in a future milestone."
             )
-        else:
-            results = search_chunks(query_result.original_query.strip(), top_k)
-
-        if not query_result.requires_clarification and not results:
+        elif retrieval_response.status == "empty_knowledge_base":
             st.warning("No indexed passages were found. Upload and ingest documents first.")
-        elif not query_result.requires_clarification:
-            for rank, item in enumerate(results, start=1):
-                with st.expander(f"Result {rank} · {item['source']} · distance: {item['distance']:.4f}", expanded=(rank == 1)):
-                    st.write(item["text"])
+        elif retrieval_response.status == "no_relevant_results":
+            st.warning(
+                "No passages met the configured relevance threshold "
+                f"({min_relevance_score:.0%})."
+            )
+        else:
+            for rank, item in enumerate(retrieval_response.results, start=1):
+                with st.expander(
+                    f"Result {rank} · {item.source_document} · relevance: {item.relevance_score:.0%}",
+                    expanded=(rank == 1),
+                ):
+                    st.write(item.retrieved_text)
+                    st.caption(
+                        f"Chunk ID: {item.chunk_id} | Cosine distance: {item.cosine_distance:.4f}"
+                    )
+                    if item.chunk_index is not None:
+                        st.caption(f"Chunk index: {item.chunk_index}")
+                    if item.page is not None:
+                        st.caption(f"Page: {item.page}")
+                    if item.section is not None:
+                        st.caption(f"Section: {item.section}")
+                    if item.duplicate_count > 1:
+                        st.caption(
+                            f"Collapsed {item.duplicate_count} identical indexed chunks into this result."
+                        )
     except Exception as exc:
         st.error(f"Search failed: {exc}")
 

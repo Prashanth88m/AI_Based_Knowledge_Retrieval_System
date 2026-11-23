@@ -193,15 +193,36 @@ M2.1 result schema:
 
 ### 5.2 Retrieval Agent
 
-This agent is responsible for finding relevant information from the knowledge base.
+M2.2 implements this agent as the component immediately after Query Understanding. It reuses the existing Sentence Transformer, SQLite storage and cosine-distance search implementation rather than introducing a second retrieval pipeline.
 
 Responsibilities:
 
-- Convert the user's query into an embedding.
-- Perform semantic similarity search.
-- Retrieve relevant document chunks.
-- Return source information and similarity scores.
-- Provide the retrieved content to the response generation stage.
+- Receive the Query Understanding routing outcome and skip search when clarification is required.
+- Retrieve all candidate chunks through the existing semantic search function, then select configurable Top-K results.
+- Convert lower-is-better cosine distance to a higher-is-better relevance score using `max(0, min(1, 1 - distance))`.
+- Filter results below a configurable minimum relevance score.
+- Detect exact duplicate chunk text, retain the closest match, and report its duplicate count.
+- Return the original query, source document, chunk ID, text, cosine distance, relevance score and only genuinely available page or section metadata.
+- Return explicit empty-knowledge-base and no-relevant-results outcomes.
+
+Repeated upload was identified as the source of prior duplicate results: each ingestion generated new UUID rows for the same source and chunk index. No database-schema migration was needed. Re-ingestion now replaces existing chunks for that source, while the Retrieval Agent also deduplicates legacy duplicate rows at query time.
+
+M2.2 retrieval result schema:
+
+```json
+{
+  "original_query": "What is the CIA triad?",
+  "source_document": "Cybersecurity Fundamentals.docx",
+  "chunk_id": "stored-chunk-uuid",
+  "retrieved_text": "The CIA Triad consists of...",
+  "cosine_distance": 0.12,
+  "relevance_score": 0.88,
+  "chunk_index": 2,
+  "duplicate_count": 1
+}
+```
+
+`page` and `section` fields are omitted when the ingested data does not provide them. The current SQLite schema stores a chunk index but does not store document page or section information.
 
 ### 5.3 Response Generation Agent
 
@@ -254,7 +275,7 @@ It acts as the central controller of the query resolution process. It is not con
 3. The Query Understanding Agent analyses the question.
 4. The Query Understanding Agent returns an explicit routing decision.
 5. If the question is unclear, it is flagged for the future Clarification Agent.
-6. Once the query is sufficiently clear, the existing Retrieval Agent searches the knowledge base.
+6. Once the query is sufficiently clear, the implemented Retrieval Agent searches the knowledge base, filters low-relevance passages and returns structured results.
 7. Retrieved passages and source information are passed to the Response Generation Agent.
 8. The Response Generation Agent prepares a grounded response using the retrieved information.
 9. The response and available source references are passed to the response interface.
@@ -480,7 +501,7 @@ The following decisions and limitations have been identified:
 4. **Custom cosine similarity:** Used to rank retrieved chunks based on their semantic similarity to the query.
 5. **Character-based chunking:** Used as a straightforward initial strategy with configurable chunk size and overlap.
 6. **No LLM response generation:** The current application retrieves relevant passages but does not generate complete AI-based answers.
-7. **No implemented agents:** The five-agent architecture is currently a design proposal.
+7. **Partially implemented agent layer:** Query Understanding and Retrieval are implemented; clarification, response generation and memory remain planned.
 8. **No conversation memory:** Follow-up context management has not yet been developed.
 9. **No voice interaction:** Web Speech API integration remains a planned feature.
 10. **Limited retrieval evaluation:** The current evaluation uses a small sample knowledge base and a limited set of manually prepared queries.

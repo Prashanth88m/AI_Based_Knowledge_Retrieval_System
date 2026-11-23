@@ -65,6 +65,13 @@ def add_chunks(chunks: list[str], source_name: str) -> None:
         ))
 
     with _get_connection() as connection:
+        # Re-ingesting a file replaces its previous indexed version. The original
+        # schema has no source/chunk uniqueness constraint, so without this step a
+        # repeated upload creates duplicate UUID records and duplicate search hits.
+        connection.execute(
+            "DELETE FROM knowledge_chunks WHERE source = ?",
+            (source_name,),
+        )
         connection.executemany("""
             INSERT INTO knowledge_chunks
             (id, source, chunk_index, content, embedding)
@@ -72,10 +79,15 @@ def add_chunks(chunks: list[str], source_name: str) -> None:
         """, records)
 
 
-def search_chunks(query: str, top_k: int = 3) -> list[dict]:
+def search_chunks(query: str, top_k: int | None = 3) -> list[dict]:
+    """Return chunks in ascending cosine-distance order.
+
+    ``top_k=None`` is used by the Retrieval Agent so it can deduplicate and apply
+    its relevance threshold before selecting its own requested number of results.
+    """
     with _get_connection() as connection:
         rows = connection.execute("""
-            SELECT content, source, embedding
+            SELECT id, content, source, chunk_index, embedding
             FROM knowledge_chunks
         """).fetchall()
 
@@ -89,7 +101,7 @@ def search_chunks(query: str, top_k: int = 3) -> list[dict]:
 
     results = []
 
-    for content, source, stored_embedding in rows:
+    for chunk_id, content, source, chunk_index, stored_embedding in rows:
         embedding = json.loads(stored_embedding)
 
         dot_product = math.fsum(
@@ -102,11 +114,16 @@ def search_chunks(query: str, top_k: int = 3) -> list[dict]:
         similarity = dot_product / (norm_a * norm_b) if norm_a and norm_b else 0.0
 
         results.append({
+            "chunk_id": chunk_id,
             "text": content,
             "source": source or "Unknown",
+            "chunk_index": chunk_index,
             "distance": float(1.0 - similarity)
         })
 
     results.sort(key=lambda item: item["distance"])
+
+    if top_k is None:
+        return results
 
     return results[:max(0, top_k)]
