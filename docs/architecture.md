@@ -160,19 +160,36 @@ flowchart TD
 
 The query resolution workflow handles questions submitted by users.
 
-The proposed workflow uses five specialised agents coordinated by a Multi-Agent Orchestrator.
+The target workflow uses five specialised agents coordinated by a Multi-Agent Orchestrator. M2.1 implements the Query Understanding Agent as a deterministic pre-retrieval component; the remaining agents are planned.
 
 ### 5.1 Query Understanding Agent
 
-This agent receives the user's question and analyses its meaning, intent, keywords, and available context.
+This agent receives the user's question before semantic retrieval. In M2.1, it uses deterministic, explainable standard-library rules rather than an LLM or external classifier.
 
 Responsibilities:
 
-- Understand the user's natural-language query.
-- Identify the intent and important terms.
-- Use relevant conversation context when available.
-- Identify ambiguous or incomplete questions.
-- Prepare a structured query for the orchestrator.
+- Classify clear queries as factual, procedural or comparative.
+- Identify empty, generic, and unresolved short-reference queries as ambiguous.
+- Return the original query, query type, classification confidence and routing decision.
+- Record the matching rule as a human-readable explanation.
+- Route clear queries to the existing Retrieval Agent and ambiguous queries to the future Clarification Agent.
+
+The classifier evaluates ambiguity first, followed by comparative, procedural and factual rules. For example, “How does supervised learning differ from unsupervised learning?” is comparative because the comparison rule takes precedence over procedural wording.
+
+M2.1 result schema:
+
+```json
+{
+  "original_query": "What is the difference between symmetric and asymmetric encryption?",
+  "query_type": "comparative",
+  "classification_confidence": 0.95,
+  "routing_decision": "retrieve",
+  "requires_clarification": false,
+  "explanation": [
+    "Matched comparative phrase: 'difference between'."
+  ]
+}
+```
 
 ### 5.2 Retrieval Agent
 
@@ -235,9 +252,9 @@ It acts as the central controller of the query resolution process. It is not con
 1. The user submits a question through the interface.
 2. The Conversation Memory Agent provides relevant context when available.
 3. The Query Understanding Agent analyses the question.
-4. The orchestrator checks whether clarification is required.
-5. If the question is unclear, the Clarification Agent requests additional information.
-6. Once the query is sufficiently clear, the Retrieval Agent searches the knowledge base.
+4. The Query Understanding Agent returns an explicit routing decision.
+5. If the question is unclear, it is flagged for the future Clarification Agent.
+6. Once the query is sufficiently clear, the existing Retrieval Agent searches the knowledge base.
 7. Retrieved passages and source information are passed to the Response Generation Agent.
 8. The Response Generation Agent prepares a grounded response using the retrieved information.
 9. The response and available source references are passed to the response interface.

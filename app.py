@@ -1,6 +1,7 @@
 import streamlit as st
 
 from src.document_loader import extract_text
+from src.query_understanding import understand_query
 from src.text_chunker import split_text
 from src.vector_store import add_chunks, search_chunks
 
@@ -55,10 +56,24 @@ top_k = st.slider("Number of passages to retrieve", min_value=1, max_value=5, va
 
 if st.button("Search knowledge base", disabled=not query.strip()):
     try:
-        results = search_chunks(query.strip(), top_k)
-        if not results:
-            st.warning("No indexed passages were found. Upload and ingest documents first.")
+        query_result = understand_query(query.strip())
+        with st.expander("Query understanding", expanded=False):
+            st.write(f"Query type: {query_result.query_type}")
+            st.write(f"Classification confidence: {query_result.classification_confidence:.0%}")
+            st.write(f"Routing decision: {query_result.routing_decision}")
+            st.write("Classification rule: " + " ".join(query_result.explanation))
+
+        if query_result.requires_clarification:
+            st.warning(
+                "This query needs clarification before retrieval. "
+                "Clarification interaction will be added in a future milestone."
+            )
         else:
+            results = search_chunks(query_result.original_query.strip(), top_k)
+
+        if not query_result.requires_clarification and not results:
+            st.warning("No indexed passages were found. Upload and ingest documents first.")
+        elif not query_result.requires_clarification:
             for rank, item in enumerate(results, start=1):
                 with st.expander(f"Result {rank} · {item['source']} · distance: {item['distance']:.4f}", expanded=(rank == 1)):
                     st.write(item["text"])

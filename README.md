@@ -1,6 +1,6 @@
 # AI-Based Knowledge Retrieval Platform
 
-A Milestone 1 implementation of an AI-based knowledge retrieval platform that allows users to upload documents, process their content, generate semantic embeddings and retrieve relevant information using natural language queries.
+An AI-based knowledge retrieval platform that allows users to upload documents, process their content, generate semantic embeddings and retrieve relevant information using natural language queries. Milestone 2.1 adds deterministic query understanding before retrieval.
 
 ## 1. Current Features
 
@@ -12,6 +12,8 @@ A Milestone 1 implementation of an AI-based knowledge retrieval platform that al
 - Perform semantic similarity search using custom Python cosine similarity.
 - Retrieve and display the most relevant passages with source filenames and similarity distances.
 - Configure chunk size, overlap and the number of retrieved results.
+- Classify clear queries as factual, procedural or comparative before retrieval.
+- Flag ambiguous queries for a future clarification workflow, with an explainable routing decision and confidence score.
 
 ## 2. Technology Stack
 
@@ -35,8 +37,9 @@ A Milestone 1 implementation of an AI-based knowledge retrieval platform that al
 4. **Chunking:** The text is divided into smaller overlapping sections.
 5. **Embedding Generation:** Sentence Transformers converts each chunk into a numerical embedding.
 6. **Storage:** Document chunks, source information and serialized embeddings are stored in SQLite.
-7. **Semantic Retrieval:** User queries are converted into embeddings and compared with stored document embeddings using cosine similarity.
-8. **Result Display:** The application displays the most relevant passages, source filenames and similarity distances.
+7. **Query Understanding:** A deterministic standard-library classifier identifies factual, procedural, comparative or ambiguous intent. It returns an explainable confidence score and routing decision.
+8. **Semantic Retrieval:** Clear queries are converted into embeddings and compared with stored document embeddings using cosine similarity. Ambiguous queries are flagged for clarification and are not retrieved until refined.
+9. **Result Display:** The application displays the query-understanding decision and, when retrieval is routed, the most relevant passages, source filenames and similarity distances.
 
 ## 4. Installation and Setup
 
@@ -124,8 +127,8 @@ This repository contains the initial document ingestion and semantic retrieval i
 The following capabilities are planned for subsequent development:
 
 - LLM-based response generation using Gemini or another suitable language model.
-- Multi-agent query resolution and orchestration.
-- Query clarification and confidence-based retrieval handling.
+- Multi-agent orchestration beyond the implemented Query Understanding Agent.
+- Interactive query clarification; M2.1 currently flags ambiguous queries only.
 - Conversation memory.
 - Source citation generation in natural-language responses.
 - Voice input and output using the Web Speech API.
