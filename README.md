@@ -1,6 +1,6 @@
 # AI-Based Knowledge Retrieval Platform
 
-An AI-based knowledge retrieval platform that allows users to upload documents, process their content, generate semantic embeddings and retrieve relevant information using natural language queries. Milestone 2.1 adds deterministic query understanding, and Milestone 2.2 adds a modular Retrieval Agent.
+An AI-based knowledge retrieval platform that allows users to upload documents, process their content, generate semantic embeddings, retrieve relevant information and prepare grounded answers using natural-language queries. Milestones 2.1-2.4 provide deterministic query understanding, semantic retrieval, response generation and sequential agent orchestration.
 
 ## 1. Current Features
 
@@ -17,6 +17,12 @@ An AI-based knowledge retrieval platform that allows users to upload documents, 
 - Route clear queries through the Retrieval Agent, which applies configurable Top-K and relevance-score filtering.
 - Return structured retrieval results with source, chunk ID, cosine distance, relevance score and available metadata.
 - Deduplicate exact retrieved text and replace previous chunks when a source file is re-ingested.
+- Generate answers from retrieved evidence using a configurable OpenAI-compatible provider, with an extractive fallback when no provider is configured or a provider request fails.
+- Attribute each answer to the actual retrieved document, chunk, relevance score and available metadata.
+- Show an evidence-strength confidence indicator that is explicitly not a guarantee of factual correctness.
+- Orchestrate query classification, retrieval and response generation, including clarification, no-evidence and low-confidence outcomes.
+- Navigate a responsive NEXUS dashboard for knowledge search, library management, retrieval intelligence, response-workspace staging and local retrieval settings.
+- Review indexed document and chunk counts, inspect retrieved passages, and clear the local index after confirmation.
 
 ## 2. Technology Stack
 
@@ -31,6 +37,8 @@ An AI-based knowledge retrieval platform that allows users to upload documents, 
 | Data Storage | SQLite |
 | Embedding Storage | JSON-serialized vectors |
 | Similarity Search | Custom Python cosine similarity |
+| LLM Provider | Configurable OpenAI-compatible chat-completions API (Python standard library) |
+| No-provider response mode | Extractive answer assembled from retrieved sentences |
 
 ## 3. System Workflow
 
@@ -40,9 +48,10 @@ An AI-based knowledge retrieval platform that allows users to upload documents, 
 4. **Chunking:** The text is divided into smaller overlapping sections.
 5. **Embedding Generation:** Sentence Transformers converts each chunk into a numerical embedding.
 6. **Storage:** Document chunks, source information and serialized embeddings are stored in SQLite.
-7. **Query Understanding:** A deterministic standard-library classifier identifies factual, procedural, comparative or ambiguous intent. It returns an explainable confidence score and routing decision.
-8. **Retrieval Agent:** Clear queries are passed to a modular agent that reuses semantic search, removes exact duplicate chunks, converts cosine distance to a relevance score (`1 - distance`), applies the configured threshold and selects Top-K results. Ambiguous queries are not retrieved until refined.
-9. **Result Display:** The application displays query classification, relevance score, cosine distance, chunk ID and genuinely available metadata for each retrieved passage.
+7. **Query Understanding:** A deterministic standard-library classifier identifies factual, procedural, comparative or ambiguous intent and returns an explainable confidence score and routing decision.
+8. **Retrieval Agent:** The existing semantic search removes exact duplicate chunks, converts cosine distance to a relevance score (`1 - distance`), applies the configured threshold and selects Top-K results. Ambiguous queries are not searched.
+9. **Response Generation:** The M2.3 agent sends only retrieved passages and the query to a configured provider, or selects and organizes sentences from those passages when using the extractive fallback.
+10. **Orchestration and response:** The M2.4 orchestrator coordinates the existing classification/retrieval result with grounded answer generation. The interface displays the answer, generation mode, evidence confidence and citations linked to retrieved passages.
 
 ## 4. Installation and Setup
 
@@ -87,13 +96,28 @@ python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-**Step 5: Run the application**
+**Step 5: (Optional) Configure an OpenAI-compatible LLM provider**
+
+Without an API key, the application uses its clearly labelled extractive fallback and makes no LLM request. To configure a provider in PowerShell, set the key only in the current terminal session and do not commit it:
+
+```powershell
+$secret = Read-Host "LLM API key" -AsSecureString
+$env:NEXUS_LLM_API_KEY = [System.Net.NetworkCredential]::new("", $secret).Password
+$env:NEXUS_LLM_PROVIDER = "openai_compatible"
+$env:NEXUS_LLM_BASE_URL = "https://api.openai.com/v1"
+$env:NEXUS_LLM_MODEL = "gpt-4o-mini"
+$env:NEXUS_LLM_TIMEOUT_SECONDS = "30"
+```
+
+The provider, endpoint, model, and timeout are configurable through `NEXUS_LLM_PROVIDER`, `NEXUS_LLM_BASE_URL`, `NEXUS_LLM_MODEL`, and `NEXUS_LLM_TIMEOUT_SECONDS`. The default provider integration uses the OpenAI-compatible `/chat/completions` API. The key is read from `NEXUS_LLM_API_KEY`; it is not shown in the UI or included in errors. Do not configure a remote provider for confidential documents unless their disclosure to that provider is approved.
+
+**Step 6: Run the application**
 
 ```powershell
 streamlit run app.py
 ```
 
-The application will open in your browser. On the first run, Sentence Transformers downloads the embedding model, which may take some time.
+The application will open in your browser. On first use, Sentence Transformers may need to download the embedding model.
 
 ## 5. Project Structure
 
@@ -111,8 +135,20 @@ AI_Based_Knowledge_Retrieval_System/
 ├── src/
 │   ├── __init__.py
 │   ├── document_loader.py
+│   ├── orchestrator.py
+│   ├── query_understanding.py
+│   ├── response_generation.py
+│   ├── retrieval_agent.py
 │   ├── text_chunker.py
 │   └── vector_store.py
+│
+├── tests/
+│   ├── test_app.py
+│   ├── test_orchestrator.py
+│   ├── test_query_understanding.py
+│   ├── test_response_generation.py
+│   ├── test_retrieval_agent.py
+│   └── test_vector_store_management.py
 │
 └── docs/
     ├── architecture.md
@@ -125,18 +161,15 @@ The SQLite database is generated locally when the application runs and is exclud
 
 ## 6. Current Implementation Limitations
 
-This repository contains document ingestion, deterministic query understanding and thresholded semantic retrieval.
+This repository contains document ingestion, deterministic query understanding, thresholded semantic retrieval, grounded response generation and sequential query orchestration.
 
 The following capabilities are planned for subsequent development:
 
-- LLM-based response generation using Gemini or another suitable language model.
-- Multi-agent orchestration beyond the implemented Query Understanding and Retrieval Agents.
 - Interactive query clarification; M2.1 currently flags ambiguous queries only.
 - Conversation memory.
-- Source citation generation in natural-language responses.
 - Voice input and output using the Web Speech API.
 
-The five proposed agents and their responsibilities are documented in the system architecture. They are not yet implemented in the current prototype.
+The Clarification and Conversation Memory Agents remain proposed architecture components and are not implemented. The provider grounding prompt and an evidence-vocabulary check reduce unsupported output, but cannot prove semantic entailment; review generated answers and source passages for high-stakes use.
 
 ## 7. Evaluation
 

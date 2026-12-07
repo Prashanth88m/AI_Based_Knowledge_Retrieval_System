@@ -1,0 +1,30 @@
+[theme]
+base = "light"
+primaryColor = "#3985D6"
+backgroundColor = "#F7F8FA"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#202B38"
+font = "sans-serif"
+baseFontSize = 16
+baseFontWeight = 400
+headingFontSizes = ["30px", "27px", "22px", "18px", "16px", "14px"]
+headingFontWeights = [600, 600, 600, 500, 500, 500]
+metricValueFontSize = "1.65rem"
+metricValueFontWeight = 600
+baseRadius = "0.7rem"
+buttonRadius = "0.65rem"
+showWidgetBorder = true
+showSidebarBorder = true
+borderColor = "#E4E9EF"
+paddingTop = "0.9rem"
+paddingBottom = "1rem"
+
+[theme.sidebar]
+backgroundColor = "#101114"
+secondaryBackgroundColor = "#11151B"
+textColor = "#F4F6F8"
+paddingTop = "0.8rem"
+paddingBottom = "0.9rem"
+
+[client]
+showErrorDetails = "none"

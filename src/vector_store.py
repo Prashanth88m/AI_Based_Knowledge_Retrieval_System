@@ -64,7 +64,8 @@ def add_chunks(chunks: list[str], source_name: str) -> None:
             json.dumps(embedding)
         ))
 
-    with _get_connection() as connection:
+    connection = _get_connection()
+    try:
         # Re-ingesting a file replaces its previous indexed version. The original
         # schema has no source/chunk uniqueness constraint, so without this step a
         # repeated upload creates duplicate UUID records and duplicate search hits.
@@ -77,6 +78,38 @@ def add_chunks(chunks: list[str], source_name: str) -> None:
             (id, source, chunk_index, content, embedding)
             VALUES (?, ?, ?, ?, ?)
         """, records)
+        connection.commit()
+    finally:
+        connection.close()
+
+
+def get_knowledge_base_overview() -> list[dict]:
+    """Return indexed source names and their chunk counts for the UI."""
+    connection = _get_connection()
+    try:
+        rows = connection.execute("""
+            SELECT source, COUNT(*) AS chunk_count
+            FROM knowledge_chunks
+            GROUP BY source
+            ORDER BY source COLLATE NOCASE
+        """).fetchall()
+    finally:
+        connection.close()
+
+    return [
+        {"source": source or "Unknown", "chunk_count": int(chunk_count)}
+        for source, chunk_count in rows
+    ]
+
+
+def clear_knowledge_base() -> None:
+    """Remove all indexed chunks after the UI receives explicit confirmation."""
+    connection = _get_connection()
+    try:
+        connection.execute("DELETE FROM knowledge_chunks")
+        connection.commit()
+    finally:
+        connection.close()
 
 
 def search_chunks(query: str, top_k: int | None = 3) -> list[dict]:
@@ -85,11 +118,14 @@ def search_chunks(query: str, top_k: int | None = 3) -> list[dict]:
     ``top_k=None`` is used by the Retrieval Agent so it can deduplicate and apply
     its relevance threshold before selecting its own requested number of results.
     """
-    with _get_connection() as connection:
+    connection = _get_connection()
+    try:
         rows = connection.execute("""
             SELECT id, content, source, chunk_index, embedding
             FROM knowledge_chunks
         """).fetchall()
+    finally:
+        connection.close()
 
     if not rows:
         return []

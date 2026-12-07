@@ -30,7 +30,7 @@ The architecture supports two main workflows:
 - **Document ingestion:** Processes uploaded documents and prepares their content for semantic retrieval.
 - **Query resolution:** Understands a user's question, retrieves relevant information, and generates a response using the available knowledge base.
 
-The current implementation focuses on the document ingestion and semantic retrieval stages. The remaining components form the proposed target architecture for subsequent development.
+The current implementation includes document ingestion, deterministic query understanding (M2.1), thresholded semantic retrieval (M2.2), grounded response generation (M2.3), and a sequential orchestrator (M2.4). Interactive clarification, conversation memory, and voice interaction remain proposed extensions.
 
 ## 3. High-Level System Architecture
 
@@ -60,9 +60,11 @@ flowchart TD
         OR <--> CMA[Conversation Memory Agent]
         OR --> CLA[Clarification Agent]
         OR --> RA[Retrieval Agent]
+        QUA --> RA
         RA --> VS
         VS --> RA
-        RA --> RGA[Response Generation Agent]
+        RA --> OR
+        OR --> RGA[Response Generation Agent]
         RGA --> LLM[LLM / Foundation Model]
         LLM --> RC[Response and Citation Generation]
         RC --> CT[Confidence and Retrieval Transparency]
@@ -78,7 +80,7 @@ flowchart TD
     KBUPDATE --> UP
 ```
 
-*Note: This is the proposed target architecture. Some components are conceptual and have not yet been implemented in the current prototype.*
+*The implemented path is query classification, retrieval, response generation, and structured response. Conversation memory, interactive clarification, voice, and analytics are still target-architecture components.*
 
 ## 4. Document Ingestion Workflow
 
@@ -160,7 +162,7 @@ flowchart TD
 
 The query resolution workflow handles questions submitted by users.
 
-The target workflow uses five specialised agents coordinated by a Multi-Agent Orchestrator. M2.1 implements the Query Understanding Agent as a deterministic pre-retrieval component; the remaining agents are planned.
+The target architecture describes five specialised agents coordinated by a Multi-Agent Orchestrator. M2.1-M2.4 implement the deterministic Query Understanding Agent, Retrieval Agent, Response Generation Agent, and the sequential orchestrator. Interactive Clarification and Conversation Memory Agents remain planned.
 
 ### 5.1 Query Understanding Agent
 
@@ -172,7 +174,7 @@ Responsibilities:
 - Identify empty, generic, and unresolved short-reference queries as ambiguous.
 - Return the original query, query type, classification confidence and routing decision.
 - Record the matching rule as a human-readable explanation.
-- Route clear queries to the existing Retrieval Agent and ambiguous queries to the future Clarification Agent.
+- Route clear queries to retrieval and stop ambiguous queries with a clarification-required result. An interactive Clarification Agent remains future work.
 
 The classifier evaluates ambiguity first, followed by comparative, procedural and factual rules. For example, “How does supervised learning differ from unsupervised learning?” is comparative because the comparison rule takes precedence over procedural wording.
 
@@ -226,17 +228,47 @@ M2.2 retrieval result schema:
 
 ### 5.3 Response Generation Agent
 
-This agent uses the retrieved information to prepare a natural-language response.
+`src/response_generation.py` implements the M2.3 Response Generation Agent. It receives the original query, the structured M2.1 classification, and the M2.2 retrieval results. Each passage retains its source filename, chunk ID, relevance score, chunk index, and any available page or section metadata.
 
 Responsibilities:
 
-- Receive relevant passages from the Retrieval Agent.
-- Use retrieved information as context for response generation.
-- Generate answers grounded in the available knowledge base.
-- Support source references in the generated response.
-- Avoid presenting unsupported information as verified knowledge.
+- Build a provider prompt that permits answers only from the supplied passages, treats query and passage text as untrusted data, preserves qualifications, and requires an explicit insufficient-evidence response.
+- Use a configurable OpenAI-compatible chat-completions provider when configured, without putting credentials in source, UI, or error messages.
+- Use a clearly labelled extractive fallback when no provider key exists or a provider request fails. The fallback selects and organizes sentences from retrieved passages without adding factual content.
+- Apply an evidence-vocabulary check to provider output; output that fails is replaced by the extractive fallback.
+- Return citations constructed only from the retrieved results, never from model-generated source claims.
+- Calculate and label evidence confidence using relevance and support coverage; explicitly distinguish it from guaranteed factual correctness.
 
-The proposed implementation uses an LLM or foundation model for response generation. This functionality is not yet implemented in the current retrieval prototype.
+The provider is optional; the application remains usable without external credentials or network calls to an LLM. The vocabulary check is a lexical safeguard, not a semantic entailment verifier.
+
+#### Provider configuration and security
+
+The provider reads configuration from the process environment:
+
+| Variable | Purpose | Default |
+|---|---|---|
+| `NEXUS_LLM_API_KEY` | Provider credential; required to enable LLM requests | Unset (extractive fallback) |
+| `NEXUS_LLM_PROVIDER` | Provider protocol | `openai_compatible` |
+| `NEXUS_LLM_BASE_URL` | OpenAI-compatible API base URL | `https://api.openai.com/v1` |
+| `NEXUS_LLM_MODEL` | Model identifier | `gpt-4o-mini` |
+| `NEXUS_LLM_TIMEOUT_SECONDS` | Request timeout | `30` |
+
+The HTTP integration uses Python's standard library and posts to `/chat/completions`. Credentials are sent only in the authorization header and are never included in the UI, serialized response, or error messages. If a provider key is configured, retrieved passages are sent to that provider; only use this with documents approved for that disclosure. Without a key, no provider request is made.
+
+The system prompt treats the query and passage text as untrusted data and instructs the provider to answer only from retrieved evidence, preserve qualifications, and explicitly decline when evidence is insufficient. Every answer sentence must share at least 80% of its non-stopword terms with the retrieved context; unsupported negation markers are also rejected. Failing or empty output is replaced with sentences selected directly from retrieved passages. This lexical check can reject valid paraphrases and cannot detect every contradiction or prove entailment, so LLM answers are not guaranteed factual and should be reviewed for high-stakes use.
+
+#### Evidence confidence
+
+The displayed score is an application-level evidence-strength indicator, not an LLM self-rating, calibrated probability, or guarantee of factual correctness. Let `r̄` be the mean relevance score of the retrieved passages, `d` the number of distinct known source documents, and `n` the number of retrieved passages:
+
+```text
+support_factor = min(1.0, 0.70
+                     + 0.10 * min(max(d - 1, 0), 2)
+                     + 0.05 * min(n - 1, 4))
+evidence_confidence = round(r̄ * support_factor, 3)
+```
+
+Scores below `0.45` are labelled low, below `0.75` moderate, and the remainder high. No passages produce zero confidence and an insufficient-evidence answer. Low-confidence answers are explicitly qualified in both the answer text and the interface.
 
 ### 5.4 Clarification Agent
 
@@ -264,49 +296,46 @@ Conversation memory is part of the proposed architecture and is not currently im
 
 ## 6. Multi-Agent Orchestration
 
-The Multi-Agent Orchestrator coordinates the five agents and manages the order in which they perform their tasks.
+`src/orchestrator.py` implements the M2.4 Multi-Agent Orchestrator and coordinates the implemented query workflow.
 
-It acts as the central controller of the query resolution process. It is not considered a separate sixth agent.
+It is the central controller, not a separate sixth agent. It consumes the structured classification returned by the existing Retrieval Agent rather than reimplementing classification or starting a second retrieval pass.
 
 ### 6.1 Orchestration Process
 
-1. The user submits a question through the interface.
-2. The Conversation Memory Agent provides relevant context when available.
-3. The Query Understanding Agent analyses the question.
-4. The Query Understanding Agent returns an explicit routing decision.
-5. If the question is unclear, it is flagged for the future Clarification Agent.
-6. Once the query is sufficiently clear, the implemented Retrieval Agent searches the knowledge base, filters low-relevance passages and returns structured results.
-7. Retrieved passages and source information are passed to the Response Generation Agent.
-8. The Response Generation Agent prepares a grounded response using the retrieved information.
-9. The response and available source references are passed to the response interface.
-10. Relevant conversation context may be maintained for future follow-up questions.
+1. The user submits a question and the current Top-K and relevance threshold.
+2. The orchestrator calls the existing Retrieval Agent once. That agent runs the M2.1 classifier and returns its classification together with the M2.2 retrieval outcome.
+3. If clarification is required, the workflow stops without semantic search or response generation.
+4. If the knowledge base is empty or no passage meets the retrieval threshold, the workflow returns an explicit insufficient-evidence result and does not call the LLM.
+5. Otherwise, the original query, classification and ranked passages are passed to the Response Generation Agent.
+6. The generation agent uses the configured provider or its extractive fallback and attaches source attributions from those same passages.
+7. The orchestrator returns classification, retrieval results, answer, confidence, generation mode, sources, processing status and sanitized error information when applicable.
+8. The Streamlit Response Workspace presents the answer and citations; the Intelligence view continues to show classification and retrieval evidence.
 
 ### 6.2 Agent Orchestration Flow
 
 ```mermaid
 flowchart TD
-    U[User Submits Query] --> O[Multi-Agent Orchestrator]
-
-    O --> M[Conversation Memory Agent]
-    M --> Q[Query Understanding Agent]
-
-    Q --> D{Is Clarification Required?}
-
-    D -->|Yes| C[Clarification Agent]
-    C --> U
-
-    D -->|No| R[Retrieval Agent]
-    R --> V[Semantic Search and Knowledge Base]
+    U[User Query and Retrieval Settings] --> O[Multi-Agent Orchestrator]
+    O --> R[Retrieval Agent]
+    R --> Q[Query Understanding Agent]
+    Q --> D{Clarification required?}
+    D -->|Yes| O
+    D -->|No| V[Existing Semantic Search]
     V --> R
-
-    R --> G[Response Generation Agent]
-    G --> L[LLM / Foundation Model]
-    L --> S[Response and Citation Generation]
-    S --> T[Confidence and Retrieval Transparency]
-    T --> UI[Display Response to User]
+    R -->|Ranked results| O
+    O -->|Evidence available| G[Response Generation Agent]
+    G -->|Configured| L[OpenAI-compatible LLM]
+    G -->|No key or provider failure| F[Extractive fallback]
+    L --> S[Evidence-grounded answer]
+    F --> S
+    S --> C[Retrieved-source citations and evidence confidence]
+    O -->|No sufficient evidence| N[Insufficient-evidence result]
+    C --> UI[Response Workspace]
+    N --> UI
+    O --> I[Intelligence view]
 ```
 
-*This diagram represents the proposed orchestration flow, not an implemented multi-agent execution pipeline.*
+*The implemented orchestrator uses the Retrieval Agent's existing classification and retrieval response. LLM calls occur only when an API key is configured; no-result and clarification paths stop without an LLM call.*
 
 ## 7. Data Models
 
@@ -392,24 +421,30 @@ Represents information returned by the semantic retrieval process.
 
 *The similarity score is illustrative. The current prototype displays cosine distance, calculated as 1 minus cosine similarity. A lower distance indicates a closer semantic match.*
 
-### 7.6 Response Schema
+### 7.6 Orchestration Response Schema
 
-Represents the response prepared for the user.
+Represents the structured M2.4 result returned to the application. Retrieval result and source entries are derived from the existing M2.2 `RetrievalResult`; this response is not persisted in the SQLite database.
 
 ```json
 {
-  "response_id": "response_001",
-  "query_id": "query_001",
-  "answer": "Retrieval-Augmented Generation combines retrieval with response generation...",
-  "source_references": [
-    "sample_document.pdf"
-  ],
-  "confidence_status": "to_be_evaluated",
-  "timestamp": "2026-11-15T10:36:00"
+  "original_query": "...",
+  "query_classification": "factual",
+  "query_understanding": {},
+  "classification_confidence": 0.9,
+  "retrieval_results": [],
+  "retrieval_status": "no_relevant_results",
+  "generated_answer": "The knowledge base does not contain enough relevant information to answer this query.",
+  "answer_confidence": 0.0,
+  "confidence_level": "low",
+  "generation_mode": "none",
+  "sources": [],
+  "processing_status": "no_evidence",
+  "message": "The knowledge base does not contain enough relevant information to answer this query.",
+  "error_info": null
 }
 ```
 
-*This is a proposed response structure. The current prototype returns retrieved passages rather than generating final natural-language answers.*
+`generated_answer`, `answer_confidence`, and `sources` are null or empty when the query needs clarification or the workflow fails before generation. No-result queries return an explicit insufficient-evidence answer without calling the LLM.
 
 ## 8. Voice Interaction
 
@@ -441,7 +476,7 @@ Stores information about uploaded documents and their processing details, such a
 
 Provides information about the relevance of retrieved passages and their source documents.
 
-The proposed component can help users understand which knowledge-base content supports a response. A formal confidence threshold or calibrated confidence score has not yet been implemented.
+The implemented Response Generation Agent exposes the confidence calculation described in Section 5.3. It measures evidence strength only; it is not calibrated to factual correctness.
 
 ### 9.3 Query Analytics and Knowledge Gap Detection
 
@@ -467,15 +502,15 @@ The technology stack is divided into the tools used in the current prototype and
 | Data Storage | SQLite | Modular database and vector storage |
 | Embedding Storage | JSON-serialised vectors | Dedicated vector storage may be evaluated |
 | Similarity Search | Custom cosine similarity | Optimised semantic search |
-| Response Generation | Not implemented | LLM / Foundation Model |
-| Agent Orchestration | Not implemented | Multi-Agent Orchestrator |
+| Response Generation | OpenAI-compatible provider with extractive fallback | Additional provider integrations and stronger grounding evaluation |
+| Agent Orchestration | Sequential M2.4 orchestrator | Interactive clarification, conversation memory and expanded agent workflows |
 | Voice Interaction | Not implemented | Web Speech API |
 
 ### 10.1 Current Prototype Technologies
 
 **Python 3.11:** Used as the main programming language for application logic, document processing, and retrieval.
 
-**Streamlit:** Provides the current user interface for uploading documents, configuring chunking, submitting queries, and viewing retrieved passages.
+**Streamlit:** Provides the current user interface for uploading documents, configuring retrieval, submitting queries, and viewing answers, confidence, citations and retrieved passages.
 
 **Sentence Transformers:** Generates embeddings using the `all-MiniLM-L6-v2` model.
 
@@ -483,9 +518,9 @@ The technology stack is divided into the tools used in the current prototype and
 
 **Custom Cosine Similarity:** Compares query embeddings with stored embeddings and ranks the retrieved passages according to semantic distance.
 
-### 10.2 Proposed Technologies
+### 10.2 Future Technology Options
 
-Future development may introduce an LLM-based response generation component, multi-agent orchestration, dedicated vector storage, and Web Speech API integration.
+Future development may evaluate additional LLM provider integrations, dedicated vector storage, interactive agent workflows, and Web Speech API integration.
 
 The final selection of these technologies will depend on subsequent implementation and testing.
 
@@ -495,16 +530,18 @@ The current prototype uses a simple and modular architecture to establish the ba
 
 The following decisions and limitations have been identified:
 
-1. **Streamlit interface:** Selected to develop and test the initial application quickly.
+1. **Streamlit interface:** Selected for the local document-management and query workspace.
 2. **Sentence Transformer embeddings:** Selected to convert documents and user queries into semantic vectors.
 3. **SQLite storage:** Used to store chunks and serialised embeddings without requiring a separate database service.
 4. **Custom cosine similarity:** Used to rank retrieved chunks based on their semantic similarity to the query.
 5. **Character-based chunking:** Used as a straightforward initial strategy with configurable chunk size and overlap.
-6. **No LLM response generation:** The current application retrieves relevant passages but does not generate complete AI-based answers.
-7. **Partially implemented agent layer:** Query Understanding and Retrieval are implemented; clarification, response generation and memory remain planned.
-8. **No conversation memory:** Follow-up context management has not yet been developed.
-9. **No voice interaction:** Web Speech API integration remains a planned feature.
-10. **Limited retrieval evaluation:** The current evaluation uses a small sample knowledge base and a limited set of manually prepared queries.
+6. **Optional LLM provider:** LLM response generation requires an explicitly configured environment key; without it the application uses an extractive fallback.
+7. **Grounding limitations:** The prompt and evidence-vocabulary gate reduce unsupported output but do not prove semantic entailment or prevent every contradiction.
+8. **Evidence confidence:** The application confidence is a deterministic evidence-strength heuristic, not a calibrated probability of factual correctness.
+9. **Partially implemented agent layer:** Query Understanding, Retrieval, Response Generation and sequential Orchestration are implemented; interactive clarification and memory remain planned.
+10. **No conversation memory:** Follow-up context management has not yet been developed.
+11. **No voice interaction:** Web Speech API integration remains a planned feature.
+12. **Limited retrieval evaluation:** The current evaluation uses a small sample knowledge base and a limited set of manually prepared queries.
 
 These limitations provide direction for the next stages of development.
 
@@ -529,6 +566,6 @@ The proposed architecture establishes the foundation for an AI-based knowledge r
 
 The current prototype demonstrates the initial document ingestion process, embedding generation, storage, and semantic retrieval across multiple document formats.
 
-The proposed architecture extends this foundation with specialised agents, orchestration, LLM-based response generation, conversation memory, voice interaction, and supporting knowledge-base management components.
+Milestones 2.1-2.4 now provide deterministic query understanding, thresholded retrieval, an optional LLM-backed response generation agent with an extractive fallback, and sequential orchestration. Interactive clarification, conversation memory, voice interaction, and broader knowledge-base analytics remain future extensions.
 
 These design decisions provide a structured direction for the remaining development milestones.
