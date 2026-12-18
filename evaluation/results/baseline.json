@@ -1,0 +1,3239 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-12-09T14:09:16.144566+00:00",
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "runtime": {
+    "python": "3.11.9",
+    "sqlite": "3.45.1",
+    "packages": {
+      "sentence-transformers": "6.3.0",
+      "transformers": "5.27.0",
+      "torch": "2.15.0",
+      "pypdf": "7.3.1",
+      "python-docx": "1.2.0"
+    }
+  },
+  "input_sha256": {
+    "community_water_plan.docx": "2f53460fdaacc5388f061ee282c9abc7638c3a648a8c988b0c1815a7b2e83970",
+    "observatory_operations.txt": "f04bac9a124e61c2b60d9690307985d92cfae58a2300da64affae751b768fe2a",
+    "regional_transit_metrics.csv": "c75925aad5056a150355f5b282f937518b59cf8cff41ce6dd4f4429bd72f30a5",
+    "urban_tree_canopy_guide.pdf": "dda25d46e3761339304b7018a966e938402541db999f32dad116f49b2b91c885",
+    "questions.json": "5a2772081ddbe0b4664eb1d064b0844f8271dce445a968ea2e975fddec4d2e9e"
+  },
+  "summary": {
+    "question_count": 43,
+    "manual_question_count": 18,
+    "programmatic_question_count": 25,
+    "answerable_question_count": 42,
+    "recall_at_k": 0.726,
+    "mean_reciprocal_rank": 0.686,
+    "relevant_evidence_coverage": 0.726,
+    "answer_correctness_proxy": 0.588,
+    "reference_claim_completeness": 0.402,
+    "answer_relevance_proxy": 0.185,
+    "repetition_rate_proxy": 0.0,
+    "unsupported_claim_rate_proxy": 0.111,
+    "citation_precision": 0.357,
+    "citation_recall": 0.405,
+    "sentence_evidence_support_proxy": 0.889,
+    "abstention_accuracy": 1.0,
+    "follow_up_resolution_accuracy": 1.0,
+    "follow_up_context_retention": 1.0,
+    "evaluation_mode": "production retrieval + extractive fallback; provider disabled",
+    "retrieval_settings": {
+      "top_k": 3,
+      "min_relevance_score": 0.3,
+      "chunk_size": 800,
+      "chunk_overlap": 120
+    }
+  },
+  "ingestion": {
+    "aggregate": {
+      "headings": {
+        "expected": 24,
+        "matched": 24,
+        "score": 1.0
+      },
+      "heading_order": {
+        "expected": 20,
+        "matched": 20,
+        "score": 1.0
+      },
+      "text_spans": {
+        "expected": 8,
+        "matched": 8,
+        "score": 1.0
+      },
+      "relationships": {
+        "expected": 5,
+        "matched": 5,
+        "score": 1.0
+      },
+      "chunk_spans": {
+        "expected": 7,
+        "matched": 7,
+        "score": 1.0
+      }
+    },
+    "documents": {
+      "urban_tree_canopy_guide.pdf": {
+        "extracted_characters": 2186,
+        "chunk_count": 4,
+        "metrics": {
+          "headings": {
+            "expected": 6,
+            "matched": 6,
+            "score": 1.0,
+            "missing": []
+          },
+          "text_spans": {
+            "expected": 2,
+            "matched": 2,
+            "score": 1.0,
+            "missing": []
+          },
+          "relationships": {
+            "expected": 0,
+            "matched": 0,
+            "score": null,
+            "missing": []
+          },
+          "chunk_spans": {
+            "expected": 2,
+            "matched": 2,
+            "score": 1.0,
+            "missing": []
+          },
+          "heading_order": {
+            "expected": 5,
+            "matched": 5,
+            "score": 1.0
+          }
+        }
+      },
+      "community_water_plan.docx": {
+        "extracted_characters": 1905,
+        "chunk_count": 3,
+        "metrics": {
+          "headings": {
+            "expected": 6,
+            "matched": 6,
+            "score": 1.0,
+            "missing": []
+          },
+          "text_spans": {
+            "expected": 2,
+            "matched": 2,
+            "score": 1.0,
+            "missing": []
+          },
+          "relationships": {
+            "expected": 3,
+            "matched": 3,
+            "score": 1.0,
+            "missing": []
+          },
+          "chunk_spans": {
+            "expected": 2,
+            "matched": 2,
+            "score": 1.0,
+            "missing": []
+          },
+          "heading_order": {
+            "expected": 5,
+            "matched": 5,
+            "score": 1.0
+          }
+        }
+      },
+      "observatory_operations.txt": {
+        "extracted_characters": 2056,
+        "chunk_count": 3,
+        "metrics": {
+          "headings": {
+            "expected": 6,
+            "matched": 6,
+            "score": 1.0,
+            "missing": []
+          },
+          "text_spans": {
+            "expected": 2,
+            "matched": 2,
+            "score": 1.0,
+            "missing": []
+          },
+          "relationships": {
+            "expected": 0,
+            "matched": 0,
+            "score": null,
+            "missing": []
+          },
+          "chunk_spans": {
+            "expected": 2,
+            "matched": 2,
+            "score": 1.0,
+            "missing": []
+          },
+          "heading_order": {
+            "expected": 5,
+            "matched": 5,
+            "score": 1.0
+          }
+        }
+      },
+      "regional_transit_metrics.csv": {
+        "extracted_characters": 550,
+        "chunk_count": 1,
+        "metrics": {
+          "headings": {
+            "expected": 6,
+            "matched": 6,
+            "score": 1.0,
+            "missing": []
+          },
+          "text_spans": {
+            "expected": 2,
+            "matched": 2,
+            "score": 1.0,
+            "missing": []
+          },
+          "relationships": {
+            "expected": 2,
+            "matched": 2,
+            "score": 1.0,
+            "missing": []
+          },
+          "chunk_spans": {
+            "expected": 1,
+            "matched": 1,
+            "score": 1.0,
+            "missing": []
+          },
+          "heading_order": {
+            "expected": 5,
+            "matched": 5,
+            "score": 1.0
+          }
+        }
+      }
+    }
+  },
+  "questions": [
+    {
+      "id": "tree-definition",
+      "origin": "manually_annotated",
+      "intent": "definition",
+      "query": "What is an urban tree canopy?",
+      "answerable": true,
+      "resolved_query": "What is an urban tree canopy?",
+      "retrieval_status": "retrieved",
+      "retrieval_recall": 1.0,
+      "evidence_coverage": 1.0,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "relevant_evidence": {
+        "expected": 1,
+        "retrieved": 1,
+        "retrieved_quotes": [
+          "An urban tree canopy is the layer of leaves, branches, and stems"
+        ],
+        "missing_quotes": []
+      },
+      "answer": "URBAN TREE CANOPY FIELD GUIDE PURPOSE AND SCOPE An urban tree canopy is the layer of leaves, branches, and stems that covers the ground when viewed from above.",
+      "answer_status": "generated",
+      "generation_mode": "extractive_fallback",
+      "confidence": 0.803,
+      "answer_quality": {
+        "reference_claims": {
+          "expected": 1,
+          "matched": 1,
+          "score": 1.0,
+          "missing": []
+        },
+        "reference_claim_correctness_proxy": 1.0,
+        "unsupported_reference_claims": [],
+        "relevance_proxy": 0.467,
+        "sentence_count": 1,
+        "lexically_supported_sentences": 1,
+        "unsupported_claim_rate_proxy": 0.0,
+        "repeated_sentence_pairs": []
+      },
+      "citations": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "cited_documents": [
+          "urban_tree_canopy_guide.pdf"
+        ],
+        "relevant_reference_quotes": [
+          "An urban tree canopy is the layer of leaves, branches, and stems"
+        ]
+      },
+      "sentence_evidence_support_proxy": 1.0,
+      "abstained": false,
+      "context_resolution": null,
+      "retrieval_results": [
+        {
+          "chunk_id": "b4dcf53e-38b3-4aba-8202-b77a7ee22c8b",
+          "document": "urban_tree_canopy_guide.pdf",
+          "chunk_index": 0,
+          "relevance": 0.8027,
+          "text": "URBAN TREE CANOPY FIELD GUIDE PURPOSE AND SCOPE An urban tree canopy is the layer of leaves, branches, and stems that covers the ground when viewed from above. This field guide helps local teams plan, establish, and maintain trees along streets and in public spaces. It is intended for municipal crews, neighbourhood groups, and landscape contractors. CANOPY BENEFITS Mature trees shade pavement and building walls, reducing heat absorbed during the day. Their leaves intercept rainfall and slow the movement of water toward storm drains. Trees also provide habitat and make walking routes more comfortable. Benefits depend on healthy trees, appropriate species, and long-term maintenance. PLANTING SITE CLASSIFICATION Planting sites are grouped by available rooting space. Open soil beds allow"
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "tree-explanation",
+      "origin": "manually_annotated",
+      "intent": "explanation",
+      "query": "How do mature trees affect heat and rainfall?",
+      "answerable": true,
+      "resolved_query": "How do mature trees affect heat and rainfall?",
+      "retrieval_status": "retrieved",
+      "retrieval_recall": 1.0,
+      "evidence_coverage": 1.0,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "relevant_evidence": {
+        "expected": 2,
+        "retrieved": 2,
+        "retrieved_quotes": [
+          "Mature trees shade pavement and building walls, reducing heat absorbed during the day.",
+          "Their leaves intercept rainfall and slow the movement of water toward storm drains."
+        ],
+        "missing_quotes": []
+      },
+      "answer": "CANOPY BENEFITS Mature trees shade pavement and building walls, reducing heat absorbed during the day.\n\nThe retrieved evidence is limited and may not be enough for a reliable answer.",
+      "answer_status": "low_confidence",
+      "generation_mode": "extractive_fallback",
+      "confidence": 0.285,
+      "answer_quality": {
+        "reference_claims": {
+          "expected": 2,
+          "matched": 1,
+          "score": 0.5,
+          "missing": [
+            "intercept rainfall"
+          ]
+        },
+        "reference_claim_correctness_proxy": 1.0,
+        "unsupported_reference_claims": [],
+        "relevance_proxy": 0.524,
+        "sentence_count": 2,
+        "lexically_supported_sentences": 1,
+        "unsupported_claim_rate_proxy": 0.5,
+        "repeated_sentence_pairs": []
+      },
+      "citations": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "cited_documents": [
+          "urban_tree_canopy_guide.pdf"
+        ],
+        "relevant_reference_quotes": [
+          "Mature trees shade pavement and building walls, reducing heat absorbed during the day.",
+          "Their leaves intercept rainfall and slow the movement of water toward storm drains."
+        ]
+      },
+      "sentence_evidence_support_proxy": 0.5,
+      "abstained": false,
+      "context_resolution": null,
+      "retrieval_results": [
+        {
+          "chunk_id": "b4dcf53e-38b3-4aba-8202-b77a7ee22c8b",
+          "document": "urban_tree_canopy_guide.pdf",
+          "chunk_index": 0,
+          "relevance": 0.4753,
+          "text": "URBAN TREE CANOPY FIELD GUIDE PURPOSE AND SCOPE An urban tree canopy is the layer of leaves, branches, and stems that covers the ground when viewed from above. This field guide helps local teams plan, establish, and maintain trees along streets and in public spaces. It is intended for municipal crews, neighbourhood groups, and landscape contractors. CANOPY BENEFITS Mature trees shade pavement and building walls, reducing heat absorbed during the day. Their leaves intercept rainfall and slow the movement of water toward storm drains. Trees also provide habitat and make walking routes more comfortable. Benefits depend on healthy trees, appropriate species, and long-term maintenance. PLANTING SITE CLASSIFICATION Planting sites are grouped by available rooting space. Open soil beds allow"
+        },
+        {
+          "chunk_id": "412a04cc-73b2-4811-ac43-f18db609d8d3",
+          "document": "urban_tree_canopy_guide.pdf",
+          "chunk_index": 2,
+          "relevance": 0.4561,
+          "text": "ly until the root zone is moist. Stake only when the tree cannot remain upright without support. MAINTENANCE AND DROUGHT During the first two growing seasons, inspect young trees monthly and water when the upper soil begins to dry. During dry periods, use stored rainwater where available and apply a 5-centimeter organic mulch ring. Keep mulch clear of the trunk to reduce decay risk. Remove broken branches with clean tools and record each inspection. MONITORING AND EXAMPLES A maintenance log should record the date, soil condition, watering amount, visible damage, and action taken. For example, a street with compacted paving may use structural soil cells, while a wide park verge may use an open soil bed. Reassess survival after each growing season and replace dead trees with a species"
+        },
+        {
+          "chunk_id": "f64171d5-4ed7-4424-a0dc-c6c6ce86825a",
+          "document": "urban_tree_canopy_guide.pdf",
+          "chunk_index": 3,
+          "relevance": 0.3552,
+          "text": "e park verge may use an open soil bed. Reassess survival after each growing season and replace dead trees with a species suited to the observed site conditions."
+        }
+      ],
+      "failures": [
+        "answer omitted reference claim(s)"
+      ]
+    },
+    {
+      "id": "tree-applications",
+      "origin": "manually_annotated",
+      "intent": "applications",
+      "query": "What practical benefits can an urban tree canopy provide in streets and public spaces?",
+      "answerable": true,
+      "resolved_query": "What practical benefits can an urban tree canopy provide in streets and public spaces?",
+      "retrieval_status": "retrieved",
+      "retrieval_recall": 1.0,
+      "evidence_coverage": 1.0,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "relevant_evidence": {
+        "expected": 2,
+        "retrieved": 2,
+        "retrieved_quotes": [
+          "Trees also provide habitat and make walking routes more comfortable.",
+          "Mature trees shade pavement and building walls, reducing heat absorbed during the day."
+        ],
+        "missing_quotes": []
+      },
+      "answer": "The knowledge base does not contain enough relevant information to answer this query.",
+      "answer_status": "insufficient_evidence",
+      "generation_mode": "none",
+      "confidence": 0.0,
+      "answer_quality": {
+        "reference_claims": {
+          "expected": 2,
+          "matched": 0,
+          "score": 0.0,
+          "missing": [
+            "provide habitat",
+            "walking routes more comfortable"
+          ]
+        },
+        "reference_claim_correctness_proxy": 0.0,
+        "unsupported_reference_claims": [],
+        "relevance_proxy": 0.0,
+        "sentence_count": 0,
+        "lexically_supported_sentences": 0,
+        "unsupported_claim_rate_proxy": 0.0,
+        "repeated_sentence_pairs": []
+      },
+      "citations": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "cited_documents": [],
+        "relevant_reference_quotes": []
+      },
+      "sentence_evidence_support_proxy": 1.0,
+      "abstained": true,
+      "context_resolution": null,
+      "retrieval_results": [
+        {
+          "chunk_id": "b4dcf53e-38b3-4aba-8202-b77a7ee22c8b",
+          "document": "urban_tree_canopy_guide.pdf",
+          "chunk_index": 0,
+          "relevance": 0.7782,
+          "text": "URBAN TREE CANOPY FIELD GUIDE PURPOSE AND SCOPE An urban tree canopy is the layer of leaves, branches, and stems that covers the ground when viewed from above. This field guide helps local teams plan, establish, and maintain trees along streets and in public spaces. It is intended for municipal crews, neighbourhood groups, and landscape contractors. CANOPY BENEFITS Mature trees shade pavement and building walls, reducing heat absorbed during the day. Their leaves intercept rainfall and slow the movement of water toward storm drains. Trees also provide habitat and make walking routes more comfortable. Benefits depend on healthy trees, appropriate species, and long-term maintenance. PLANTING SITE CLASSIFICATION Planting sites are grouped by available rooting space. Open soil beds allow"
+        },
+        {
+          "chunk_id": "f64171d5-4ed7-4424-a0dc-c6c6ce86825a",
+          "document": "urban_tree_canopy_guide.pdf",
+          "chunk_index": 3,
+          "relevance": 0.4814,
+          "text": "e park verge may use an open soil bed. Reassess survival after each growing season and replace dead trees with a species suited to the observed site conditions."
+        },
+        {
+          "chunk_id": "412a04cc-73b2-4811-ac43-f18db609d8d3",
+          "document": "urban_tree_canopy_guide.pdf",
+          "chunk_index": 2,
+          "relevance": 0.4402,
+          "text": "ly until the root zone is moist. Stake only when the tree cannot remain upright without support. MAINTENANCE AND DROUGHT During the first two growing seasons, inspect young trees monthly and water when the upper soil begins to dry. During dry periods, use stored rainwater where available and apply a 5-centimeter organic mulch ring. Keep mulch clear of the trunk to reduce decay risk. Remove broken branches with clean tools and record each inspection. MONITORING AND EXAMPLES A maintenance log should record the date, soil condition, watering amount, visible damage, and action taken. For example, a street with compacted paving may use structural soil cells, while a wide park verge may use an open soil bed. Reassess survival after each growing season and replace dead trees with a species"
+        }
+      ],
+      "failures": [
+        "answer omitted reference claim(s)",
+        "citation evidence recall incomplete"
+      ]
+    },
+    {
+      "id": "tree-classification",
+      "origin": "manually_annotated",
+      "intent": "classification",
+      "query": "What planting site types are described, and how do they differ?",
+      "answerable": true,
+      "resolved_query": "What planting site types are described, and how do they differ?",
+      "retrieval_status": "retrieved",
+      "retrieval_recall": 1.0,
+      "evidence_coverage": 1.0,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "relevant_evidence": {
+        "expected": 4,
+        "retrieved": 4,
+        "retrieved_quotes": [
+          "Planting sites are grouped by available rooting space.",
+          "Open soil beds allow roots to spread into connected ground.",
+          "Structural soil cells support pavement while leaving room for roots beneath it.",
+          "Suspended pavement systems carry surface loads above a protected soil volume."
+        ],
+        "missing_quotes": []
+      },
+      "answer": "- rm maintenance.\n- PLANTING SITE CLASSIFICATION Planting sites are grouped by available rooting space.\n- Open soil beds allow roots to spread into connected ground.\n- The site assessment records utilities, soil volume, drainage, and clearance before a design is selected.\n- ESTABLISHMENT PROCESS Before planting, confirm underground utility locations, test drainage, and prepare a rooting area appropriate to the selected species.\n- Reassess survival after each growing season and replace dead trees with a species suited to the observed site conditions.",
+      "answer_status": "generated",
+      "generation_mode": "extractive_fallback",
+      "confidence": 0.469,
+      "answer_quality": {
+        "reference_claims": {
+          "expected": 3,
+          "matched": 1,
+          "score": 0.3333333333333333,
+          "missing": [
+            "Structural soil cells",
+            "Suspended pavement systems"
+          ]
+        },
+        "reference_claim_correctness_proxy": 1.0,
+        "unsupported_reference_claims": [],
+        "relevance_proxy": 0.327,
+        "sentence_count": 6,
+        "lexically_supported_sentences": 6,
+        "unsupported_claim_rate_proxy": 0.0,
+        "repeated_sentence_pairs": []
+      },
+      "citations": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "cited_documents": [
+          "urban_tree_canopy_guide.pdf",
+          "urban_tree_canopy_guide.pdf"
+        ],
+        "relevant_reference_quotes": [
+          "Planting sites are grouped by available rooting space.",
+          "Open soil beds allow roots to spread into connected ground.",
+          "Structural soil cells support pavement while leaving room for roots beneath it.",
+          "Suspended pavement systems carry surface loads above a protected soil volume."
+        ]
+      },
+      "sentence_evidence_support_proxy": 1.0,
+      "abstained": false,
+      "context_resolution": null,
+      "retrieval_results": [
+        {
+          "chunk_id": "d9d6b97d-df7b-4b4f-9118-f7bdc490b026",
+          "document": "urban_tree_canopy_guide.pdf",
+          "chunk_index": 1,
+          "relevance": 0.5185,
+          "text": "rm maintenance. PLANTING SITE CLASSIFICATION Planting sites are grouped by available rooting space. Open soil beds allow roots to spread into connected ground. Structural soil cells support pavement while leaving room for roots beneath it. Suspended pavement systems carry surface loads above a protected soil volume. The site assessment records utilities, soil volume, drainage, and clearance before a design is selected. ESTABLISHMENT PROCESS Before planting, confirm underground utility locations, test drainage, and prepare a rooting area appropriate to the selected species. Set the root flare level with the finished ground, backfill with the excavated soil, and water slowly until the root zone is moist. Stake only when the tree cannot remain upright without support. MAINTENANCE AND DROUGHT"
+        },
+        {
+          "chunk_id": "b4dcf53e-38b3-4aba-8202-b77a7ee22c8b",
+          "document": "urban_tree_canopy_guide.pdf",
+          "chunk_index": 0,
+          "relevance": 0.4692,
+          "text": "URBAN TREE CANOPY FIELD GUIDE PURPOSE AND SCOPE An urban tree canopy is the layer of leaves, branches, and stems that covers the ground when viewed from above. This field guide helps local teams plan, establish, and maintain trees along streets and in public spaces. It is intended for municipal crews, neighbourhood groups, and landscape contractors. CANOPY BENEFITS Mature trees shade pavement and building walls, reducing heat absorbed during the day. Their leaves intercept rainfall and slow the movement of water toward storm drains. Trees also provide habitat and make walking routes more comfortable. Benefits depend on healthy trees, appropriate species, and long-term maintenance. PLANTING SITE CLASSIFICATION Planting sites are grouped by available rooting space. Open soil beds allow"
+        },
+        {
+          "chunk_id": "f64171d5-4ed7-4424-a0dc-c6c6ce86825a",
+          "document": "urban_tree_canopy_guide.pdf",
+          "chunk_index": 3,
+          "relevance": 0.42,
+          "text": "e park verge may use an open soil bed. Reassess survival after each growing season and replace dead trees with a species suited to the observed site conditions."
+        },
+        {
+          "chunk_id": "412a04cc-73b2-4811-ac43-f18db609d8d3",
+          "document": "urban_tree_canopy_guide.pdf",
+          "chunk_index": 2,
+          "relevance": 0.3387,
+          "text": "ly until the root zone is moist. Stake only when the tree cannot remain upright without support. MAINTENANCE AND DROUGHT During the first two growing seasons, inspect young trees monthly and water when the upper soil begins to dry. During dry periods, use stored rainwater where available and apply a 5-centimeter organic mulch ring. Keep mulch clear of the trunk to reduce decay risk. Remove broken branches with clean tools and record each inspection. MONITORING AND EXAMPLES A maintenance log should record the date, soil condition, watering amount, visible damage, and action taken. For example, a street with compacted paving may use structural soil cells, while a wide park verge may use an open soil bed. Reassess survival after each growing season and replace dead trees with a species"
+        }
+      ],
+      "failures": [
+        "answer omitted reference claim(s)",
+        "citation precision below 100%"
+      ]
+    },
+    {
+      "id": "tree-process",
+      "origin": "manually_annotated",
+      "intent": "process",
+      "query": "What is the process for establishing a young street tree?",
+      "answerable": true,
+      "resolved_query": "What is the process for establishing a young street tree?",
+      "retrieval_status": "retrieved",
+      "retrieval_recall": 1.0,
+      "evidence_coverage": 1.0,
+      "first_relevant_rank": 3,
+      "reciprocal_rank": 0.333,
+      "relevant_evidence": {
+        "expected": 2,
+        "retrieved": 2,
+        "retrieved_quotes": [
+          "Before planting, confirm underground utility locations, test drainage, and prepare a rooting area appropriate to the selected species.",
+          "Set the root flare level with the finished ground, backfill with the excavated soil, and water slowly until the root zone is moist."
+        ],
+        "missing_quotes": []
+      },
+      "answer": "- ly until the root zone is moist.\n- Stake only when the tree cannot remain upright without support.\n- MAINTENANCE AND DROUGHT During the first two growing seasons, inspect young trees monthly and water when the upper soil begins to dry.\n- For example, a street with compacted paving may use structural soil cells, while a wide park verge may use an open soil bed.\n- URBAN TREE CANOPY FIELD GUIDE PURPOSE AND SCOPE An urban tree canopy is the layer of leaves, branches, and stems that covers the ground when viewed from above.\n- ESTABLISHMENT PROCESS Before planting, confirm underground utility locations, test drainage, and prepare a rooting area appropriate to the selected species.",
+      "answer_status": "generated",
+      "generation_mode": "extractive_fallback",
+      "confidence": 0.486,
+      "answer_quality": {
+        "reference_claims": {
+          "expected": 2,
+          "matched": 1,
+          "score": 0.5,
+          "missing": [
+            "Set the root flare level"
+          ]
+        },
+        "reference_claim_correctness_proxy": 1.0,
+        "unsupported_reference_claims": [],
+        "relevance_proxy": 0.347,
+        "sentence_count": 6,
+        "lexically_supported_sentences": 6,
+        "unsupported_claim_rate_proxy": 0.0,
+        "repeated_sentence_pairs": []
+      },
+      "citations": {
+        "precision": 0.333,
+        "recall": 1.0,
+        "cited_documents": [
+          "urban_tree_canopy_guide.pdf",
+          "urban_tree_canopy_guide.pdf",
+          "urban_tree_canopy_guide.pdf"
+        ],
+        "relevant_reference_quotes": [
+          "Before planting, confirm underground utility locations, test drainage, and prepare a rooting area appropriate to the selected species.",
+          "Set the root flare level with the finished ground, backfill with the excavated soil, and water slowly until the root zone is moist."
+        ]
+      },
+      "sentence_evidence_support_proxy": 1.0,
+      "abstained": false,
+      "context_resolution": null,
+      "retrieval_results": [
+        {
+          "chunk_id": "412a04cc-73b2-4811-ac43-f18db609d8d3",
+          "document": "urban_tree_canopy_guide.pdf",
+          "chunk_index": 2,
+          "relevance": 0.5095,
+          "text": "ly until the root zone is moist. Stake only when the tree cannot remain upright without support. MAINTENANCE AND DROUGHT During the first two growing seasons, inspect young trees monthly and water when the upper soil begins to dry. During dry periods, use stored rainwater where available and apply a 5-centimeter organic mulch ring. Keep mulch clear of the trunk to reduce decay risk. Remove broken branches with clean tools and record each inspection. MONITORING AND EXAMPLES A maintenance log should record the date, soil condition, watering amount, visible damage, and action taken. For example, a street with compacted paving may use structural soil cells, while a wide park verge may use an open soil bed. Reassess survival after each growing season and replace dead trees with a species"
+        },
+        {
+          "chunk_id": "b4dcf53e-38b3-4aba-8202-b77a7ee22c8b",
+          "document": "urban_tree_canopy_guide.pdf",
+          "chunk_index": 0,
+          "relevance": 0.4947,
+          "text": "URBAN TREE CANOPY FIELD GUIDE PURPOSE AND SCOPE An urban tree canopy is the layer of leaves, branches, and stems that covers the ground when viewed from above. This field guide helps local teams plan, establish, and maintain trees along streets and in public spaces. It is intended for municipal crews, neighbourhood groups, and landscape contractors. CANOPY BENEFITS Mature trees shade pavement and building walls, reducing heat absorbed during the day. Their leaves intercept rainfall and slow the movement of water toward storm drains. Trees also provide habitat and make walking routes more comfortable. Benefits depend on healthy trees, appropriate species, and long-term maintenance. PLANTING SITE CLASSIFICATION Planting sites are grouped by available rooting space. Open soil beds allow"
+        },
+        {
+          "chunk_id": "d9d6b97d-df7b-4b4f-9118-f7bdc490b026",
+          "document": "urban_tree_canopy_guide.pdf",
+          "chunk_index": 1,
+          "relevance": 0.454,
+          "text": "rm maintenance. PLANTING SITE CLASSIFICATION Planting sites are grouped by available rooting space. Open soil beds allow roots to spread into connected ground. Structural soil cells support pavement while leaving room for roots beneath it. Suspended pavement systems carry surface loads above a protected soil volume. The site assessment records utilities, soil volume, drainage, and clearance before a design is selected. ESTABLISHMENT PROCESS Before planting, confirm underground utility locations, test drainage, and prepare a rooting area appropriate to the selected species. Set the root flare level with the finished ground, backfill with the excavated soil, and water slowly until the root zone is moist. Stake only when the tree cannot remain upright without support. MAINTENANCE AND DROUGHT"
+        }
+      ],
+      "failures": [
+        "answer omitted reference claim(s)",
+        "citation precision below 100%"
+      ]
+    },
+    {
+      "id": "tree-example",
+      "origin": "manually_annotated",
+      "intent": "example",
+      "query": "Give an example of matching a tree planting site to its location.",
+      "answerable": true,
+      "resolved_query": "Give an example of matching a tree planting site to its location.",
+      "retrieval_status": "retrieved",
+      "retrieval_recall": 0.0,
+      "evidence_coverage": 0.0,
+      "first_relevant_rank": null,
+      "reciprocal_rank": 0.0,
+      "relevant_evidence": {
+        "expected": 1,
+        "retrieved": 0,
+        "retrieved_quotes": [],
+        "missing_quotes": [
+          "For example, a street with compacted paving may use structural soil cells, while a wide park verge may use an open soil bed."
+        ]
+      },
+      "answer": "The knowledge base does not contain enough relevant information to answer this query.",
+      "answer_status": "insufficient_evidence",
+      "generation_mode": "none",
+      "confidence": 0.0,
+      "answer_quality": {
+        "reference_claims": {
+          "expected": 2,
+          "matched": 0,
+          "score": 0.0,
+          "missing": [
+            "compacted paving",
+            "wide park verge"
+          ]
+        },
+        "reference_claim_correctness_proxy": 0.0,
+        "unsupported_reference_claims": [],
+        "relevance_proxy": 0.0,
+        "sentence_count": 0,
+        "lexically_supported_sentences": 0,
+        "unsupported_claim_rate_proxy": 0.0,
+        "repeated_sentence_pairs": []
+      },
+      "citations": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "cited_documents": [],
+        "relevant_reference_quotes": []
+      },
+      "sentence_evidence_support_proxy": 1.0,
+      "abstained": true,
+      "context_resolution": null,
+      "retrieval_results": [
+        {
+          "chunk_id": "d9d6b97d-df7b-4b4f-9118-f7bdc490b026",
+          "document": "urban_tree_canopy_guide.pdf",
+          "chunk_index": 1,
+          "relevance": 0.511,
+          "text": "rm maintenance. PLANTING SITE CLASSIFICATION Planting sites are grouped by available rooting space. Open soil beds allow roots to spread into connected ground. Structural soil cells support pavement while leaving room for roots beneath it. Suspended pavement systems carry surface loads above a protected soil volume. The site assessment records utilities, soil volume, drainage, and clearance before a design is selected. ESTABLISHMENT PROCESS Before planting, confirm underground utility locations, test drainage, and prepare a rooting area appropriate to the selected species. Set the root flare level with the finished ground, backfill with the excavated soil, and water slowly until the root zone is moist. Stake only when the tree cannot remain upright without support. MAINTENANCE AND DROUGHT"
+        },
+        {
+          "chunk_id": "b4dcf53e-38b3-4aba-8202-b77a7ee22c8b",
+          "document": "urban_tree_canopy_guide.pdf",
+          "chunk_index": 0,
+          "relevance": 0.486,
+          "text": "URBAN TREE CANOPY FIELD GUIDE PURPOSE AND SCOPE An urban tree canopy is the layer of leaves, branches, and stems that covers the ground when viewed from above. This field guide helps local teams plan, establish, and maintain trees along streets and in public spaces. It is intended for municipal crews, neighbourhood groups, and landscape contractors. CANOPY BENEFITS Mature trees shade pavement and building walls, reducing heat absorbed during the day. Their leaves intercept rainfall and slow the movement of water toward storm drains. Trees also provide habitat and make walking routes more comfortable. Benefits depend on healthy trees, appropriate species, and long-term maintenance. PLANTING SITE CLASSIFICATION Planting sites are grouped by available rooting space. Open soil beds allow"
+        },
+        {
+          "chunk_id": "f64171d5-4ed7-4424-a0dc-c6c6ce86825a",
+          "document": "urban_tree_canopy_guide.pdf",
+          "chunk_index": 3,
+          "relevance": 0.472,
+          "text": "e park verge may use an open soil bed. Reassess survival after each growing season and replace dead trees with a species suited to the observed site conditions."
+        }
+      ],
+      "failures": [
+        "retrieval evidence incomplete",
+        "answer omitted reference claim(s)",
+        "citation evidence recall incomplete"
+      ]
+    },
+    {
+      "id": "rainwater-definition",
+      "origin": "manually_annotated",
+      "intent": "definition",
+      "query": "What is rainwater harvesting?",
+      "answerable": true,
+      "resolved_query": "What is rainwater harvesting?",
+      "retrieval_status": "retrieved",
+      "retrieval_recall": 1.0,
+      "evidence_coverage": 1.0,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "relevant_evidence": {
+        "expected": 1,
+        "retrieved": 1,
+        "retrieved_quotes": [
+          "Rainwater harvesting collects roof runoff for later non-potable use."
+        ],
+        "missing_quotes": []
+      },
+      "answer": "Community Building Water Stewardship Plan Purpose Rainwater harvesting collects roof runoff for later non-potable use.\n\nThe retrieved evidence is limited and may not be enough for a reliable answer.",
+      "answer_status": "low_confidence",
+      "generation_mode": "extractive_fallback",
+      "confidence": 0.422,
+      "answer_quality": {
+        "reference_claims": {
+          "expected": 2,
+          "matched": 2,
+          "score": 1.0,
+          "missing": []
+        },
+        "reference_claim_correctness_proxy": 1.0,
+        "unsupported_reference_claims": [],
+        "relevance_proxy": 0.391,
+        "sentence_count": 2,
+        "lexically_supported_sentences": 1,
+        "unsupported_claim_rate_proxy": 0.5,
+        "repeated_sentence_pairs": []
+      },
+      "citations": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "cited_documents": [
+          "community_water_plan.docx"
+        ],
+        "relevant_reference_quotes": [
+          "Rainwater harvesting collects roof runoff for later non-potable use."
+        ]
+      },
+      "sentence_evidence_support_proxy": 0.5,
+      "abstained": false,
+      "context_resolution": null,
+      "retrieval_results": [
+        {
+          "chunk_id": "e5403683-ce1e-451b-8124-5a62e3f02fed",
+          "document": "community_water_plan.docx",
+          "chunk_index": 0,
+          "relevance": 0.6492,
+          "text": "Community Building Water Stewardship Plan Purpose Rainwater harvesting collects roof runoff for later non-potable use. A community building can use stored water for landscape irrigation and cleaning when local rules permit. The system supplements, rather than replaces, the building's approved drinking-water supply. System components A basic system routes roof runoff through gutters and a leaf screen, diverts the initial roof wash with a first-flush device, filters remaining debris, and stores the water in a covered tank. An overflow pipe directs excess water to a safe drainage area. The tank label should state that the water is not for drinking. Benefits and limits Stored rainwater can reduce demand on treated municipal water for approved outdoor uses. Supply varies with rainfall, roof"
+        },
+        {
+          "chunk_id": "de45f941-836c-4742-af95-a00df5b38de3",
+          "document": "community_water_plan.docx",
+          "chunk_index": 1,
+          "relevance": 0.4988,
+          "text": "ored rainwater can reduce demand on treated municipal water for approved outdoor uses. Supply varies with rainfall, roof area, and tank capacity, so it cannot guarantee irrigation during a long dry period. For gardens and new trees, stored rainwater can supplement municipal irrigation; a 5-centimeter mulch layer slows evaporation. Maintenance Inspect roof screens and gutters after storms and remove leaves before they block flow. Empty and clean the first-flush device after each significant rainfall. Check the tank cover, mosquito screen, outlet, and overflow monthly. Record cleaning dates and repair leaks promptly. Greywater comparison Greywater is lightly used water from showers, bathroom sinks, or laundry, excluding toilet wastewater. Unlike roof-collected rainwater, greywater requires"
+        },
+        {
+          "chunk_id": "77cb6b95-e929-4fb2-a304-fc82cbbe0bf3",
+          "document": "community_water_plan.docx",
+          "chunk_index": 2,
+          "relevance": 0.3593,
+          "text": "om showers, bathroom sinks, or laundry, excluding toilet wastewater. Unlike roof-collected rainwater, greywater requires plumbing separation and additional local approval. A permitted greywater system should be used promptly and directed below the soil surface; it should not be sprayed on edible plant parts. Inspection schedule Component | Check | Interval Roof screen | Remove leaves and sediment | After storms First-flush device | Empty and clean chamber | After significant rain Storage tank | Check cover, screen, outlet, and overflow | Monthly"
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "rainwater-process",
+      "origin": "manually_annotated",
+      "intent": "process",
+      "query": "How does a basic rainwater harvesting system collect and store water?",
+      "answerable": true,
+      "resolved_query": "How does a basic rainwater harvesting system collect and store water?",
+      "retrieval_status": "retrieved",
+      "retrieval_recall": 1.0,
+      "evidence_coverage": 1.0,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "relevant_evidence": {
+        "expected": 2,
+        "retrieved": 2,
+        "retrieved_quotes": [
+          "A basic system routes roof runoff through gutters and a leaf screen, diverts the initial roof wash with a first-flush device, filters remaining debris, and stores the water in a covered tank.",
+          "An overflow pipe directs excess water to a safe drainage area."
+        ],
+        "missing_quotes": []
+      },
+      "answer": "The knowledge base does not contain enough relevant information to answer this query.",
+      "answer_status": "insufficient_evidence",
+      "generation_mode": "none",
+      "confidence": 0.0,
+      "answer_quality": {
+        "reference_claims": {
+          "expected": 3,
+          "matched": 0,
+          "score": 0.0,
+          "missing": [
+            "leaf screen",
+            "first-flush device",
+            "covered tank"
+          ]
+        },
+        "reference_claim_correctness_proxy": 0.0,
+        "unsupported_reference_claims": [],
+        "relevance_proxy": 0.0,
+        "sentence_count": 0,
+        "lexically_supported_sentences": 0,
+        "unsupported_claim_rate_proxy": 0.0,
+        "repeated_sentence_pairs": []
+      },
+      "citations": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "cited_documents": [],
+        "relevant_reference_quotes": []
+      },
+      "sentence_evidence_support_proxy": 1.0,
+      "abstained": true,
+      "context_resolution": null,
+      "retrieval_results": [
+        {
+          "chunk_id": "e5403683-ce1e-451b-8124-5a62e3f02fed",
+          "document": "community_water_plan.docx",
+          "chunk_index": 0,
+          "relevance": 0.6906,
+          "text": "Community Building Water Stewardship Plan Purpose Rainwater harvesting collects roof runoff for later non-potable use. A community building can use stored water for landscape irrigation and cleaning when local rules permit. The system supplements, rather than replaces, the building's approved drinking-water supply. System components A basic system routes roof runoff through gutters and a leaf screen, diverts the initial roof wash with a first-flush device, filters remaining debris, and stores the water in a covered tank. An overflow pipe directs excess water to a safe drainage area. The tank label should state that the water is not for drinking. Benefits and limits Stored rainwater can reduce demand on treated municipal water for approved outdoor uses. Supply varies with rainfall, roof"
+        },
+        {
+          "chunk_id": "de45f941-836c-4742-af95-a00df5b38de3",
+          "document": "community_water_plan.docx",
+          "chunk_index": 1,
+          "relevance": 0.4997,
+          "text": "ored rainwater can reduce demand on treated municipal water for approved outdoor uses. Supply varies with rainfall, roof area, and tank capacity, so it cannot guarantee irrigation during a long dry period. For gardens and new trees, stored rainwater can supplement municipal irrigation; a 5-centimeter mulch layer slows evaporation. Maintenance Inspect roof screens and gutters after storms and remove leaves before they block flow. Empty and clean the first-flush device after each significant rainfall. Check the tank cover, mosquito screen, outlet, and overflow monthly. Record cleaning dates and repair leaks promptly. Greywater comparison Greywater is lightly used water from showers, bathroom sinks, or laundry, excluding toilet wastewater. Unlike roof-collected rainwater, greywater requires"
+        },
+        {
+          "chunk_id": "77cb6b95-e929-4fb2-a304-fc82cbbe0bf3",
+          "document": "community_water_plan.docx",
+          "chunk_index": 2,
+          "relevance": 0.342,
+          "text": "om showers, bathroom sinks, or laundry, excluding toilet wastewater. Unlike roof-collected rainwater, greywater requires plumbing separation and additional local approval. A permitted greywater system should be used promptly and directed below the soil surface; it should not be sprayed on edible plant parts. Inspection schedule Component | Check | Interval Roof screen | Remove leaves and sediment | After storms First-flush device | Empty and clean chamber | After significant rain Storage tank | Check cover, screen, outlet, and overflow | Monthly"
+        }
+      ],
+      "failures": [
+        "answer omitted reference claim(s)",
+        "citation evidence recall incomplete"
+      ]
+    },
+    {
+      "id": "rainwater-benefits-limits",
+      "origin": "manually_annotated",
+      "intent": "multi_part",
+      "query": "What are the benefits and limitations of stored rainwater?",
+      "answerable": true,
+      "resolved_query": "What are the benefits and limitations of stored rainwater?",
+      "retrieval_status": "retrieved",
+      "retrieval_recall": 1.0,
+      "evidence_coverage": 1.0,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "relevant_evidence": {
+        "expected": 2,
+        "retrieved": 2,
+        "retrieved_quotes": [
+          "Stored rainwater can reduce demand on treated municipal water for approved outdoor uses.",
+          "Supply varies with rainfall, roof area, and tank capacity, so it cannot guarantee irrigation during a long dry period."
+        ],
+        "missing_quotes": []
+      },
+      "answer": "Benefits and limits Stored rainwater can reduce demand on treated municipal water for approved outdoor uses.\n\nFor gardens and new trees, stored rainwater can supplement municipal irrigation; a 5-centimeter mulch layer slows evaporation.",
+      "answer_status": "generated",
+      "generation_mode": "extractive_fallback",
+      "confidence": 0.59,
+      "answer_quality": {
+        "reference_claims": {
+          "expected": 2,
+          "matched": 1,
+          "score": 0.5,
+          "missing": [
+            "cannot guarantee irrigation"
+          ]
+        },
+        "reference_claim_correctness_proxy": 1.0,
+        "unsupported_reference_claims": [],
+        "relevance_proxy": 0.545,
+        "sentence_count": 2,
+        "lexically_supported_sentences": 2,
+        "unsupported_claim_rate_proxy": 0.0,
+        "repeated_sentence_pairs": []
+      },
+      "citations": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "cited_documents": [
+          "community_water_plan.docx",
+          "community_water_plan.docx"
+        ],
+        "relevant_reference_quotes": [
+          "Stored rainwater can reduce demand on treated municipal water for approved outdoor uses.",
+          "Supply varies with rainfall, roof area, and tank capacity, so it cannot guarantee irrigation during a long dry period."
+        ]
+      },
+      "sentence_evidence_support_proxy": 1.0,
+      "abstained": false,
+      "context_resolution": null,
+      "retrieval_results": [
+        {
+          "chunk_id": "e5403683-ce1e-451b-8124-5a62e3f02fed",
+          "document": "community_water_plan.docx",
+          "chunk_index": 0,
+          "relevance": 0.6114,
+          "text": "Community Building Water Stewardship Plan Purpose Rainwater harvesting collects roof runoff for later non-potable use. A community building can use stored water for landscape irrigation and cleaning when local rules permit. The system supplements, rather than replaces, the building's approved drinking-water supply. System components A basic system routes roof runoff through gutters and a leaf screen, diverts the initial roof wash with a first-flush device, filters remaining debris, and stores the water in a covered tank. An overflow pipe directs excess water to a safe drainage area. The tank label should state that the water is not for drinking. Benefits and limits Stored rainwater can reduce demand on treated municipal water for approved outdoor uses. Supply varies with rainfall, roof"
+        },
+        {
+          "chunk_id": "de45f941-836c-4742-af95-a00df5b38de3",
+          "document": "community_water_plan.docx",
+          "chunk_index": 1,
+          "relevance": 0.5694,
+          "text": "ored rainwater can reduce demand on treated municipal water for approved outdoor uses. Supply varies with rainfall, roof area, and tank capacity, so it cannot guarantee irrigation during a long dry period. For gardens and new trees, stored rainwater can supplement municipal irrigation; a 5-centimeter mulch layer slows evaporation. Maintenance Inspect roof screens and gutters after storms and remove leaves before they block flow. Empty and clean the first-flush device after each significant rainfall. Check the tank cover, mosquito screen, outlet, and overflow monthly. Record cleaning dates and repair leaks promptly. Greywater comparison Greywater is lightly used water from showers, bathroom sinks, or laundry, excluding toilet wastewater. Unlike roof-collected rainwater, greywater requires"
+        },
+        {
+          "chunk_id": "77cb6b95-e929-4fb2-a304-fc82cbbe0bf3",
+          "document": "community_water_plan.docx",
+          "chunk_index": 2,
+          "relevance": 0.3772,
+          "text": "om showers, bathroom sinks, or laundry, excluding toilet wastewater. Unlike roof-collected rainwater, greywater requires plumbing separation and additional local approval. A permitted greywater system should be used promptly and directed below the soil surface; it should not be sprayed on edible plant parts. Inspection schedule Component | Check | Interval Roof screen | Remove leaves and sediment | After storms First-flush device | Empty and clean chamber | After significant rain Storage tank | Check cover, screen, outlet, and overflow | Monthly"
+        }
+      ],
+      "failures": [
+        "answer omitted reference claim(s)"
+      ]
+    },
+    {
+      "id": "rainwater-greywater-comparison",
+      "origin": "manually_annotated",
+      "intent": "comparison",
+      "query": "How does greywater differ from roof-collected rainwater?",
+      "answerable": true,
+      "resolved_query": "How does greywater differ from roof-collected rainwater?",
+      "retrieval_status": "retrieved",
+      "retrieval_recall": 1.0,
+      "evidence_coverage": 1.0,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "relevant_evidence": {
+        "expected": 2,
+        "retrieved": 2,
+        "retrieved_quotes": [
+          "Greywater is lightly used water from showers, bathroom sinks, or laundry, excluding toilet wastewater.",
+          "Unlike roof-collected rainwater, greywater requires plumbing separation and additional local approval."
+        ],
+        "missing_quotes": []
+      },
+      "answer": "- ored rainwater can reduce demand on treated municipal water for approved outdoor uses.\n- Supply varies with rainfall, roof area, and tank capacity, so it cannot guarantee irrigation during a long dry period.\n- For gardens and new trees, stored rainwater can supplement municipal irrigation; a 5-centimeter mulch layer slows evaporation.\n- Unlike roof-collected rainwater, greywater requires\n- Unlike roof-collected rainwater, greywater requires plumbing separation and additional local approval.\n- Community Building Water Stewardship Plan Purpose Rainwater harvesting collects roof runoff for later non-potable use.",
+      "answer_status": "generated",
+      "generation_mode": "extractive_fallback",
+      "confidence": 0.609,
+      "answer_quality": {
+        "reference_claims": {
+          "expected": 2,
+          "matched": 1,
+          "score": 0.5,
+          "missing": [
+            "showers, bathroom sinks, or laundry"
+          ]
+        },
+        "reference_claim_correctness_proxy": 1.0,
+        "unsupported_reference_claims": [],
+        "relevance_proxy": 0.218,
+        "sentence_count": 6,
+        "lexically_supported_sentences": 6,
+        "unsupported_claim_rate_proxy": 0.0,
+        "repeated_sentence_pairs": []
+      },
+      "citations": {
+        "precision": 0.667,
+        "recall": 1.0,
+        "cited_documents": [
+          "community_water_plan.docx",
+          "community_water_plan.docx",
+          "community_water_plan.docx"
+        ],
+        "relevant_reference_quotes": [
+          "Greywater is lightly used water from showers, bathroom sinks, or laundry, excluding toilet wastewater.",
+          "Unlike roof-collected rainwater, greywater requires plumbing separation and additional local approval."
+        ]
+      },
+      "sentence_evidence_support_proxy": 1.0,
+      "abstained": false,
+      "context_resolution": null,
+      "retrieval_results": [
+        {
+          "chunk_id": "de45f941-836c-4742-af95-a00df5b38de3",
+          "document": "community_water_plan.docx",
+          "chunk_index": 1,
+          "relevance": 0.7037,
+          "text": "ored rainwater can reduce demand on treated municipal water for approved outdoor uses. Supply varies with rainfall, roof area, and tank capacity, so it cannot guarantee irrigation during a long dry period. For gardens and new trees, stored rainwater can supplement municipal irrigation; a 5-centimeter mulch layer slows evaporation. Maintenance Inspect roof screens and gutters after storms and remove leaves before they block flow. Empty and clean the first-flush device after each significant rainfall. Check the tank cover, mosquito screen, outlet, and overflow monthly. Record cleaning dates and repair leaks promptly. Greywater comparison Greywater is lightly used water from showers, bathroom sinks, or laundry, excluding toilet wastewater. Unlike roof-collected rainwater, greywater requires"
+        },
+        {
+          "chunk_id": "77cb6b95-e929-4fb2-a304-fc82cbbe0bf3",
+          "document": "community_water_plan.docx",
+          "chunk_index": 2,
+          "relevance": 0.5878,
+          "text": "om showers, bathroom sinks, or laundry, excluding toilet wastewater. Unlike roof-collected rainwater, greywater requires plumbing separation and additional local approval. A permitted greywater system should be used promptly and directed below the soil surface; it should not be sprayed on edible plant parts. Inspection schedule Component | Check | Interval Roof screen | Remove leaves and sediment | After storms First-flush device | Empty and clean chamber | After significant rain Storage tank | Check cover, screen, outlet, and overflow | Monthly"
+        },
+        {
+          "chunk_id": "e5403683-ce1e-451b-8124-5a62e3f02fed",
+          "document": "community_water_plan.docx",
+          "chunk_index": 0,
+          "relevance": 0.5363,
+          "text": "Community Building Water Stewardship Plan Purpose Rainwater harvesting collects roof runoff for later non-potable use. A community building can use stored water for landscape irrigation and cleaning when local rules permit. The system supplements, rather than replaces, the building's approved drinking-water supply. System components A basic system routes roof runoff through gutters and a leaf screen, diverts the initial roof wash with a first-flush device, filters remaining debris, and stores the water in a covered tank. An overflow pipe directs excess water to a safe drainage area. The tank label should state that the water is not for drinking. Benefits and limits Stored rainwater can reduce demand on treated municipal water for approved outdoor uses. Supply varies with rainfall, roof"
+        }
+      ],
+      "failures": [
+        "answer omitted reference claim(s)",
+        "citation precision below 100%"
+      ]
+    },
+    {
+      "id": "rainwater-summary",
+      "origin": "manually_annotated",
+      "intent": "summary",
+      "query": "Summarize how a rainwater system is operated and maintained.",
+      "answerable": true,
+      "resolved_query": "Summarize how a rainwater system is operated and maintained.",
+      "retrieval_status": "retrieved",
+      "retrieval_recall": 1.0,
+      "evidence_coverage": 1.0,
+      "first_relevant_rank": 2,
+      "reciprocal_rank": 0.5,
+      "relevant_evidence": {
+        "expected": 3,
+        "retrieved": 3,
+        "retrieved_quotes": [
+          "Inspect roof screens and gutters after storms and remove leaves before they block flow.",
+          "Empty and clean the first-flush device after each significant rainfall.",
+          "Check the tank cover, mosquito screen, outlet, and overflow monthly."
+        ],
+        "missing_quotes": []
+      },
+      "answer": "The knowledge base does not contain enough relevant information to answer this query.",
+      "answer_status": "insufficient_evidence",
+      "generation_mode": "none",
+      "confidence": 0.0,
+      "answer_quality": {
+        "reference_claims": {
+          "expected": 3,
+          "matched": 0,
+          "score": 0.0,
+          "missing": [
+            "Inspect roof screens",
+            "first-flush device",
+            "overflow monthly"
+          ]
+        },
+        "reference_claim_correctness_proxy": 0.0,
+        "unsupported_reference_claims": [],
+        "relevance_proxy": 0.0,
+        "sentence_count": 0,
+        "lexically_supported_sentences": 0,
+        "unsupported_claim_rate_proxy": 0.0,
+        "repeated_sentence_pairs": []
+      },
+      "citations": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "cited_documents": [],
+        "relevant_reference_quotes": []
+      },
+      "sentence_evidence_support_proxy": 1.0,
+      "abstained": true,
+      "context_resolution": null,
+      "retrieval_results": [
+        {
+          "chunk_id": "e5403683-ce1e-451b-8124-5a62e3f02fed",
+          "document": "community_water_plan.docx",
+          "chunk_index": 0,
+          "relevance": 0.6083,
+          "text": "Community Building Water Stewardship Plan Purpose Rainwater harvesting collects roof runoff for later non-potable use. A community building can use stored water for landscape irrigation and cleaning when local rules permit. The system supplements, rather than replaces, the building's approved drinking-water supply. System components A basic system routes roof runoff through gutters and a leaf screen, diverts the initial roof wash with a first-flush device, filters remaining debris, and stores the water in a covered tank. An overflow pipe directs excess water to a safe drainage area. The tank label should state that the water is not for drinking. Benefits and limits Stored rainwater can reduce demand on treated municipal water for approved outdoor uses. Supply varies with rainfall, roof"
+        },
+        {
+          "chunk_id": "de45f941-836c-4742-af95-a00df5b38de3",
+          "document": "community_water_plan.docx",
+          "chunk_index": 1,
+          "relevance": 0.5173,
+          "text": "ored rainwater can reduce demand on treated municipal water for approved outdoor uses. Supply varies with rainfall, roof area, and tank capacity, so it cannot guarantee irrigation during a long dry period. For gardens and new trees, stored rainwater can supplement municipal irrigation; a 5-centimeter mulch layer slows evaporation. Maintenance Inspect roof screens and gutters after storms and remove leaves before they block flow. Empty and clean the first-flush device after each significant rainfall. Check the tank cover, mosquito screen, outlet, and overflow monthly. Record cleaning dates and repair leaks promptly. Greywater comparison Greywater is lightly used water from showers, bathroom sinks, or laundry, excluding toilet wastewater. Unlike roof-collected rainwater, greywater requires"
+        },
+        {
+          "chunk_id": "77cb6b95-e929-4fb2-a304-fc82cbbe0bf3",
+          "document": "community_water_plan.docx",
+          "chunk_index": 2,
+          "relevance": 0.3902,
+          "text": "om showers, bathroom sinks, or laundry, excluding toilet wastewater. Unlike roof-collected rainwater, greywater requires plumbing separation and additional local approval. A permitted greywater system should be used promptly and directed below the soil surface; it should not be sprayed on edible plant parts. Inspection schedule Component | Check | Interval Roof screen | Remove leaves and sediment | After storms First-flush device | Empty and clean chamber | After significant rain Storage tank | Check cover, screen, outlet, and overflow | Monthly"
+        }
+      ],
+      "failures": [
+        "answer omitted reference claim(s)",
+        "citation evidence recall incomplete"
+      ]
+    },
+    {
+      "id": "cross-document-tree-watering",
+      "origin": "manually_annotated",
+      "intent": "cross_document",
+      "query": "Which watering and soil-cover measures are recommended for new trees?",
+      "answerable": true,
+      "resolved_query": "Which watering and soil-cover measures are recommended for new trees?",
+      "retrieval_status": "retrieved",
+      "retrieval_recall": 0.5,
+      "evidence_coverage": 0.5,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "relevant_evidence": {
+        "expected": 2,
+        "retrieved": 1,
+        "retrieved_quotes": [
+          "During dry periods, use stored rainwater where available and apply a 5-centimeter organic mulch ring."
+        ],
+        "missing_quotes": [
+          "For gardens and new trees, stored rainwater can supplement municipal irrigation; a 5-centimeter mulch layer slows evaporation."
+        ]
+      },
+      "answer": "The knowledge base does not contain enough relevant information to answer this query.",
+      "answer_status": "insufficient_evidence",
+      "generation_mode": "none",
+      "confidence": 0.0,
+      "answer_quality": {
+        "reference_claims": {
+          "expected": 2,
+          "matched": 0,
+          "score": 0.0,
+          "missing": [
+            "stored rainwater",
+            "5-centimeter"
+          ]
+        },
+        "reference_claim_correctness_proxy": 0.0,
+        "unsupported_reference_claims": [],
+        "relevance_proxy": 0.0,
+        "sentence_count": 0,
+        "lexically_supported_sentences": 0,
+        "unsupported_claim_rate_proxy": 0.0,
+        "repeated_sentence_pairs": []
+      },
+      "citations": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "cited_documents": [],
+        "relevant_reference_quotes": []
+      },
+      "sentence_evidence_support_proxy": 1.0,
+      "abstained": true,
+      "context_resolution": null,
+      "retrieval_results": [
+        {
+          "chunk_id": "412a04cc-73b2-4811-ac43-f18db609d8d3",
+          "document": "urban_tree_canopy_guide.pdf",
+          "chunk_index": 2,
+          "relevance": 0.5536,
+          "text": "ly until the root zone is moist. Stake only when the tree cannot remain upright without support. MAINTENANCE AND DROUGHT During the first two growing seasons, inspect young trees monthly and water when the upper soil begins to dry. During dry periods, use stored rainwater where available and apply a 5-centimeter organic mulch ring. Keep mulch clear of the trunk to reduce decay risk. Remove broken branches with clean tools and record each inspection. MONITORING AND EXAMPLES A maintenance log should record the date, soil condition, watering amount, visible damage, and action taken. For example, a street with compacted paving may use structural soil cells, while a wide park verge may use an open soil bed. Reassess survival after each growing season and replace dead trees with a species"
+        },
+        {
+          "chunk_id": "b4dcf53e-38b3-4aba-8202-b77a7ee22c8b",
+          "document": "urban_tree_canopy_guide.pdf",
+          "chunk_index": 0,
+          "relevance": 0.4732,
+          "text": "URBAN TREE CANOPY FIELD GUIDE PURPOSE AND SCOPE An urban tree canopy is the layer of leaves, branches, and stems that covers the ground when viewed from above. This field guide helps local teams plan, establish, and maintain trees along streets and in public spaces. It is intended for municipal crews, neighbourhood groups, and landscape contractors. CANOPY BENEFITS Mature trees shade pavement and building walls, reducing heat absorbed during the day. Their leaves intercept rainfall and slow the movement of water toward storm drains. Trees also provide habitat and make walking routes more comfortable. Benefits depend on healthy trees, appropriate species, and long-term maintenance. PLANTING SITE CLASSIFICATION Planting sites are grouped by available rooting space. Open soil beds allow"
+        },
+        {
+          "chunk_id": "d9d6b97d-df7b-4b4f-9118-f7bdc490b026",
+          "document": "urban_tree_canopy_guide.pdf",
+          "chunk_index": 1,
+          "relevance": 0.4651,
+          "text": "rm maintenance. PLANTING SITE CLASSIFICATION Planting sites are grouped by available rooting space. Open soil beds allow roots to spread into connected ground. Structural soil cells support pavement while leaving room for roots beneath it. Suspended pavement systems carry surface loads above a protected soil volume. The site assessment records utilities, soil volume, drainage, and clearance before a design is selected. ESTABLISHMENT PROCESS Before planting, confirm underground utility locations, test drainage, and prepare a rooting area appropriate to the selected species. Set the root flare level with the finished ground, backfill with the excavated soil, and water slowly until the root zone is moist. Stake only when the tree cannot remain upright without support. MAINTENANCE AND DROUGHT"
+        }
+      ],
+      "failures": [
+        "retrieval evidence incomplete",
+        "answer omitted reference claim(s)",
+        "citation evidence recall incomplete"
+      ]
+    },
+    {
+      "id": "observatory-multipart",
+      "origin": "manually_annotated",
+      "intent": "multi_part",
+      "query": "Describe the observatory opening checks and the steps for safely closing a session.",
+      "answerable": true,
+      "resolved_query": "Describe the observatory opening checks and the steps for safely closing a session.",
+      "retrieval_status": "retrieved",
+      "retrieval_recall": 1.0,
+      "evidence_coverage": 1.0,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "relevant_evidence": {
+        "expected": 4,
+        "retrieved": 4,
+        "retrieved_quotes": [
+          "Confirm that the weather forecast and all-sky camera show no approaching lightning or unsafe wind.",
+          "Inspect the dome path and observing floor for water, loose cables, or objects that could obstruct movement.",
+          "Park the telescope in its marked home position before closing the dome.",
+          "Confirm the dome is closed, secure the entrance, and record the end time, unresolved faults, and next operator handoff."
+        ],
+        "missing_quotes": []
+      },
+      "answer": "The knowledge base does not contain enough relevant information to answer this query.",
+      "answer_status": "insufficient_evidence",
+      "generation_mode": "none",
+      "confidence": 0.0,
+      "answer_quality": {
+        "reference_claims": {
+          "expected": 4,
+          "matched": 0,
+          "score": 0.0,
+          "missing": [
+            "no approaching lightning",
+            "loose cables",
+            "home position",
+            "secure the entrance"
+          ]
+        },
+        "reference_claim_correctness_proxy": 0.0,
+        "unsupported_reference_claims": [],
+        "relevance_proxy": 0.0,
+        "sentence_count": 0,
+        "lexically_supported_sentences": 0,
+        "unsupported_claim_rate_proxy": 0.0,
+        "repeated_sentence_pairs": []
+      },
+      "citations": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "cited_documents": [],
+        "relevant_reference_quotes": []
+      },
+      "sentence_evidence_support_proxy": 1.0,
+      "abstained": true,
+      "context_resolution": null,
+      "retrieval_results": [
+        {
+          "chunk_id": "2cfa1d5f-c011-4ce8-8cd4-0e221467310e",
+          "document": "observatory_operations.txt",
+          "chunk_index": 0,
+          "relevance": 0.6524,
+          "text": "SMALL OBSERVATORY OPERATIONS MANUAL Purpose This manual describes a repeatable observing session for a small, staffed observatory. The operator is responsible for equipment checks, weather monitoring, visitor safety, and a complete session log. Opening checks 1. Confirm that the weather forecast and all-sky camera show no approaching lightning or unsafe wind. 2. Inspect the dome path and observing floor for water, loose cables, or objects that could obstruct movement. 3. Switch on the mount and control computer, then verify the local time and location settings before slewing the telescope. 4. Record the instrument, operator, start time, and sky conditions in the log. Focusing and calibration Point the telescope at a bright, isolated star above the horizon. Capture a short exposure, adjust"
+        },
+        {
+          "chunk_id": "bb6aae8f-78d1-46c3-a00d-9d21f43ef9e0",
+          "document": "observatory_operations.txt",
+          "chunk_index": 2,
+          "relevance": 0.6109,
+          "text": "t time in the log. Closing procedure 1. Stop exposures and save image files with their observation metadata. 2. Park the telescope in its marked home position before closing the dome. 3. Turn off instrument power using the equipment sequence; do not disconnect active storage devices. 4. Confirm the dome is closed, secure the entrance, and record the end time, unresolved faults, and next operator handoff. Worked example On a partly cloudy evening, an operator completed the opening checks and focused on a bright star. When clouds covered the field, the operator paused the sequence, saved the images, and waited for conditions to clear. The log contained both the interruption and the restart time."
+        },
+        {
+          "chunk_id": "3fbd6c40-2bcf-4c30-89ba-60427cca1c1d",
+          "document": "observatory_operations.txt",
+          "chunk_index": 1,
+          "relevance": 0.5302,
+          "text": "using and calibration Point the telescope at a bright, isolated star above the horizon. Capture a short exposure, adjust focus until the star image is smallest, and record the focus position. If the detector has a dust pattern, take a flat-field frame using an evenly illuminated panel. Calibration frames should be labelled with the instrument, filter, exposure, and date. Weather interruption If clouds arrive, pause long exposures and save the current sequence. If lightning is detected nearby, close the dome and move visitors indoors. Do not resume observing until the all-sky camera and local forecast show that the hazard has passed. Record the interruption and restart time in the log. Closing procedure 1. Stop exposures and save image files with their observation metadata. 2. Park the"
+        }
+      ],
+      "failures": [
+        "answer omitted reference claim(s)",
+        "citation evidence recall incomplete"
+      ]
+    },
+    {
+      "id": "observatory-weather",
+      "origin": "manually_annotated",
+      "intent": "process",
+      "query": "What should an observatory operator do if clouds arrive?",
+      "answerable": true,
+      "resolved_query": "What should an observatory operator do if clouds arrive?",
+      "retrieval_status": "retrieved",
+      "retrieval_recall": 1.0,
+      "evidence_coverage": 1.0,
+      "first_relevant_rank": 2,
+      "reciprocal_rank": 0.5,
+      "relevant_evidence": {
+        "expected": 2,
+        "retrieved": 2,
+        "retrieved_quotes": [
+          "If clouds arrive, pause long exposures and save the current sequence.",
+          "Do not resume observing until the all-sky camera and local forecast show that the hazard has passed."
+        ],
+        "missing_quotes": []
+      },
+      "answer": "Weather interruption If clouds arrive, pause long exposures and save the current sequence.\n\nWhen clouds covered the field, the operator paused the sequence, saved the images, and waited for conditions to clear.",
+      "answer_status": "generated",
+      "generation_mode": "extractive_fallback",
+      "confidence": 0.509,
+      "answer_quality": {
+        "reference_claims": {
+          "expected": 2,
+          "matched": 1,
+          "score": 0.5,
+          "missing": [
+            "hazard has passed"
+          ]
+        },
+        "reference_claim_correctness_proxy": 1.0,
+        "unsupported_reference_claims": [],
+        "relevance_proxy": 0.474,
+        "sentence_count": 2,
+        "lexically_supported_sentences": 2,
+        "unsupported_claim_rate_proxy": 0.0,
+        "repeated_sentence_pairs": []
+      },
+      "citations": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "cited_documents": [
+          "observatory_operations.txt",
+          "observatory_operations.txt"
+        ],
+        "relevant_reference_quotes": [
+          "If clouds arrive, pause long exposures and save the current sequence.",
+          "Do not resume observing until the all-sky camera and local forecast show that the hazard has passed."
+        ]
+      },
+      "sentence_evidence_support_proxy": 1.0,
+      "abstained": false,
+      "context_resolution": null,
+      "retrieval_results": [
+        {
+          "chunk_id": "2cfa1d5f-c011-4ce8-8cd4-0e221467310e",
+          "document": "observatory_operations.txt",
+          "chunk_index": 0,
+          "relevance": 0.5885,
+          "text": "SMALL OBSERVATORY OPERATIONS MANUAL Purpose This manual describes a repeatable observing session for a small, staffed observatory. The operator is responsible for equipment checks, weather monitoring, visitor safety, and a complete session log. Opening checks 1. Confirm that the weather forecast and all-sky camera show no approaching lightning or unsafe wind. 2. Inspect the dome path and observing floor for water, loose cables, or objects that could obstruct movement. 3. Switch on the mount and control computer, then verify the local time and location settings before slewing the telescope. 4. Record the instrument, operator, start time, and sky conditions in the log. Focusing and calibration Point the telescope at a bright, isolated star above the horizon. Capture a short exposure, adjust"
+        },
+        {
+          "chunk_id": "3fbd6c40-2bcf-4c30-89ba-60427cca1c1d",
+          "document": "observatory_operations.txt",
+          "chunk_index": 1,
+          "relevance": 0.5227,
+          "text": "using and calibration Point the telescope at a bright, isolated star above the horizon. Capture a short exposure, adjust focus until the star image is smallest, and record the focus position. If the detector has a dust pattern, take a flat-field frame using an evenly illuminated panel. Calibration frames should be labelled with the instrument, filter, exposure, and date. Weather interruption If clouds arrive, pause long exposures and save the current sequence. If lightning is detected nearby, close the dome and move visitors indoors. Do not resume observing until the all-sky camera and local forecast show that the hazard has passed. Record the interruption and restart time in the log. Closing procedure 1. Stop exposures and save image files with their observation metadata. 2. Park the"
+        },
+        {
+          "chunk_id": "bb6aae8f-78d1-46c3-a00d-9d21f43ef9e0",
+          "document": "observatory_operations.txt",
+          "chunk_index": 2,
+          "relevance": 0.4948,
+          "text": "t time in the log. Closing procedure 1. Stop exposures and save image files with their observation metadata. 2. Park the telescope in its marked home position before closing the dome. 3. Turn off instrument power using the equipment sequence; do not disconnect active storage devices. 4. Confirm the dome is closed, secure the entrance, and record the end time, unresolved faults, and next operator handoff. Worked example On a partly cloudy evening, an operator completed the opening checks and focused on a bright star. When clouds covered the field, the operator paused the sequence, saved the images, and waited for conditions to clear. The log contained both the interruption and the restart time."
+        }
+      ],
+      "failures": [
+        "answer omitted reference claim(s)",
+        "citation precision below 100%"
+      ]
+    },
+    {
+      "id": "contextual-rainwater-followup",
+      "origin": "manually_annotated",
+      "intent": "contextual_follow_up",
+      "query": "What are its benefits?",
+      "answerable": true,
+      "resolved_query": "What are the benefits of rainwater harvesting?",
+      "retrieval_status": "retrieved",
+      "retrieval_recall": 1.0,
+      "evidence_coverage": 1.0,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "relevant_evidence": {
+        "expected": 1,
+        "retrieved": 1,
+        "retrieved_quotes": [
+          "Stored rainwater can reduce demand on treated municipal water for approved outdoor uses."
+        ],
+        "missing_quotes": []
+      },
+      "answer": "Community Building Water Stewardship Plan Purpose Rainwater harvesting collects roof runoff for later non-potable use.\n\nBenefits and limits Stored rainwater can reduce demand on treated municipal water for approved outdoor uses.",
+      "answer_status": "generated",
+      "generation_mode": "extractive_fallback",
+      "confidence": 0.618,
+      "answer_quality": {
+        "reference_claims": {
+          "expected": 2,
+          "matched": 2,
+          "score": 1.0,
+          "missing": []
+        },
+        "reference_claim_correctness_proxy": 1.0,
+        "unsupported_reference_claims": [],
+        "relevance_proxy": 0.44,
+        "sentence_count": 2,
+        "lexically_supported_sentences": 2,
+        "unsupported_claim_rate_proxy": 0.0,
+        "repeated_sentence_pairs": []
+      },
+      "citations": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "cited_documents": [
+          "community_water_plan.docx"
+        ],
+        "relevant_reference_quotes": [
+          "Stored rainwater can reduce demand on treated municipal water for approved outdoor uses."
+        ]
+      },
+      "sentence_evidence_support_proxy": 1.0,
+      "abstained": false,
+      "context_resolution": {
+        "expected": "What are the benefits of rainwater harvesting?",
+        "actual": "What are the benefits of rainwater harvesting?",
+        "correct": true,
+        "context_retained": true,
+        "search_query_matches_resolution": true,
+        "prior_topic_leaked_into_resolved_query": false
+      },
+      "retrieval_results": [
+        {
+          "chunk_id": "e5403683-ce1e-451b-8124-5a62e3f02fed",
+          "document": "community_water_plan.docx",
+          "chunk_index": 0,
+          "relevance": 0.6175,
+          "text": "Community Building Water Stewardship Plan Purpose Rainwater harvesting collects roof runoff for later non-potable use. A community building can use stored water for landscape irrigation and cleaning when local rules permit. The system supplements, rather than replaces, the building's approved drinking-water supply. System components A basic system routes roof runoff through gutters and a leaf screen, diverts the initial roof wash with a first-flush device, filters remaining debris, and stores the water in a covered tank. An overflow pipe directs excess water to a safe drainage area. The tank label should state that the water is not for drinking. Benefits and limits Stored rainwater can reduce demand on treated municipal water for approved outdoor uses. Supply varies with rainfall, roof"
+        },
+        {
+          "chunk_id": "de45f941-836c-4742-af95-a00df5b38de3",
+          "document": "community_water_plan.docx",
+          "chunk_index": 1,
+          "relevance": 0.5161,
+          "text": "ored rainwater can reduce demand on treated municipal water for approved outdoor uses. Supply varies with rainfall, roof area, and tank capacity, so it cannot guarantee irrigation during a long dry period. For gardens and new trees, stored rainwater can supplement municipal irrigation; a 5-centimeter mulch layer slows evaporation. Maintenance Inspect roof screens and gutters after storms and remove leaves before they block flow. Empty and clean the first-flush device after each significant rainfall. Check the tank cover, mosquito screen, outlet, and overflow monthly. Record cleaning dates and repair leaks promptly. Greywater comparison Greywater is lightly used water from showers, bathroom sinks, or laundry, excluding toilet wastewater. Unlike roof-collected rainwater, greywater requires"
+        },
+        {
+          "chunk_id": "77cb6b95-e929-4fb2-a304-fc82cbbe0bf3",
+          "document": "community_water_plan.docx",
+          "chunk_index": 2,
+          "relevance": 0.3616,
+          "text": "om showers, bathroom sinks, or laundry, excluding toilet wastewater. Unlike roof-collected rainwater, greywater requires plumbing separation and additional local approval. A permitted greywater system should be used promptly and directed below the soil surface; it should not be sprayed on edible plant parts. Inspection schedule Component | Check | Interval Roof screen | Remove leaves and sediment | After storms First-flush device | Empty and clean chamber | After significant rain Storage tank | Check cover, screen, outlet, and overflow | Monthly"
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "csv-harbor-trend",
+      "origin": "manually_annotated",
+      "intent": "cross_section",
+      "query": "How did Harbor Ferry boardings change from Q1 through Q4?",
+      "answerable": true,
+      "resolved_query": "How did Harbor Ferry boardings change from Q1 through Q4?",
+      "retrieval_status": "retrieved",
+      "retrieval_recall": 1.0,
+      "evidence_coverage": 1.0,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "relevant_evidence": {
+        "expected": 4,
+        "retrieved": 4,
+        "retrieved_quotes": [
+          "Q1 | Harbor | Ferry | 18200 | 91 | Added a morning departure",
+          "Q2 | Harbor | Ferry | 19600 | 93 | Added a morning departure",
+          "Q3 | Harbor | Ferry | 21100 | 92 | Added a morning departure",
+          "Q4 | Harbor | Ferry | 20700 | 94 | Added a morning departure"
+        ],
+        "missing_quotes": []
+      },
+      "answer": "The knowledge base does not contain enough relevant information to answer this query.",
+      "answer_status": "insufficient_evidence",
+      "generation_mode": "none",
+      "confidence": 0.0,
+      "answer_quality": {
+        "reference_claims": {
+          "expected": 4,
+          "matched": 0,
+          "score": 0.0,
+          "missing": [
+            "18200",
+            "19600",
+            "21100",
+            "20700"
+          ]
+        },
+        "reference_claim_correctness_proxy": 0.0,
+        "unsupported_reference_claims": [],
+        "relevance_proxy": 0.0,
+        "sentence_count": 0,
+        "lexically_supported_sentences": 0,
+        "unsupported_claim_rate_proxy": 0.0,
+        "repeated_sentence_pairs": []
+      },
+      "citations": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "cited_documents": [],
+        "relevant_reference_quotes": []
+      },
+      "sentence_evidence_support_proxy": 1.0,
+      "abstained": true,
+      "context_resolution": null,
+      "retrieval_results": [
+        {
+          "chunk_id": "39fd8a4f-b4a0-4055-aebf-55323f2aeaf2",
+          "document": "regional_transit_metrics.csv",
+          "chunk_index": 0,
+          "relevance": 0.4774,
+          "text": "period | district | service | boardings | on_time_percent | change Q1 | Harbor | Ferry | 18200 | 91 | Added a morning departure Q2 | Harbor | Ferry | 19600 | 93 | Added a morning departure Q3 | Harbor | Ferry | 21100 | 92 | Added a morning departure Q4 | Harbor | Ferry | 20700 | 94 | Added a morning departure Q1 | Hill | Shuttle | 12400 | 88 | Adjusted transfer timing Q2 | Hill | Shuttle | 13100 | 90 | Adjusted transfer timing Q3 | Hill | Shuttle | 12900 | 89 | Adjusted transfer timing Q4 | Hill | Shuttle | 14500 | 92 | Adjusted transfer timing"
+        }
+      ],
+      "failures": [
+        "answer omitted reference claim(s)",
+        "citation evidence recall incomplete"
+      ]
+    },
+    {
+      "id": "csv-service-comparison",
+      "origin": "manually_annotated",
+      "intent": "comparison",
+      "query": "Compare the Q4 on-time percentages for Harbor Ferry and Hill Shuttle.",
+      "answerable": true,
+      "resolved_query": "Compare the Q4 on-time percentages for Harbor Ferry and Hill Shuttle.",
+      "retrieval_status": "retrieved",
+      "retrieval_recall": 1.0,
+      "evidence_coverage": 1.0,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "relevant_evidence": {
+        "expected": 2,
+        "retrieved": 2,
+        "retrieved_quotes": [
+          "Q4 | Harbor | Ferry | 20700 | 94 | Added a morning departure",
+          "Q4 | Hill | Shuttle | 14500 | 92 | Adjusted transfer timing"
+        ],
+        "missing_quotes": []
+      },
+      "answer": "- period | district | service | boardings | on_time_percent | change Q1 | Harbor | Ferry | 18200 | 91 | Added a morning departure Q2 | Harbor | Ferry | 19600 | 93 | Added a morning departure Q3 | Harbor | Ferry | 21100 | 92 | Added a morning departure Q4 | Harbor | Ferry | 20700 | 94 | Added a morning departure Q1 | Hill | Shuttle | 12400 | 88 | Adjusted transfer timing Q2 | Hill | Shuttle | 13100 | 90 | Adjusted transfer timing Q3 | Hill | Shuttle | 12900 | 89 | Adjusted transfer timing Q4 | Hill | Shuttle | 14500 | 92 | Adjusted transfer timing\n\nThe retrieved evidence is limited and may not be enough for a reliable answer.",
+      "answer_status": "low_confidence",
+      "generation_mode": "extractive_fallback",
+      "confidence": 0.408,
+      "answer_quality": {
+        "reference_claims": {
+          "expected": 2,
+          "matched": 2,
+          "score": 1.0,
+          "missing": []
+        },
+        "reference_claim_correctness_proxy": 1.0,
+        "unsupported_reference_claims": [],
+        "relevance_proxy": 0.394,
+        "sentence_count": 2,
+        "lexically_supported_sentences": 1,
+        "unsupported_claim_rate_proxy": 0.5,
+        "repeated_sentence_pairs": []
+      },
+      "citations": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "cited_documents": [
+          "regional_transit_metrics.csv"
+        ],
+        "relevant_reference_quotes": [
+          "Q4 | Harbor | Ferry | 20700 | 94 | Added a morning departure",
+          "Q4 | Hill | Shuttle | 14500 | 92 | Adjusted transfer timing"
+        ]
+      },
+      "sentence_evidence_support_proxy": 0.5,
+      "abstained": false,
+      "context_resolution": null,
+      "retrieval_results": [
+        {
+          "chunk_id": "39fd8a4f-b4a0-4055-aebf-55323f2aeaf2",
+          "document": "regional_transit_metrics.csv",
+          "chunk_index": 0,
+          "relevance": 0.5716,
+          "text": "period | district | service | boardings | on_time_percent | change Q1 | Harbor | Ferry | 18200 | 91 | Added a morning departure Q2 | Harbor | Ferry | 19600 | 93 | Added a morning departure Q3 | Harbor | Ferry | 21100 | 92 | Added a morning departure Q4 | Harbor | Ferry | 20700 | 94 | Added a morning departure Q1 | Hill | Shuttle | 12400 | 88 | Adjusted transfer timing Q2 | Hill | Shuttle | 13100 | 90 | Adjusted transfer timing Q3 | Hill | Shuttle | 12900 | 89 | Adjusted transfer timing Q4 | Hill | Shuttle | 14500 | 92 | Adjusted transfer timing"
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "unsupported-europa-temperature",
+      "origin": "manually_annotated",
+      "intent": "insufficient_evidence",
+      "query": "What is the average surface temperature of Europa?",
+      "answerable": false,
+      "resolved_query": "What is the average surface temperature of Europa?",
+      "retrieval_status": "no_relevant_results",
+      "retrieval_recall": 1.0,
+      "evidence_coverage": 1.0,
+      "first_relevant_rank": null,
+      "reciprocal_rank": 0.0,
+      "relevant_evidence": {
+        "expected": 0,
+        "retrieved": 0,
+        "retrieved_quotes": [],
+        "missing_quotes": []
+      },
+      "answer": "The knowledge base does not contain enough relevant information to answer this query.",
+      "answer_status": "insufficient_evidence",
+      "generation_mode": "none",
+      "confidence": 0.0,
+      "answer_quality": {
+        "reference_claims": {
+          "expected": 0,
+          "matched": 0,
+          "score": null,
+          "missing": []
+        },
+        "reference_claim_correctness_proxy": 1.0,
+        "unsupported_reference_claims": [],
+        "relevance_proxy": 0.0,
+        "sentence_count": 0,
+        "lexically_supported_sentences": 0,
+        "unsupported_claim_rate_proxy": 0.0,
+        "repeated_sentence_pairs": []
+      },
+      "citations": {
+        "precision": 0.0,
+        "recall": 1.0,
+        "cited_documents": [],
+        "relevant_reference_quotes": []
+      },
+      "sentence_evidence_support_proxy": 1.0,
+      "abstained": true,
+      "context_resolution": null,
+      "retrieval_results": [],
+      "failures": []
+    },
+    {
+      "id": "generated-section-urban_tree_canopy_guide-purpose-and-scope",
+      "origin": "programmatic",
+      "intent": "generated_section_summary",
+      "query": "Summarize the 'Purpose and scope' section.",
+      "answerable": true,
+      "resolved_query": "Summarize the 'Purpose and scope' section.",
+      "retrieval_status": "no_relevant_results",
+      "retrieval_recall": 0.0,
+      "evidence_coverage": 0.0,
+      "first_relevant_rank": null,
+      "reciprocal_rank": 0.0,
+      "relevant_evidence": {
+        "expected": 1,
+        "retrieved": 0,
+        "retrieved_quotes": [],
+        "missing_quotes": [
+          "An urban tree canopy is the layer of leaves, branches, and stems that covers the ground when viewed from above."
+        ]
+      },
+      "answer": "The knowledge base does not contain enough relevant information to answer this query.",
+      "answer_status": "insufficient_evidence",
+      "generation_mode": "none",
+      "confidence": 0.0,
+      "answer_quality": {
+        "reference_claims": {
+          "expected": 0,
+          "matched": 0,
+          "score": null,
+          "missing": []
+        },
+        "reference_claim_correctness_proxy": 1.0,
+        "unsupported_reference_claims": [],
+        "relevance_proxy": 0.0,
+        "sentence_count": 0,
+        "lexically_supported_sentences": 0,
+        "unsupported_claim_rate_proxy": 0.0,
+        "repeated_sentence_pairs": []
+      },
+      "citations": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "cited_documents": [],
+        "relevant_reference_quotes": []
+      },
+      "sentence_evidence_support_proxy": 1.0,
+      "abstained": true,
+      "context_resolution": null,
+      "retrieval_results": [],
+      "failures": [
+        "retrieval evidence incomplete",
+        "citation evidence recall incomplete"
+      ]
+    },
+    {
+      "id": "generated-section-urban_tree_canopy_guide-canopy-benefits",
+      "origin": "programmatic",
+      "intent": "generated_section_summary",
+      "query": "Summarize the 'Canopy benefits' section.",
+      "answerable": true,
+      "resolved_query": "Summarize the 'Canopy benefits' section.",
+      "retrieval_status": "retrieved",
+      "retrieval_recall": 1.0,
+      "evidence_coverage": 1.0,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "relevant_evidence": {
+        "expected": 1,
+        "retrieved": 1,
+        "retrieved_quotes": [
+          "Mature trees shade pavement and building walls, reducing heat absorbed during the day."
+        ],
+        "missing_quotes": []
+      },
+      "answer": "CANOPY BENEFITS Mature trees shade pavement and building walls, reducing heat absorbed during the day.\n\nThe retrieved evidence is limited and may not be enough for a reliable answer.",
+      "answer_status": "low_confidence",
+      "generation_mode": "extractive_fallback",
+      "confidence": 0.271,
+      "answer_quality": {
+        "reference_claims": {
+          "expected": 0,
+          "matched": 0,
+          "score": null,
+          "missing": []
+        },
+        "reference_claim_correctness_proxy": 1.0,
+        "unsupported_reference_claims": [],
+        "relevance_proxy": 0.619,
+        "sentence_count": 2,
+        "lexically_supported_sentences": 1,
+        "unsupported_claim_rate_proxy": 0.5,
+        "repeated_sentence_pairs": []
+      },
+      "citations": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "cited_documents": [
+          "urban_tree_canopy_guide.pdf"
+        ],
+        "relevant_reference_quotes": [
+          "Mature trees shade pavement and building walls, reducing heat absorbed during the day."
+        ]
+      },
+      "sentence_evidence_support_proxy": 0.5,
+      "abstained": false,
+      "context_resolution": null,
+      "retrieval_results": [
+        {
+          "chunk_id": "b4dcf53e-38b3-4aba-8202-b77a7ee22c8b",
+          "document": "urban_tree_canopy_guide.pdf",
+          "chunk_index": 0,
+          "relevance": 0.5413,
+          "text": "URBAN TREE CANOPY FIELD GUIDE PURPOSE AND SCOPE An urban tree canopy is the layer of leaves, branches, and stems that covers the ground when viewed from above. This field guide helps local teams plan, establish, and maintain trees along streets and in public spaces. It is intended for municipal crews, neighbourhood groups, and landscape contractors. CANOPY BENEFITS Mature trees shade pavement and building walls, reducing heat absorbed during the day. Their leaves intercept rainfall and slow the movement of water toward storm drains. Trees also provide habitat and make walking routes more comfortable. Benefits depend on healthy trees, appropriate species, and long-term maintenance. PLANTING SITE CLASSIFICATION Planting sites are grouped by available rooting space. Open soil beds allow"
+        },
+        {
+          "chunk_id": "f64171d5-4ed7-4424-a0dc-c6c6ce86825a",
+          "document": "urban_tree_canopy_guide.pdf",
+          "chunk_index": 3,
+          "relevance": 0.3407,
+          "text": "e park verge may use an open soil bed. Reassess survival after each growing season and replace dead trees with a species suited to the observed site conditions."
+        },
+        {
+          "chunk_id": "e5403683-ce1e-451b-8124-5a62e3f02fed",
+          "document": "community_water_plan.docx",
+          "chunk_index": 0,
+          "relevance": 0.3355,
+          "text": "Community Building Water Stewardship Plan Purpose Rainwater harvesting collects roof runoff for later non-potable use. A community building can use stored water for landscape irrigation and cleaning when local rules permit. The system supplements, rather than replaces, the building's approved drinking-water supply. System components A basic system routes roof runoff through gutters and a leaf screen, diverts the initial roof wash with a first-flush device, filters remaining debris, and stores the water in a covered tank. An overflow pipe directs excess water to a safe drainage area. The tank label should state that the water is not for drinking. Benefits and limits Stored rainwater can reduce demand on treated municipal water for approved outdoor uses. Supply varies with rainfall, roof"
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "generated-section-urban_tree_canopy_guide-planting-site-classification",
+      "origin": "programmatic",
+      "intent": "generated_section_summary",
+      "query": "Summarize the 'Planting site classification' section.",
+      "answerable": true,
+      "resolved_query": "Summarize the 'Planting site classification' section.",
+      "retrieval_status": "retrieved",
+      "retrieval_recall": 1.0,
+      "evidence_coverage": 1.0,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "relevant_evidence": {
+        "expected": 1,
+        "retrieved": 1,
+        "retrieved_quotes": [
+          "Planting sites are grouped by available rooting space."
+        ],
+        "missing_quotes": []
+      },
+      "answer": "PLANTING SITE CLASSIFICATION Planting sites are grouped by available rooting space.\n\nThe retrieved evidence is limited and may not be enough for a reliable answer.",
+      "answer_status": "low_confidence",
+      "generation_mode": "extractive_fallback",
+      "confidence": 0.33,
+      "answer_quality": {
+        "reference_claims": {
+          "expected": 0,
+          "matched": 0,
+          "score": null,
+          "missing": []
+        },
+        "reference_claim_correctness_proxy": 1.0,
+        "unsupported_reference_claims": [],
+        "relevance_proxy": 0.5,
+        "sentence_count": 2,
+        "lexically_supported_sentences": 1,
+        "unsupported_claim_rate_proxy": 0.5,
+        "repeated_sentence_pairs": []
+      },
+      "citations": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "cited_documents": [
+          "urban_tree_canopy_guide.pdf"
+        ],
+        "relevant_reference_quotes": [
+          "Planting sites are grouped by available rooting space."
+        ]
+      },
+      "sentence_evidence_support_proxy": 0.5,
+      "abstained": false,
+      "context_resolution": null,
+      "retrieval_results": [
+        {
+          "chunk_id": "d9d6b97d-df7b-4b4f-9118-f7bdc490b026",
+          "document": "urban_tree_canopy_guide.pdf",
+          "chunk_index": 1,
+          "relevance": 0.5504,
+          "text": "rm maintenance. PLANTING SITE CLASSIFICATION Planting sites are grouped by available rooting space. Open soil beds allow roots to spread into connected ground. Structural soil cells support pavement while leaving room for roots beneath it. Suspended pavement systems carry surface loads above a protected soil volume. The site assessment records utilities, soil volume, drainage, and clearance before a design is selected. ESTABLISHMENT PROCESS Before planting, confirm underground utility locations, test drainage, and prepare a rooting area appropriate to the selected species. Set the root flare level with the finished ground, backfill with the excavated soil, and water slowly until the root zone is moist. Stake only when the tree cannot remain upright without support. MAINTENANCE AND DROUGHT"
+        },
+        {
+          "chunk_id": "b4dcf53e-38b3-4aba-8202-b77a7ee22c8b",
+          "document": "urban_tree_canopy_guide.pdf",
+          "chunk_index": 0,
+          "relevance": 0.4633,
+          "text": "URBAN TREE CANOPY FIELD GUIDE PURPOSE AND SCOPE An urban tree canopy is the layer of leaves, branches, and stems that covers the ground when viewed from above. This field guide helps local teams plan, establish, and maintain trees along streets and in public spaces. It is intended for municipal crews, neighbourhood groups, and landscape contractors. CANOPY BENEFITS Mature trees shade pavement and building walls, reducing heat absorbed during the day. Their leaves intercept rainfall and slow the movement of water toward storm drains. Trees also provide habitat and make walking routes more comfortable. Benefits depend on healthy trees, appropriate species, and long-term maintenance. PLANTING SITE CLASSIFICATION Planting sites are grouped by available rooting space. Open soil beds allow"
+        },
+        {
+          "chunk_id": "f64171d5-4ed7-4424-a0dc-c6c6ce86825a",
+          "document": "urban_tree_canopy_guide.pdf",
+          "chunk_index": 3,
+          "relevance": 0.3989,
+          "text": "e park verge may use an open soil bed. Reassess survival after each growing season and replace dead trees with a species suited to the observed site conditions."
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "generated-section-urban_tree_canopy_guide-establishment-process",
+      "origin": "programmatic",
+      "intent": "generated_section_summary",
+      "query": "Summarize the 'Establishment process' section.",
+      "answerable": true,
+      "resolved_query": "Summarize the 'Establishment process' section.",
+      "retrieval_status": "retrieved",
+      "retrieval_recall": 0.0,
+      "evidence_coverage": 0.0,
+      "first_relevant_rank": null,
+      "reciprocal_rank": 0.0,
+      "relevant_evidence": {
+        "expected": 1,
+        "retrieved": 0,
+        "retrieved_quotes": [],
+        "missing_quotes": [
+          "Before planting, confirm underground utility locations, test drainage, and prepare a rooting area appropriate to the selected species."
+        ]
+      },
+      "answer": "The knowledge base does not contain enough relevant information to answer this query.",
+      "answer_status": "insufficient_evidence",
+      "generation_mode": "none",
+      "confidence": 0.0,
+      "answer_quality": {
+        "reference_claims": {
+          "expected": 0,
+          "matched": 0,
+          "score": null,
+          "missing": []
+        },
+        "reference_claim_correctness_proxy": 1.0,
+        "unsupported_reference_claims": [],
+        "relevance_proxy": 0.0,
+        "sentence_count": 0,
+        "lexically_supported_sentences": 0,
+        "unsupported_claim_rate_proxy": 0.0,
+        "repeated_sentence_pairs": []
+      },
+      "citations": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "cited_documents": [],
+        "relevant_reference_quotes": []
+      },
+      "sentence_evidence_support_proxy": 1.0,
+      "abstained": true,
+      "context_resolution": null,
+      "retrieval_results": [
+        {
+          "chunk_id": "39fd8a4f-b4a0-4055-aebf-55323f2aeaf2",
+          "document": "regional_transit_metrics.csv",
+          "chunk_index": 0,
+          "relevance": 0.3122,
+          "text": "period | district | service | boardings | on_time_percent | change Q1 | Harbor | Ferry | 18200 | 91 | Added a morning departure Q2 | Harbor | Ferry | 19600 | 93 | Added a morning departure Q3 | Harbor | Ferry | 21100 | 92 | Added a morning departure Q4 | Harbor | Ferry | 20700 | 94 | Added a morning departure Q1 | Hill | Shuttle | 12400 | 88 | Adjusted transfer timing Q2 | Hill | Shuttle | 13100 | 90 | Adjusted transfer timing Q3 | Hill | Shuttle | 12900 | 89 | Adjusted transfer timing Q4 | Hill | Shuttle | 14500 | 92 | Adjusted transfer timing"
+        }
+      ],
+      "failures": [
+        "retrieval evidence incomplete",
+        "citation evidence recall incomplete"
+      ]
+    },
+    {
+      "id": "generated-section-urban_tree_canopy_guide-maintenance-and-drought",
+      "origin": "programmatic",
+      "intent": "generated_section_summary",
+      "query": "Summarize the 'Maintenance and drought' section.",
+      "answerable": true,
+      "resolved_query": "Summarize the 'Maintenance and drought' section.",
+      "retrieval_status": "retrieved",
+      "retrieval_recall": 1.0,
+      "evidence_coverage": 1.0,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "relevant_evidence": {
+        "expected": 1,
+        "retrieved": 1,
+        "retrieved_quotes": [
+          "During the first two growing seasons, inspect young trees monthly and water when the upper soil begins to dry."
+        ],
+        "missing_quotes": []
+      },
+      "answer": "MAINTENANCE AND DROUGHT During the first two growing seasons, inspect young trees monthly and water when the upper soil begins to dry.\n\nThe retrieved evidence is limited and may not be enough for a reliable answer.",
+      "answer_status": "low_confidence",
+      "generation_mode": "extractive_fallback",
+      "confidence": 0.243,
+      "answer_quality": {
+        "reference_claims": {
+          "expected": 0,
+          "matched": 0,
+          "score": null,
+          "missing": []
+        },
+        "reference_claim_correctness_proxy": 1.0,
+        "unsupported_reference_claims": [],
+        "relevance_proxy": 0.667,
+        "sentence_count": 2,
+        "lexically_supported_sentences": 1,
+        "unsupported_claim_rate_proxy": 0.5,
+        "repeated_sentence_pairs": []
+      },
+      "citations": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "cited_documents": [
+          "urban_tree_canopy_guide.pdf"
+        ],
+        "relevant_reference_quotes": [
+          "During the first two growing seasons, inspect young trees monthly and water when the upper soil begins to dry."
+        ]
+      },
+      "sentence_evidence_support_proxy": 0.5,
+      "abstained": false,
+      "context_resolution": null,
+      "retrieval_results": [
+        {
+          "chunk_id": "412a04cc-73b2-4811-ac43-f18db609d8d3",
+          "document": "urban_tree_canopy_guide.pdf",
+          "chunk_index": 2,
+          "relevance": 0.4856,
+          "text": "ly until the root zone is moist. Stake only when the tree cannot remain upright without support. MAINTENANCE AND DROUGHT During the first two growing seasons, inspect young trees monthly and water when the upper soil begins to dry. During dry periods, use stored rainwater where available and apply a 5-centimeter organic mulch ring. Keep mulch clear of the trunk to reduce decay risk. Remove broken branches with clean tools and record each inspection. MONITORING AND EXAMPLES A maintenance log should record the date, soil condition, watering amount, visible damage, and action taken. For example, a street with compacted paving may use structural soil cells, while a wide park verge may use an open soil bed. Reassess survival after each growing season and replace dead trees with a species"
+        },
+        {
+          "chunk_id": "de45f941-836c-4742-af95-a00df5b38de3",
+          "document": "community_water_plan.docx",
+          "chunk_index": 1,
+          "relevance": 0.4516,
+          "text": "ored rainwater can reduce demand on treated municipal water for approved outdoor uses. Supply varies with rainfall, roof area, and tank capacity, so it cannot guarantee irrigation during a long dry period. For gardens and new trees, stored rainwater can supplement municipal irrigation; a 5-centimeter mulch layer slows evaporation. Maintenance Inspect roof screens and gutters after storms and remove leaves before they block flow. Empty and clean the first-flush device after each significant rainfall. Check the tank cover, mosquito screen, outlet, and overflow monthly. Record cleaning dates and repair leaks promptly. Greywater comparison Greywater is lightly used water from showers, bathroom sinks, or laundry, excluding toilet wastewater. Unlike roof-collected rainwater, greywater requires"
+        },
+        {
+          "chunk_id": "e5403683-ce1e-451b-8124-5a62e3f02fed",
+          "document": "community_water_plan.docx",
+          "chunk_index": 0,
+          "relevance": 0.446,
+          "text": "Community Building Water Stewardship Plan Purpose Rainwater harvesting collects roof runoff for later non-potable use. A community building can use stored water for landscape irrigation and cleaning when local rules permit. The system supplements, rather than replaces, the building's approved drinking-water supply. System components A basic system routes roof runoff through gutters and a leaf screen, diverts the initial roof wash with a first-flush device, filters remaining debris, and stores the water in a covered tank. An overflow pipe directs excess water to a safe drainage area. The tank label should state that the water is not for drinking. Benefits and limits Stored rainwater can reduce demand on treated municipal water for approved outdoor uses. Supply varies with rainfall, roof"
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "generated-section-urban_tree_canopy_guide-monitoring-and-examples",
+      "origin": "programmatic",
+      "intent": "generated_section_summary",
+      "query": "Summarize the 'Monitoring and examples' section.",
+      "answerable": true,
+      "resolved_query": "Summarize the 'Monitoring and examples' section.",
+      "retrieval_status": "retrieved",
+      "retrieval_recall": 0.0,
+      "evidence_coverage": 0.0,
+      "first_relevant_rank": null,
+      "reciprocal_rank": 0.0,
+      "relevant_evidence": {
+        "expected": 1,
+        "retrieved": 0,
+        "retrieved_quotes": [],
+        "missing_quotes": [
+          "A maintenance log should record the date, soil condition, watering amount, visible damage, and action taken."
+        ]
+      },
+      "answer": "The knowledge base does not contain enough relevant information to answer this query.",
+      "answer_status": "insufficient_evidence",
+      "generation_mode": "none",
+      "confidence": 0.0,
+      "answer_quality": {
+        "reference_claims": {
+          "expected": 0,
+          "matched": 0,
+          "score": null,
+          "missing": []
+        },
+        "reference_claim_correctness_proxy": 1.0,
+        "unsupported_reference_claims": [],
+        "relevance_proxy": 0.0,
+        "sentence_count": 0,
+        "lexically_supported_sentences": 0,
+        "unsupported_claim_rate_proxy": 0.0,
+        "repeated_sentence_pairs": []
+      },
+      "citations": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "cited_documents": [],
+        "relevant_reference_quotes": []
+      },
+      "sentence_evidence_support_proxy": 1.0,
+      "abstained": true,
+      "context_resolution": null,
+      "retrieval_results": [
+        {
+          "chunk_id": "2cfa1d5f-c011-4ce8-8cd4-0e221467310e",
+          "document": "observatory_operations.txt",
+          "chunk_index": 0,
+          "relevance": 0.4324,
+          "text": "SMALL OBSERVATORY OPERATIONS MANUAL Purpose This manual describes a repeatable observing session for a small, staffed observatory. The operator is responsible for equipment checks, weather monitoring, visitor safety, and a complete session log. Opening checks 1. Confirm that the weather forecast and all-sky camera show no approaching lightning or unsafe wind. 2. Inspect the dome path and observing floor for water, loose cables, or objects that could obstruct movement. 3. Switch on the mount and control computer, then verify the local time and location settings before slewing the telescope. 4. Record the instrument, operator, start time, and sky conditions in the log. Focusing and calibration Point the telescope at a bright, isolated star above the horizon. Capture a short exposure, adjust"
+        },
+        {
+          "chunk_id": "3fbd6c40-2bcf-4c30-89ba-60427cca1c1d",
+          "document": "observatory_operations.txt",
+          "chunk_index": 1,
+          "relevance": 0.3203,
+          "text": "using and calibration Point the telescope at a bright, isolated star above the horizon. Capture a short exposure, adjust focus until the star image is smallest, and record the focus position. If the detector has a dust pattern, take a flat-field frame using an evenly illuminated panel. Calibration frames should be labelled with the instrument, filter, exposure, and date. Weather interruption If clouds arrive, pause long exposures and save the current sequence. If lightning is detected nearby, close the dome and move visitors indoors. Do not resume observing until the all-sky camera and local forecast show that the hazard has passed. Record the interruption and restart time in the log. Closing procedure 1. Stop exposures and save image files with their observation metadata. 2. Park the"
+        },
+        {
+          "chunk_id": "bb6aae8f-78d1-46c3-a00d-9d21f43ef9e0",
+          "document": "observatory_operations.txt",
+          "chunk_index": 2,
+          "relevance": 0.3274,
+          "text": "t time in the log. Closing procedure 1. Stop exposures and save image files with their observation metadata. 2. Park the telescope in its marked home position before closing the dome. 3. Turn off instrument power using the equipment sequence; do not disconnect active storage devices. 4. Confirm the dome is closed, secure the entrance, and record the end time, unresolved faults, and next operator handoff. Worked example On a partly cloudy evening, an operator completed the opening checks and focused on a bright star. When clouds covered the field, the operator paused the sequence, saved the images, and waited for conditions to clear. The log contained both the interruption and the restart time."
+        }
+      ],
+      "failures": [
+        "retrieval evidence incomplete",
+        "citation evidence recall incomplete"
+      ]
+    },
+    {
+      "id": "generated-section-community_water_plan-purpose",
+      "origin": "programmatic",
+      "intent": "generated_section_summary",
+      "query": "Summarize the 'Purpose' section.",
+      "answerable": true,
+      "resolved_query": "Summarize the 'Purpose' section.",
+      "retrieval_status": "no_relevant_results",
+      "retrieval_recall": 0.0,
+      "evidence_coverage": 0.0,
+      "first_relevant_rank": null,
+      "reciprocal_rank": 0.0,
+      "relevant_evidence": {
+        "expected": 1,
+        "retrieved": 0,
+        "retrieved_quotes": [],
+        "missing_quotes": [
+          "Rainwater harvesting collects roof runoff for later non-potable use."
+        ]
+      },
+      "answer": "The knowledge base does not contain enough relevant information to answer this query.",
+      "answer_status": "insufficient_evidence",
+      "generation_mode": "none",
+      "confidence": 0.0,
+      "answer_quality": {
+        "reference_claims": {
+          "expected": 0,
+          "matched": 0,
+          "score": null,
+          "missing": []
+        },
+        "reference_claim_correctness_proxy": 1.0,
+        "unsupported_reference_claims": [],
+        "relevance_proxy": 0.0,
+        "sentence_count": 0,
+        "lexically_supported_sentences": 0,
+        "unsupported_claim_rate_proxy": 0.0,
+        "repeated_sentence_pairs": []
+      },
+      "citations": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "cited_documents": [],
+        "relevant_reference_quotes": []
+      },
+      "sentence_evidence_support_proxy": 1.0,
+      "abstained": true,
+      "context_resolution": null,
+      "retrieval_results": [],
+      "failures": [
+        "retrieval evidence incomplete",
+        "citation evidence recall incomplete"
+      ]
+    },
+    {
+      "id": "generated-section-community_water_plan-system-components",
+      "origin": "programmatic",
+      "intent": "generated_section_summary",
+      "query": "Summarize the 'System components' section.",
+      "answerable": true,
+      "resolved_query": "Summarize the 'System components' section.",
+      "retrieval_status": "no_relevant_results",
+      "retrieval_recall": 0.0,
+      "evidence_coverage": 0.0,
+      "first_relevant_rank": null,
+      "reciprocal_rank": 0.0,
+      "relevant_evidence": {
+        "expected": 1,
+        "retrieved": 0,
+        "retrieved_quotes": [],
+        "missing_quotes": [
+          "A basic system routes roof runoff through gutters and a leaf screen, diverts the initial roof wash with a first-flush device, filters remaining debris, and stores the water in a covered tank."
+        ]
+      },
+      "answer": "The knowledge base does not contain enough relevant information to answer this query.",
+      "answer_status": "insufficient_evidence",
+      "generation_mode": "none",
+      "confidence": 0.0,
+      "answer_quality": {
+        "reference_claims": {
+          "expected": 0,
+          "matched": 0,
+          "score": null,
+          "missing": []
+        },
+        "reference_claim_correctness_proxy": 1.0,
+        "unsupported_reference_claims": [],
+        "relevance_proxy": 0.0,
+        "sentence_count": 0,
+        "lexically_supported_sentences": 0,
+        "unsupported_claim_rate_proxy": 0.0,
+        "repeated_sentence_pairs": []
+      },
+      "citations": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "cited_documents": [],
+        "relevant_reference_quotes": []
+      },
+      "sentence_evidence_support_proxy": 1.0,
+      "abstained": true,
+      "context_resolution": null,
+      "retrieval_results": [],
+      "failures": [
+        "retrieval evidence incomplete",
+        "citation evidence recall incomplete"
+      ]
+    },
+    {
+      "id": "generated-section-community_water_plan-benefits-and-limits",
+      "origin": "programmatic",
+      "intent": "generated_section_summary",
+      "query": "Summarize the 'Benefits and limits' section.",
+      "answerable": true,
+      "resolved_query": "Summarize the 'Benefits and limits' section.",
+      "retrieval_status": "no_relevant_results",
+      "retrieval_recall": 0.0,
+      "evidence_coverage": 0.0,
+      "first_relevant_rank": null,
+      "reciprocal_rank": 0.0,
+      "relevant_evidence": {
+        "expected": 1,
+        "retrieved": 0,
+        "retrieved_quotes": [],
+        "missing_quotes": [
+          "Stored rainwater can reduce demand on treated municipal water for approved outdoor uses."
+        ]
+      },
+      "answer": "The knowledge base does not contain enough relevant information to answer this query.",
+      "answer_status": "insufficient_evidence",
+      "generation_mode": "none",
+      "confidence": 0.0,
+      "answer_quality": {
+        "reference_claims": {
+          "expected": 0,
+          "matched": 0,
+          "score": null,
+          "missing": []
+        },
+        "reference_claim_correctness_proxy": 1.0,
+        "unsupported_reference_claims": [],
+        "relevance_proxy": 0.0,
+        "sentence_count": 0,
+        "lexically_supported_sentences": 0,
+        "unsupported_claim_rate_proxy": 0.0,
+        "repeated_sentence_pairs": []
+      },
+      "citations": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "cited_documents": [],
+        "relevant_reference_quotes": []
+      },
+      "sentence_evidence_support_proxy": 1.0,
+      "abstained": true,
+      "context_resolution": null,
+      "retrieval_results": [],
+      "failures": [
+        "retrieval evidence incomplete",
+        "citation evidence recall incomplete"
+      ]
+    },
+    {
+      "id": "generated-section-community_water_plan-maintenance",
+      "origin": "programmatic",
+      "intent": "generated_section_summary",
+      "query": "Summarize the 'Maintenance' section.",
+      "answerable": true,
+      "resolved_query": "Summarize the 'Maintenance' section.",
+      "retrieval_status": "retrieved",
+      "retrieval_recall": 0.0,
+      "evidence_coverage": 0.0,
+      "first_relevant_rank": null,
+      "reciprocal_rank": 0.0,
+      "relevant_evidence": {
+        "expected": 1,
+        "retrieved": 0,
+        "retrieved_quotes": [],
+        "missing_quotes": [
+          "Inspect roof screens and gutters after storms and remove leaves before they block flow."
+        ]
+      },
+      "answer": "The knowledge base does not contain enough relevant information to answer this query.",
+      "answer_status": "insufficient_evidence",
+      "generation_mode": "none",
+      "confidence": 0.0,
+      "answer_quality": {
+        "reference_claims": {
+          "expected": 0,
+          "matched": 0,
+          "score": null,
+          "missing": []
+        },
+        "reference_claim_correctness_proxy": 1.0,
+        "unsupported_reference_claims": [],
+        "relevance_proxy": 0.0,
+        "sentence_count": 0,
+        "lexically_supported_sentences": 0,
+        "unsupported_claim_rate_proxy": 0.0,
+        "repeated_sentence_pairs": []
+      },
+      "citations": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "cited_documents": [],
+        "relevant_reference_quotes": []
+      },
+      "sentence_evidence_support_proxy": 1.0,
+      "abstained": true,
+      "context_resolution": null,
+      "retrieval_results": [
+        {
+          "chunk_id": "412a04cc-73b2-4811-ac43-f18db609d8d3",
+          "document": "urban_tree_canopy_guide.pdf",
+          "chunk_index": 2,
+          "relevance": 0.416,
+          "text": "ly until the root zone is moist. Stake only when the tree cannot remain upright without support. MAINTENANCE AND DROUGHT During the first two growing seasons, inspect young trees monthly and water when the upper soil begins to dry. During dry periods, use stored rainwater where available and apply a 5-centimeter organic mulch ring. Keep mulch clear of the trunk to reduce decay risk. Remove broken branches with clean tools and record each inspection. MONITORING AND EXAMPLES A maintenance log should record the date, soil condition, watering amount, visible damage, and action taken. For example, a street with compacted paving may use structural soil cells, while a wide park verge may use an open soil bed. Reassess survival after each growing season and replace dead trees with a species"
+        },
+        {
+          "chunk_id": "bb6aae8f-78d1-46c3-a00d-9d21f43ef9e0",
+          "document": "observatory_operations.txt",
+          "chunk_index": 2,
+          "relevance": 0.3418,
+          "text": "t time in the log. Closing procedure 1. Stop exposures and save image files with their observation metadata. 2. Park the telescope in its marked home position before closing the dome. 3. Turn off instrument power using the equipment sequence; do not disconnect active storage devices. 4. Confirm the dome is closed, secure the entrance, and record the end time, unresolved faults, and next operator handoff. Worked example On a partly cloudy evening, an operator completed the opening checks and focused on a bright star. When clouds covered the field, the operator paused the sequence, saved the images, and waited for conditions to clear. The log contained both the interruption and the restart time."
+        },
+        {
+          "chunk_id": "39fd8a4f-b4a0-4055-aebf-55323f2aeaf2",
+          "document": "regional_transit_metrics.csv",
+          "chunk_index": 0,
+          "relevance": 0.3063,
+          "text": "period | district | service | boardings | on_time_percent | change Q1 | Harbor | Ferry | 18200 | 91 | Added a morning departure Q2 | Harbor | Ferry | 19600 | 93 | Added a morning departure Q3 | Harbor | Ferry | 21100 | 92 | Added a morning departure Q4 | Harbor | Ferry | 20700 | 94 | Added a morning departure Q1 | Hill | Shuttle | 12400 | 88 | Adjusted transfer timing Q2 | Hill | Shuttle | 13100 | 90 | Adjusted transfer timing Q3 | Hill | Shuttle | 12900 | 89 | Adjusted transfer timing Q4 | Hill | Shuttle | 14500 | 92 | Adjusted transfer timing"
+        }
+      ],
+      "failures": [
+        "retrieval evidence incomplete",
+        "citation evidence recall incomplete"
+      ]
+    },
+    {
+      "id": "generated-section-community_water_plan-greywater-comparison",
+      "origin": "programmatic",
+      "intent": "generated_section_summary",
+      "query": "Summarize the 'Greywater comparison' section.",
+      "answerable": true,
+      "resolved_query": "Summarize the 'Greywater comparison' section.",
+      "retrieval_status": "retrieved",
+      "retrieval_recall": 1.0,
+      "evidence_coverage": 1.0,
+      "first_relevant_rank": 2,
+      "reciprocal_rank": 0.5,
+      "relevant_evidence": {
+        "expected": 1,
+        "retrieved": 1,
+        "retrieved_quotes": [
+          "Greywater is lightly used water from showers, bathroom sinks, or laundry, excluding toilet wastewater."
+        ],
+        "missing_quotes": []
+      },
+      "answer": "Greywater comparison Greywater is lightly used water from showers, bathroom sinks, or laundry, excluding toilet wastewater.\n\nThe retrieved evidence is limited and may not be enough for a reliable answer.",
+      "answer_status": "low_confidence",
+      "generation_mode": "extractive_fallback",
+      "confidence": 0.264,
+      "answer_quality": {
+        "reference_claims": {
+          "expected": 0,
+          "matched": 0,
+          "score": null,
+          "missing": []
+        },
+        "reference_claim_correctness_proxy": 1.0,
+        "unsupported_reference_claims": [],
+        "relevance_proxy": 0.6,
+        "sentence_count": 2,
+        "lexically_supported_sentences": 1,
+        "unsupported_claim_rate_proxy": 0.5,
+        "repeated_sentence_pairs": []
+      },
+      "citations": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "cited_documents": [
+          "community_water_plan.docx"
+        ],
+        "relevant_reference_quotes": [
+          "Greywater is lightly used water from showers, bathroom sinks, or laundry, excluding toilet wastewater."
+        ]
+      },
+      "sentence_evidence_support_proxy": 0.5,
+      "abstained": false,
+      "context_resolution": null,
+      "retrieval_results": [
+        {
+          "chunk_id": "77cb6b95-e929-4fb2-a304-fc82cbbe0bf3",
+          "document": "community_water_plan.docx",
+          "chunk_index": 2,
+          "relevance": 0.5487,
+          "text": "om showers, bathroom sinks, or laundry, excluding toilet wastewater. Unlike roof-collected rainwater, greywater requires plumbing separation and additional local approval. A permitted greywater system should be used promptly and directed below the soil surface; it should not be sprayed on edible plant parts. Inspection schedule Component | Check | Interval Roof screen | Remove leaves and sediment | After storms First-flush device | Empty and clean chamber | After significant rain Storage tank | Check cover, screen, outlet, and overflow | Monthly"
+        },
+        {
+          "chunk_id": "de45f941-836c-4742-af95-a00df5b38de3",
+          "document": "community_water_plan.docx",
+          "chunk_index": 1,
+          "relevance": 0.5274,
+          "text": "ored rainwater can reduce demand on treated municipal water for approved outdoor uses. Supply varies with rainfall, roof area, and tank capacity, so it cannot guarantee irrigation during a long dry period. For gardens and new trees, stored rainwater can supplement municipal irrigation; a 5-centimeter mulch layer slows evaporation. Maintenance Inspect roof screens and gutters after storms and remove leaves before they block flow. Empty and clean the first-flush device after each significant rainfall. Check the tank cover, mosquito screen, outlet, and overflow monthly. Record cleaning dates and repair leaks promptly. Greywater comparison Greywater is lightly used water from showers, bathroom sinks, or laundry, excluding toilet wastewater. Unlike roof-collected rainwater, greywater requires"
+        },
+        {
+          "chunk_id": "e5403683-ce1e-451b-8124-5a62e3f02fed",
+          "document": "community_water_plan.docx",
+          "chunk_index": 0,
+          "relevance": 0.3131,
+          "text": "Community Building Water Stewardship Plan Purpose Rainwater harvesting collects roof runoff for later non-potable use. A community building can use stored water for landscape irrigation and cleaning when local rules permit. The system supplements, rather than replaces, the building's approved drinking-water supply. System components A basic system routes roof runoff through gutters and a leaf screen, diverts the initial roof wash with a first-flush device, filters remaining debris, and stores the water in a covered tank. An overflow pipe directs excess water to a safe drainage area. The tank label should state that the water is not for drinking. Benefits and limits Stored rainwater can reduce demand on treated municipal water for approved outdoor uses. Supply varies with rainfall, roof"
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "generated-section-observatory_operations-purpose",
+      "origin": "programmatic",
+      "intent": "generated_section_summary",
+      "query": "Summarize the 'Purpose' section.",
+      "answerable": true,
+      "resolved_query": "Summarize the 'Purpose' section.",
+      "retrieval_status": "no_relevant_results",
+      "retrieval_recall": 0.0,
+      "evidence_coverage": 0.0,
+      "first_relevant_rank": null,
+      "reciprocal_rank": 0.0,
+      "relevant_evidence": {
+        "expected": 1,
+        "retrieved": 0,
+        "retrieved_quotes": [],
+        "missing_quotes": [
+          "This manual describes a repeatable observing session for a small, staffed observatory."
+        ]
+      },
+      "answer": "The knowledge base does not contain enough relevant information to answer this query.",
+      "answer_status": "insufficient_evidence",
+      "generation_mode": "none",
+      "confidence": 0.0,
+      "answer_quality": {
+        "reference_claims": {
+          "expected": 0,
+          "matched": 0,
+          "score": null,
+          "missing": []
+        },
+        "reference_claim_correctness_proxy": 1.0,
+        "unsupported_reference_claims": [],
+        "relevance_proxy": 0.0,
+        "sentence_count": 0,
+        "lexically_supported_sentences": 0,
+        "unsupported_claim_rate_proxy": 0.0,
+        "repeated_sentence_pairs": []
+      },
+      "citations": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "cited_documents": [],
+        "relevant_reference_quotes": []
+      },
+      "sentence_evidence_support_proxy": 1.0,
+      "abstained": true,
+      "context_resolution": null,
+      "retrieval_results": [],
+      "failures": [
+        "retrieval evidence incomplete",
+        "citation evidence recall incomplete"
+      ]
+    },
+    {
+      "id": "generated-section-observatory_operations-opening-checks",
+      "origin": "programmatic",
+      "intent": "generated_section_summary",
+      "query": "Summarize the 'Opening checks' section.",
+      "answerable": true,
+      "resolved_query": "Summarize the 'Opening checks' section.",
+      "retrieval_status": "no_relevant_results",
+      "retrieval_recall": 0.0,
+      "evidence_coverage": 0.0,
+      "first_relevant_rank": null,
+      "reciprocal_rank": 0.0,
+      "relevant_evidence": {
+        "expected": 1,
+        "retrieved": 0,
+        "retrieved_quotes": [],
+        "missing_quotes": [
+          "Confirm that the weather forecast and all-sky camera show no approaching lightning or unsafe wind."
+        ]
+      },
+      "answer": "The knowledge base does not contain enough relevant information to answer this query.",
+      "answer_status": "insufficient_evidence",
+      "generation_mode": "none",
+      "confidence": 0.0,
+      "answer_quality": {
+        "reference_claims": {
+          "expected": 0,
+          "matched": 0,
+          "score": null,
+          "missing": []
+        },
+        "reference_claim_correctness_proxy": 1.0,
+        "unsupported_reference_claims": [],
+        "relevance_proxy": 0.0,
+        "sentence_count": 0,
+        "lexically_supported_sentences": 0,
+        "unsupported_claim_rate_proxy": 0.0,
+        "repeated_sentence_pairs": []
+      },
+      "citations": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "cited_documents": [],
+        "relevant_reference_quotes": []
+      },
+      "sentence_evidence_support_proxy": 1.0,
+      "abstained": true,
+      "context_resolution": null,
+      "retrieval_results": [],
+      "failures": [
+        "retrieval evidence incomplete",
+        "citation evidence recall incomplete"
+      ]
+    },
+    {
+      "id": "generated-section-observatory_operations-focusing-and-calibration",
+      "origin": "programmatic",
+      "intent": "generated_section_summary",
+      "query": "Summarize the 'Focusing and calibration' section.",
+      "answerable": true,
+      "resolved_query": "Summarize the 'Focusing and calibration' section.",
+      "retrieval_status": "retrieved",
+      "retrieval_recall": 1.0,
+      "evidence_coverage": 1.0,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "relevant_evidence": {
+        "expected": 1,
+        "retrieved": 1,
+        "retrieved_quotes": [
+          "Point the telescope at a bright, isolated star above the horizon."
+        ],
+        "missing_quotes": []
+      },
+      "answer": "Focusing and calibration Point the telescope at a bright, isolated star above the horizon.\n\nThe retrieved evidence is limited and may not be enough for a reliable answer.",
+      "answer_status": "low_confidence",
+      "generation_mode": "extractive_fallback",
+      "confidence": 0.205,
+      "answer_quality": {
+        "reference_claims": {
+          "expected": 0,
+          "matched": 0,
+          "score": null,
+          "missing": []
+        },
+        "reference_claim_correctness_proxy": 1.0,
+        "unsupported_reference_claims": [],
+        "relevance_proxy": 0.529,
+        "sentence_count": 2,
+        "lexically_supported_sentences": 1,
+        "unsupported_claim_rate_proxy": 0.5,
+        "repeated_sentence_pairs": []
+      },
+      "citations": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "cited_documents": [
+          "observatory_operations.txt"
+        ],
+        "relevant_reference_quotes": [
+          "Point the telescope at a bright, isolated star above the horizon."
+        ]
+      },
+      "sentence_evidence_support_proxy": 0.5,
+      "abstained": false,
+      "context_resolution": null,
+      "retrieval_results": [
+        {
+          "chunk_id": "3fbd6c40-2bcf-4c30-89ba-60427cca1c1d",
+          "document": "observatory_operations.txt",
+          "chunk_index": 1,
+          "relevance": 0.4681,
+          "text": "using and calibration Point the telescope at a bright, isolated star above the horizon. Capture a short exposure, adjust focus until the star image is smallest, and record the focus position. If the detector has a dust pattern, take a flat-field frame using an evenly illuminated panel. Calibration frames should be labelled with the instrument, filter, exposure, and date. Weather interruption If clouds arrive, pause long exposures and save the current sequence. If lightning is detected nearby, close the dome and move visitors indoors. Do not resume observing until the all-sky camera and local forecast show that the hazard has passed. Record the interruption and restart time in the log. Closing procedure 1. Stop exposures and save image files with their observation metadata. 2. Park the"
+        },
+        {
+          "chunk_id": "2cfa1d5f-c011-4ce8-8cd4-0e221467310e",
+          "document": "observatory_operations.txt",
+          "chunk_index": 0,
+          "relevance": 0.4101,
+          "text": "SMALL OBSERVATORY OPERATIONS MANUAL Purpose This manual describes a repeatable observing session for a small, staffed observatory. The operator is responsible for equipment checks, weather monitoring, visitor safety, and a complete session log. Opening checks 1. Confirm that the weather forecast and all-sky camera show no approaching lightning or unsafe wind. 2. Inspect the dome path and observing floor for water, loose cables, or objects that could obstruct movement. 3. Switch on the mount and control computer, then verify the local time and location settings before slewing the telescope. 4. Record the instrument, operator, start time, and sky conditions in the log. Focusing and calibration Point the telescope at a bright, isolated star above the horizon. Capture a short exposure, adjust"
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "generated-section-observatory_operations-weather-interruption",
+      "origin": "programmatic",
+      "intent": "generated_section_summary",
+      "query": "Summarize the 'Weather interruption' section.",
+      "answerable": true,
+      "resolved_query": "Summarize the 'Weather interruption' section.",
+      "retrieval_status": "retrieved",
+      "retrieval_recall": 1.0,
+      "evidence_coverage": 1.0,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "relevant_evidence": {
+        "expected": 1,
+        "retrieved": 1,
+        "retrieved_quotes": [
+          "If clouds arrive, pause long exposures and save the current sequence."
+        ],
+        "missing_quotes": []
+      },
+      "answer": "Weather interruption If clouds arrive, pause long exposures and save the current sequence.\n\nThe retrieved evidence is limited and may not be enough for a reliable answer.",
+      "answer_status": "low_confidence",
+      "generation_mode": "extractive_fallback",
+      "confidence": 0.212,
+      "answer_quality": {
+        "reference_claims": {
+          "expected": 0,
+          "matched": 0,
+          "score": null,
+          "missing": []
+        },
+        "reference_claim_correctness_proxy": 1.0,
+        "unsupported_reference_claims": [],
+        "relevance_proxy": 0.556,
+        "sentence_count": 2,
+        "lexically_supported_sentences": 1,
+        "unsupported_claim_rate_proxy": 0.5,
+        "repeated_sentence_pairs": []
+      },
+      "citations": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "cited_documents": [
+          "observatory_operations.txt"
+        ],
+        "relevant_reference_quotes": [
+          "If clouds arrive, pause long exposures and save the current sequence."
+        ]
+      },
+      "sentence_evidence_support_proxy": 0.5,
+      "abstained": false,
+      "context_resolution": null,
+      "retrieval_results": [
+        {
+          "chunk_id": "3fbd6c40-2bcf-4c30-89ba-60427cca1c1d",
+          "document": "observatory_operations.txt",
+          "chunk_index": 1,
+          "relevance": 0.424,
+          "text": "using and calibration Point the telescope at a bright, isolated star above the horizon. Capture a short exposure, adjust focus until the star image is smallest, and record the focus position. If the detector has a dust pattern, take a flat-field frame using an evenly illuminated panel. Calibration frames should be labelled with the instrument, filter, exposure, and date. Weather interruption If clouds arrive, pause long exposures and save the current sequence. If lightning is detected nearby, close the dome and move visitors indoors. Do not resume observing until the all-sky camera and local forecast show that the hazard has passed. Record the interruption and restart time in the log. Closing procedure 1. Stop exposures and save image files with their observation metadata. 2. Park the"
+        },
+        {
+          "chunk_id": "bb6aae8f-78d1-46c3-a00d-9d21f43ef9e0",
+          "document": "observatory_operations.txt",
+          "chunk_index": 2,
+          "relevance": 0.4187,
+          "text": "t time in the log. Closing procedure 1. Stop exposures and save image files with their observation metadata. 2. Park the telescope in its marked home position before closing the dome. 3. Turn off instrument power using the equipment sequence; do not disconnect active storage devices. 4. Confirm the dome is closed, secure the entrance, and record the end time, unresolved faults, and next operator handoff. Worked example On a partly cloudy evening, an operator completed the opening checks and focused on a bright star. When clouds covered the field, the operator paused the sequence, saved the images, and waited for conditions to clear. The log contained both the interruption and the restart time."
+        },
+        {
+          "chunk_id": "2cfa1d5f-c011-4ce8-8cd4-0e221467310e",
+          "document": "observatory_operations.txt",
+          "chunk_index": 0,
+          "relevance": 0.3496,
+          "text": "SMALL OBSERVATORY OPERATIONS MANUAL Purpose This manual describes a repeatable observing session for a small, staffed observatory. The operator is responsible for equipment checks, weather monitoring, visitor safety, and a complete session log. Opening checks 1. Confirm that the weather forecast and all-sky camera show no approaching lightning or unsafe wind. 2. Inspect the dome path and observing floor for water, loose cables, or objects that could obstruct movement. 3. Switch on the mount and control computer, then verify the local time and location settings before slewing the telescope. 4. Record the instrument, operator, start time, and sky conditions in the log. Focusing and calibration Point the telescope at a bright, isolated star above the horizon. Capture a short exposure, adjust"
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "generated-section-observatory_operations-closing-procedure",
+      "origin": "programmatic",
+      "intent": "generated_section_summary",
+      "query": "Summarize the 'Closing procedure' section.",
+      "answerable": true,
+      "resolved_query": "Summarize the 'Closing procedure' section.",
+      "retrieval_status": "retrieved",
+      "retrieval_recall": 1.0,
+      "evidence_coverage": 1.0,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "relevant_evidence": {
+        "expected": 1,
+        "retrieved": 1,
+        "retrieved_quotes": [
+          "Stop exposures and save image files with their observation metadata."
+        ],
+        "missing_quotes": []
+      },
+      "answer": "- t time in the log.\n- Closing procedure 1.\n- Stop exposures and save image files with their observation metadata.\n- Park the telescope in its marked home position before closing the dome.\n- Turn off instrument power using the equipment sequence; do not disconnect active storage devices.\n- Confirm the dome is closed, secure the entrance, and record the end time, unresolved faults, and next operator handoff.\n\nThe retrieved evidence is limited and may not be enough for a reliable answer.",
+      "answer_status": "low_confidence",
+      "generation_mode": "extractive_fallback",
+      "confidence": 0.272,
+      "answer_quality": {
+        "reference_claims": {
+          "expected": 0,
+          "matched": 0,
+          "score": null,
+          "missing": []
+        },
+        "reference_claim_correctness_proxy": 1.0,
+        "unsupported_reference_claims": [],
+        "relevance_proxy": 0.188,
+        "sentence_count": 7,
+        "lexically_supported_sentences": 6,
+        "unsupported_claim_rate_proxy": 0.143,
+        "repeated_sentence_pairs": []
+      },
+      "citations": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "cited_documents": [
+          "observatory_operations.txt"
+        ],
+        "relevant_reference_quotes": [
+          "Stop exposures and save image files with their observation metadata."
+        ]
+      },
+      "sentence_evidence_support_proxy": 0.857,
+      "abstained": false,
+      "context_resolution": null,
+      "retrieval_results": [
+        {
+          "chunk_id": "bb6aae8f-78d1-46c3-a00d-9d21f43ef9e0",
+          "document": "observatory_operations.txt",
+          "chunk_index": 2,
+          "relevance": 0.3632,
+          "text": "t time in the log. Closing procedure 1. Stop exposures and save image files with their observation metadata. 2. Park the telescope in its marked home position before closing the dome. 3. Turn off instrument power using the equipment sequence; do not disconnect active storage devices. 4. Confirm the dome is closed, secure the entrance, and record the end time, unresolved faults, and next operator handoff. Worked example On a partly cloudy evening, an operator completed the opening checks and focused on a bright star. When clouds covered the field, the operator paused the sequence, saved the images, and waited for conditions to clear. The log contained both the interruption and the restart time."
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "generated-section-observatory_operations-worked-example",
+      "origin": "programmatic",
+      "intent": "generated_section_summary",
+      "query": "Summarize the 'Worked example' section.",
+      "answerable": true,
+      "resolved_query": "Summarize the 'Worked example' section.",
+      "retrieval_status": "no_relevant_results",
+      "retrieval_recall": 0.0,
+      "evidence_coverage": 0.0,
+      "first_relevant_rank": null,
+      "reciprocal_rank": 0.0,
+      "relevant_evidence": {
+        "expected": 1,
+        "retrieved": 0,
+        "retrieved_quotes": [],
+        "missing_quotes": [
+          "On a partly cloudy evening, an operator completed the opening checks and focused on a bright star."
+        ]
+      },
+      "answer": "The knowledge base does not contain enough relevant information to answer this query.",
+      "answer_status": "insufficient_evidence",
+      "generation_mode": "none",
+      "confidence": 0.0,
+      "answer_quality": {
+        "reference_claims": {
+          "expected": 0,
+          "matched": 0,
+          "score": null,
+          "missing": []
+        },
+        "reference_claim_correctness_proxy": 1.0,
+        "unsupported_reference_claims": [],
+        "relevance_proxy": 0.0,
+        "sentence_count": 0,
+        "lexically_supported_sentences": 0,
+        "unsupported_claim_rate_proxy": 0.0,
+        "repeated_sentence_pairs": []
+      },
+      "citations": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "cited_documents": [],
+        "relevant_reference_quotes": []
+      },
+      "sentence_evidence_support_proxy": 1.0,
+      "abstained": true,
+      "context_resolution": null,
+      "retrieval_results": [],
+      "failures": [
+        "retrieval evidence incomplete",
+        "citation evidence recall incomplete"
+      ]
+    },
+    {
+      "id": "generated-row-q1-harbor-ferry",
+      "origin": "programmatic",
+      "intent": "generated_csv_lookup",
+      "query": "What metrics are recorded for the Harbor Ferry in Q1?",
+      "answerable": true,
+      "resolved_query": "What metrics are recorded for the Harbor Ferry in Q1?",
+      "retrieval_status": "retrieved",
+      "retrieval_recall": 1.0,
+      "evidence_coverage": 1.0,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "relevant_evidence": {
+        "expected": 1,
+        "retrieved": 1,
+        "retrieved_quotes": [
+          "Q1 | Harbor | Ferry | 18200 | 91 | Added a morning departure"
+        ],
+        "missing_quotes": []
+      },
+      "answer": "The knowledge base does not contain enough relevant information to answer this query.",
+      "answer_status": "insufficient_evidence",
+      "generation_mode": "none",
+      "confidence": 0.0,
+      "answer_quality": {
+        "reference_claims": {
+          "expected": 0,
+          "matched": 0,
+          "score": null,
+          "missing": []
+        },
+        "reference_claim_correctness_proxy": 1.0,
+        "unsupported_reference_claims": [],
+        "relevance_proxy": 0.0,
+        "sentence_count": 0,
+        "lexically_supported_sentences": 0,
+        "unsupported_claim_rate_proxy": 0.0,
+        "repeated_sentence_pairs": []
+      },
+      "citations": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "cited_documents": [],
+        "relevant_reference_quotes": []
+      },
+      "sentence_evidence_support_proxy": 1.0,
+      "abstained": true,
+      "context_resolution": null,
+      "retrieval_results": [
+        {
+          "chunk_id": "39fd8a4f-b4a0-4055-aebf-55323f2aeaf2",
+          "document": "regional_transit_metrics.csv",
+          "chunk_index": 0,
+          "relevance": 0.4946,
+          "text": "period | district | service | boardings | on_time_percent | change Q1 | Harbor | Ferry | 18200 | 91 | Added a morning departure Q2 | Harbor | Ferry | 19600 | 93 | Added a morning departure Q3 | Harbor | Ferry | 21100 | 92 | Added a morning departure Q4 | Harbor | Ferry | 20700 | 94 | Added a morning departure Q1 | Hill | Shuttle | 12400 | 88 | Adjusted transfer timing Q2 | Hill | Shuttle | 13100 | 90 | Adjusted transfer timing Q3 | Hill | Shuttle | 12900 | 89 | Adjusted transfer timing Q4 | Hill | Shuttle | 14500 | 92 | Adjusted transfer timing"
+        }
+      ],
+      "failures": [
+        "citation evidence recall incomplete"
+      ]
+    },
+    {
+      "id": "generated-row-q2-harbor-ferry",
+      "origin": "programmatic",
+      "intent": "generated_csv_lookup",
+      "query": "What metrics are recorded for the Harbor Ferry in Q2?",
+      "answerable": true,
+      "resolved_query": "What metrics are recorded for the Harbor Ferry in Q2?",
+      "retrieval_status": "retrieved",
+      "retrieval_recall": 1.0,
+      "evidence_coverage": 1.0,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "relevant_evidence": {
+        "expected": 1,
+        "retrieved": 1,
+        "retrieved_quotes": [
+          "Q2 | Harbor | Ferry | 19600 | 93 | Added a morning departure"
+        ],
+        "missing_quotes": []
+      },
+      "answer": "The knowledge base does not contain enough relevant information to answer this query.",
+      "answer_status": "insufficient_evidence",
+      "generation_mode": "none",
+      "confidence": 0.0,
+      "answer_quality": {
+        "reference_claims": {
+          "expected": 0,
+          "matched": 0,
+          "score": null,
+          "missing": []
+        },
+        "reference_claim_correctness_proxy": 1.0,
+        "unsupported_reference_claims": [],
+        "relevance_proxy": 0.0,
+        "sentence_count": 0,
+        "lexically_supported_sentences": 0,
+        "unsupported_claim_rate_proxy": 0.0,
+        "repeated_sentence_pairs": []
+      },
+      "citations": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "cited_documents": [],
+        "relevant_reference_quotes": []
+      },
+      "sentence_evidence_support_proxy": 1.0,
+      "abstained": true,
+      "context_resolution": null,
+      "retrieval_results": [
+        {
+          "chunk_id": "39fd8a4f-b4a0-4055-aebf-55323f2aeaf2",
+          "document": "regional_transit_metrics.csv",
+          "chunk_index": 0,
+          "relevance": 0.489,
+          "text": "period | district | service | boardings | on_time_percent | change Q1 | Harbor | Ferry | 18200 | 91 | Added a morning departure Q2 | Harbor | Ferry | 19600 | 93 | Added a morning departure Q3 | Harbor | Ferry | 21100 | 92 | Added a morning departure Q4 | Harbor | Ferry | 20700 | 94 | Added a morning departure Q1 | Hill | Shuttle | 12400 | 88 | Adjusted transfer timing Q2 | Hill | Shuttle | 13100 | 90 | Adjusted transfer timing Q3 | Hill | Shuttle | 12900 | 89 | Adjusted transfer timing Q4 | Hill | Shuttle | 14500 | 92 | Adjusted transfer timing"
+        }
+      ],
+      "failures": [
+        "citation evidence recall incomplete"
+      ]
+    },
+    {
+      "id": "generated-row-q3-harbor-ferry",
+      "origin": "programmatic",
+      "intent": "generated_csv_lookup",
+      "query": "What metrics are recorded for the Harbor Ferry in Q3?",
+      "answerable": true,
+      "resolved_query": "What metrics are recorded for the Harbor Ferry in Q3?",
+      "retrieval_status": "retrieved",
+      "retrieval_recall": 1.0,
+      "evidence_coverage": 1.0,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "relevant_evidence": {
+        "expected": 1,
+        "retrieved": 1,
+        "retrieved_quotes": [
+          "Q3 | Harbor | Ferry | 21100 | 92 | Added a morning departure"
+        ],
+        "missing_quotes": []
+      },
+      "answer": "The knowledge base does not contain enough relevant information to answer this query.",
+      "answer_status": "insufficient_evidence",
+      "generation_mode": "none",
+      "confidence": 0.0,
+      "answer_quality": {
+        "reference_claims": {
+          "expected": 0,
+          "matched": 0,
+          "score": null,
+          "missing": []
+        },
+        "reference_claim_correctness_proxy": 1.0,
+        "unsupported_reference_claims": [],
+        "relevance_proxy": 0.0,
+        "sentence_count": 0,
+        "lexically_supported_sentences": 0,
+        "unsupported_claim_rate_proxy": 0.0,
+        "repeated_sentence_pairs": []
+      },
+      "citations": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "cited_documents": [],
+        "relevant_reference_quotes": []
+      },
+      "sentence_evidence_support_proxy": 1.0,
+      "abstained": true,
+      "context_resolution": null,
+      "retrieval_results": [
+        {
+          "chunk_id": "39fd8a4f-b4a0-4055-aebf-55323f2aeaf2",
+          "document": "regional_transit_metrics.csv",
+          "chunk_index": 0,
+          "relevance": 0.4723,
+          "text": "period | district | service | boardings | on_time_percent | change Q1 | Harbor | Ferry | 18200 | 91 | Added a morning departure Q2 | Harbor | Ferry | 19600 | 93 | Added a morning departure Q3 | Harbor | Ferry | 21100 | 92 | Added a morning departure Q4 | Harbor | Ferry | 20700 | 94 | Added a morning departure Q1 | Hill | Shuttle | 12400 | 88 | Adjusted transfer timing Q2 | Hill | Shuttle | 13100 | 90 | Adjusted transfer timing Q3 | Hill | Shuttle | 12900 | 89 | Adjusted transfer timing Q4 | Hill | Shuttle | 14500 | 92 | Adjusted transfer timing"
+        }
+      ],
+      "failures": [
+        "citation evidence recall incomplete"
+      ]
+    },
+    {
+      "id": "generated-row-q4-harbor-ferry",
+      "origin": "programmatic",
+      "intent": "generated_csv_lookup",
+      "query": "What metrics are recorded for the Harbor Ferry in Q4?",
+      "answerable": true,
+      "resolved_query": "What metrics are recorded for the Harbor Ferry in Q4?",
+      "retrieval_status": "retrieved",
+      "retrieval_recall": 1.0,
+      "evidence_coverage": 1.0,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "relevant_evidence": {
+        "expected": 1,
+        "retrieved": 1,
+        "retrieved_quotes": [
+          "Q4 | Harbor | Ferry | 20700 | 94 | Added a morning departure"
+        ],
+        "missing_quotes": []
+      },
+      "answer": "The knowledge base does not contain enough relevant information to answer this query.",
+      "answer_status": "insufficient_evidence",
+      "generation_mode": "none",
+      "confidence": 0.0,
+      "answer_quality": {
+        "reference_claims": {
+          "expected": 0,
+          "matched": 0,
+          "score": null,
+          "missing": []
+        },
+        "reference_claim_correctness_proxy": 1.0,
+        "unsupported_reference_claims": [],
+        "relevance_proxy": 0.0,
+        "sentence_count": 0,
+        "lexically_supported_sentences": 0,
+        "unsupported_claim_rate_proxy": 0.0,
+        "repeated_sentence_pairs": []
+      },
+      "citations": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "cited_documents": [],
+        "relevant_reference_quotes": []
+      },
+      "sentence_evidence_support_proxy": 1.0,
+      "abstained": true,
+      "context_resolution": null,
+      "retrieval_results": [
+        {
+          "chunk_id": "39fd8a4f-b4a0-4055-aebf-55323f2aeaf2",
+          "document": "regional_transit_metrics.csv",
+          "chunk_index": 0,
+          "relevance": 0.4858,
+          "text": "period | district | service | boardings | on_time_percent | change Q1 | Harbor | Ferry | 18200 | 91 | Added a morning departure Q2 | Harbor | Ferry | 19600 | 93 | Added a morning departure Q3 | Harbor | Ferry | 21100 | 92 | Added a morning departure Q4 | Harbor | Ferry | 20700 | 94 | Added a morning departure Q1 | Hill | Shuttle | 12400 | 88 | Adjusted transfer timing Q2 | Hill | Shuttle | 13100 | 90 | Adjusted transfer timing Q3 | Hill | Shuttle | 12900 | 89 | Adjusted transfer timing Q4 | Hill | Shuttle | 14500 | 92 | Adjusted transfer timing"
+        }
+      ],
+      "failures": [
+        "citation evidence recall incomplete"
+      ]
+    },
+    {
+      "id": "generated-row-q1-hill-shuttle",
+      "origin": "programmatic",
+      "intent": "generated_csv_lookup",
+      "query": "What metrics are recorded for the Hill Shuttle in Q1?",
+      "answerable": true,
+      "resolved_query": "What metrics are recorded for the Hill Shuttle in Q1?",
+      "retrieval_status": "retrieved",
+      "retrieval_recall": 1.0,
+      "evidence_coverage": 1.0,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "relevant_evidence": {
+        "expected": 1,
+        "retrieved": 1,
+        "retrieved_quotes": [
+          "Q1 | Hill | Shuttle | 12400 | 88 | Adjusted transfer timing"
+        ],
+        "missing_quotes": []
+      },
+      "answer": "The knowledge base does not contain enough relevant information to answer this query.",
+      "answer_status": "insufficient_evidence",
+      "generation_mode": "none",
+      "confidence": 0.0,
+      "answer_quality": {
+        "reference_claims": {
+          "expected": 0,
+          "matched": 0,
+          "score": null,
+          "missing": []
+        },
+        "reference_claim_correctness_proxy": 1.0,
+        "unsupported_reference_claims": [],
+        "relevance_proxy": 0.0,
+        "sentence_count": 0,
+        "lexically_supported_sentences": 0,
+        "unsupported_claim_rate_proxy": 0.0,
+        "repeated_sentence_pairs": []
+      },
+      "citations": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "cited_documents": [],
+        "relevant_reference_quotes": []
+      },
+      "sentence_evidence_support_proxy": 1.0,
+      "abstained": true,
+      "context_resolution": null,
+      "retrieval_results": [
+        {
+          "chunk_id": "39fd8a4f-b4a0-4055-aebf-55323f2aeaf2",
+          "document": "regional_transit_metrics.csv",
+          "chunk_index": 0,
+          "relevance": 0.454,
+          "text": "period | district | service | boardings | on_time_percent | change Q1 | Harbor | Ferry | 18200 | 91 | Added a morning departure Q2 | Harbor | Ferry | 19600 | 93 | Added a morning departure Q3 | Harbor | Ferry | 21100 | 92 | Added a morning departure Q4 | Harbor | Ferry | 20700 | 94 | Added a morning departure Q1 | Hill | Shuttle | 12400 | 88 | Adjusted transfer timing Q2 | Hill | Shuttle | 13100 | 90 | Adjusted transfer timing Q3 | Hill | Shuttle | 12900 | 89 | Adjusted transfer timing Q4 | Hill | Shuttle | 14500 | 92 | Adjusted transfer timing"
+        }
+      ],
+      "failures": [
+        "citation evidence recall incomplete"
+      ]
+    },
+    {
+      "id": "generated-row-q2-hill-shuttle",
+      "origin": "programmatic",
+      "intent": "generated_csv_lookup",
+      "query": "What metrics are recorded for the Hill Shuttle in Q2?",
+      "answerable": true,
+      "resolved_query": "What metrics are recorded for the Hill Shuttle in Q2?",
+      "retrieval_status": "retrieved",
+      "retrieval_recall": 1.0,
+      "evidence_coverage": 1.0,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "relevant_evidence": {
+        "expected": 1,
+        "retrieved": 1,
+        "retrieved_quotes": [
+          "Q2 | Hill | Shuttle | 13100 | 90 | Adjusted transfer timing"
+        ],
+        "missing_quotes": []
+      },
+      "answer": "The knowledge base does not contain enough relevant information to answer this query.",
+      "answer_status": "insufficient_evidence",
+      "generation_mode": "none",
+      "confidence": 0.0,
+      "answer_quality": {
+        "reference_claims": {
+          "expected": 0,
+          "matched": 0,
+          "score": null,
+          "missing": []
+        },
+        "reference_claim_correctness_proxy": 1.0,
+        "unsupported_reference_claims": [],
+        "relevance_proxy": 0.0,
+        "sentence_count": 0,
+        "lexically_supported_sentences": 0,
+        "unsupported_claim_rate_proxy": 0.0,
+        "repeated_sentence_pairs": []
+      },
+      "citations": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "cited_documents": [],
+        "relevant_reference_quotes": []
+      },
+      "sentence_evidence_support_proxy": 1.0,
+      "abstained": true,
+      "context_resolution": null,
+      "retrieval_results": [
+        {
+          "chunk_id": "39fd8a4f-b4a0-4055-aebf-55323f2aeaf2",
+          "document": "regional_transit_metrics.csv",
+          "chunk_index": 0,
+          "relevance": 0.4506,
+          "text": "period | district | service | boardings | on_time_percent | change Q1 | Harbor | Ferry | 18200 | 91 | Added a morning departure Q2 | Harbor | Ferry | 19600 | 93 | Added a morning departure Q3 | Harbor | Ferry | 21100 | 92 | Added a morning departure Q4 | Harbor | Ferry | 20700 | 94 | Added a morning departure Q1 | Hill | Shuttle | 12400 | 88 | Adjusted transfer timing Q2 | Hill | Shuttle | 13100 | 90 | Adjusted transfer timing Q3 | Hill | Shuttle | 12900 | 89 | Adjusted transfer timing Q4 | Hill | Shuttle | 14500 | 92 | Adjusted transfer timing"
+        }
+      ],
+      "failures": [
+        "citation evidence recall incomplete"
+      ]
+    },
+    {
+      "id": "generated-row-q3-hill-shuttle",
+      "origin": "programmatic",
+      "intent": "generated_csv_lookup",
+      "query": "What metrics are recorded for the Hill Shuttle in Q3?",
+      "answerable": true,
+      "resolved_query": "What metrics are recorded for the Hill Shuttle in Q3?",
+      "retrieval_status": "retrieved",
+      "retrieval_recall": 1.0,
+      "evidence_coverage": 1.0,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "relevant_evidence": {
+        "expected": 1,
+        "retrieved": 1,
+        "retrieved_quotes": [
+          "Q3 | Hill | Shuttle | 12900 | 89 | Adjusted transfer timing"
+        ],
+        "missing_quotes": []
+      },
+      "answer": "The knowledge base does not contain enough relevant information to answer this query.",
+      "answer_status": "insufficient_evidence",
+      "generation_mode": "none",
+      "confidence": 0.0,
+      "answer_quality": {
+        "reference_claims": {
+          "expected": 0,
+          "matched": 0,
+          "score": null,
+          "missing": []
+        },
+        "reference_claim_correctness_proxy": 1.0,
+        "unsupported_reference_claims": [],
+        "relevance_proxy": 0.0,
+        "sentence_count": 0,
+        "lexically_supported_sentences": 0,
+        "unsupported_claim_rate_proxy": 0.0,
+        "repeated_sentence_pairs": []
+      },
+      "citations": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "cited_documents": [],
+        "relevant_reference_quotes": []
+      },
+      "sentence_evidence_support_proxy": 1.0,
+      "abstained": true,
+      "context_resolution": null,
+      "retrieval_results": [
+        {
+          "chunk_id": "39fd8a4f-b4a0-4055-aebf-55323f2aeaf2",
+          "document": "regional_transit_metrics.csv",
+          "chunk_index": 0,
+          "relevance": 0.4335,
+          "text": "period | district | service | boardings | on_time_percent | change Q1 | Harbor | Ferry | 18200 | 91 | Added a morning departure Q2 | Harbor | Ferry | 19600 | 93 | Added a morning departure Q3 | Harbor | Ferry | 21100 | 92 | Added a morning departure Q4 | Harbor | Ferry | 20700 | 94 | Added a morning departure Q1 | Hill | Shuttle | 12400 | 88 | Adjusted transfer timing Q2 | Hill | Shuttle | 13100 | 90 | Adjusted transfer timing Q3 | Hill | Shuttle | 12900 | 89 | Adjusted transfer timing Q4 | Hill | Shuttle | 14500 | 92 | Adjusted transfer timing"
+        }
+      ],
+      "failures": [
+        "citation evidence recall incomplete"
+      ]
+    },
+    {
+      "id": "generated-row-q4-hill-shuttle",
+      "origin": "programmatic",
+      "intent": "generated_csv_lookup",
+      "query": "What metrics are recorded for the Hill Shuttle in Q4?",
+      "answerable": true,
+      "resolved_query": "What metrics are recorded for the Hill Shuttle in Q4?",
+      "retrieval_status": "retrieved",
+      "retrieval_recall": 1.0,
+      "evidence_coverage": 1.0,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "relevant_evidence": {
+        "expected": 1,
+        "retrieved": 1,
+        "retrieved_quotes": [
+          "Q4 | Hill | Shuttle | 14500 | 92 | Adjusted transfer timing"
+        ],
+        "missing_quotes": []
+      },
+      "answer": "The knowledge base does not contain enough relevant information to answer this query.",
+      "answer_status": "insufficient_evidence",
+      "generation_mode": "none",
+      "confidence": 0.0,
+      "answer_quality": {
+        "reference_claims": {
+          "expected": 0,
+          "matched": 0,
+          "score": null,
+          "missing": []
+        },
+        "reference_claim_correctness_proxy": 1.0,
+        "unsupported_reference_claims": [],
+        "relevance_proxy": 0.0,
+        "sentence_count": 0,
+        "lexically_supported_sentences": 0,
+        "unsupported_claim_rate_proxy": 0.0,
+        "repeated_sentence_pairs": []
+      },
+      "citations": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "cited_documents": [],
+        "relevant_reference_quotes": []
+      },
+      "sentence_evidence_support_proxy": 1.0,
+      "abstained": true,
+      "context_resolution": null,
+      "retrieval_results": [
+        {
+          "chunk_id": "39fd8a4f-b4a0-4055-aebf-55323f2aeaf2",
+          "document": "regional_transit_metrics.csv",
+          "chunk_index": 0,
+          "relevance": 0.4433,
+          "text": "period | district | service | boardings | on_time_percent | change Q1 | Harbor | Ferry | 18200 | 91 | Added a morning departure Q2 | Harbor | Ferry | 19600 | 93 | Added a morning departure Q3 | Harbor | Ferry | 21100 | 92 | Added a morning departure Q4 | Harbor | Ferry | 20700 | 94 | Added a morning departure Q1 | Hill | Shuttle | 12400 | 88 | Adjusted transfer timing Q2 | Hill | Shuttle | 13100 | 90 | Adjusted transfer timing Q3 | Hill | Shuttle | 12900 | 89 | Adjusted transfer timing Q4 | Hill | Shuttle | 14500 | 92 | Adjusted transfer timing"
+        }
+      ],
+      "failures": [
+        "citation evidence recall incomplete"
+      ]
+    }
+  ]
+}

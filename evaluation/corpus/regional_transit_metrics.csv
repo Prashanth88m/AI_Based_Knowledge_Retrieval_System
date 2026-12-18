@@ -1,0 +1,9 @@
+period,district,service,boardings,on_time_percent,change
+Q1,Harbor,Ferry,18200,91,Added a morning departure
+Q2,Harbor,Ferry,19600,93,Added a morning departure
+Q3,Harbor,Ferry,21100,92,Added a morning departure
+Q4,Harbor,Ferry,20700,94,Added a morning departure
+Q1,Hill,Shuttle,12400,88,Adjusted transfer timing
+Q2,Hill,Shuttle,13100,90,Adjusted transfer timing
+Q3,Hill,Shuttle,12900,89,Adjusted transfer timing
+Q4,Hill,Shuttle,14500,92,Adjusted transfer timing

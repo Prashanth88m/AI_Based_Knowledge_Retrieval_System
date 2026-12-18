@@ -1,0 +1,407 @@
+{
+  "schema_version": 1,
+  "defaults": {
+    "top_k": 3,
+    "min_relevance_score": 0.3,
+    "chunk_size": 800,
+    "chunk_overlap": 120
+  },
+  "ingestion_checks": {
+    "urban_tree_canopy_guide.pdf": {
+      "headings": [
+        "Purpose and scope",
+        "Canopy benefits",
+        "Planting site classification",
+        "Establishment process",
+        "Maintenance and drought",
+        "Monitoring and examples"
+      ],
+      "text_spans": [
+        "An urban tree canopy is the layer of leaves, branches, and stems",
+        "Their leaves intercept rainfall and slow the movement of water"
+      ],
+      "chunk_spans": [
+        "An urban tree canopy is the layer of leaves, branches, and stems",
+        "During dry periods, use stored rainwater where available"
+      ]
+    },
+    "community_water_plan.docx": {
+      "headings": [
+        "Purpose",
+        "System components",
+        "Benefits and limits",
+        "Maintenance",
+        "Greywater comparison",
+        "Inspection schedule"
+      ],
+      "text_spans": [
+        "Rainwater harvesting collects roof runoff for later non-potable use",
+        "Greywater is lightly used water from showers"
+      ],
+      "chunk_spans": [
+        "A basic system routes roof runoff through gutters",
+        "Check the tank cover, mosquito screen, outlet, and overflow monthly"
+      ],
+      "relationships": [
+        "Component: Roof screen ; Check: Remove leaves and sediment ; Interval: After storms",
+        "Component: First-flush device ; Check: Empty and clean chamber ; Interval: After significant rain",
+        "Component: Storage tank ; Check: Check cover, screen, outlet, and overflow ; Interval: Monthly"
+      ]
+    },
+    "observatory_operations.txt": {
+      "headings": [
+        "Purpose",
+        "Opening checks",
+        "Focusing and calibration",
+        "Weather interruption",
+        "Closing procedure",
+        "Worked example"
+      ],
+      "text_spans": [
+        "If lightning is detected nearby, close the dome and move visitors indoors",
+        "Park the telescope in its marked home position before closing the dome"
+      ],
+      "chunk_spans": [
+        "Confirm that the weather forecast and all-sky camera show no approaching",
+        "If clouds arrive, pause long exposures and save the current sequence"
+      ]
+    },
+    "regional_transit_metrics.csv": {
+      "headings": [
+        "period",
+        "district",
+        "service",
+        "boardings",
+        "on_time_percent",
+        "change"
+      ],
+      "text_spans": [
+        "period: Q4 ; district: Harbor ; service: Ferry ; boardings: 20700 ; on_time_percent: 94 ; change: Added a morning departure",
+        "period: Q4 ; district: Hill ; service: Shuttle ; boardings: 14500 ; on_time_percent: 92 ; change: Adjusted transfer timing"
+      ],
+      "chunk_spans": [
+        "period: Q1 ; district: Harbor ; service: Ferry ; boardings: 18200 ; on_time_percent: 91 ; change: Added a morning departure"
+      ],
+      "relationships": [
+        "period: Q1 ; district: Harbor ; service: Ferry ; boardings: 18200 ; on_time_percent: 91 ; change: Added a morning departure",
+        "period: Q4 ; district: Hill ; service: Shuttle ; boardings: 14500 ; on_time_percent: 92 ; change: Adjusted transfer timing"
+      ]
+    }
+  },
+  "questions": [
+    {
+      "id": "tree-definition",
+      "intent": "definition",
+      "query": "What is an urban tree canopy?",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "urban_tree_canopy_guide.pdf",
+          "quote": "An urban tree canopy is the layer of leaves, branches, and stems"
+        }
+      ],
+      "claims": ["layer of leaves, branches, and stems"]
+    },
+    {
+      "id": "tree-explanation",
+      "intent": "explanation",
+      "query": "How do mature trees affect heat and rainfall?",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "urban_tree_canopy_guide.pdf",
+          "quote": "Mature trees shade pavement and building walls, reducing heat absorbed during the day."
+        },
+        {
+          "document": "urban_tree_canopy_guide.pdf",
+          "quote": "Their leaves intercept rainfall and slow the movement of water toward storm drains."
+        }
+      ],
+      "claims": ["shade pavement and building walls", "intercept rainfall"]
+    },
+    {
+      "id": "tree-applications",
+      "intent": "applications",
+      "query": "What practical benefits can an urban tree canopy provide in streets and public spaces?",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "urban_tree_canopy_guide.pdf",
+          "quote": "Trees also provide habitat and make walking routes more comfortable."
+        },
+        {
+          "document": "urban_tree_canopy_guide.pdf",
+          "quote": "Mature trees shade pavement and building walls, reducing heat absorbed during the day."
+        }
+      ],
+      "claims": ["provide habitat", "walking routes more comfortable"]
+    },
+    {
+      "id": "tree-classification",
+      "intent": "classification",
+      "query": "What planting site types are described, and how do they differ?",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "urban_tree_canopy_guide.pdf",
+          "quote": "Planting sites are grouped by available rooting space."
+        },
+        {
+          "document": "urban_tree_canopy_guide.pdf",
+          "quote": "Open soil beds allow roots to spread into connected ground."
+        },
+        {
+          "document": "urban_tree_canopy_guide.pdf",
+          "quote": "Structural soil cells support pavement while leaving room for roots beneath it."
+        },
+        {
+          "document": "urban_tree_canopy_guide.pdf",
+          "quote": "Suspended pavement systems carry surface loads above a protected soil volume."
+        }
+      ],
+      "claims": ["Open soil beds", "Structural soil cells", "Suspended pavement systems"]
+    },
+    {
+      "id": "tree-process",
+      "intent": "process",
+      "query": "What is the process for establishing a young street tree?",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "urban_tree_canopy_guide.pdf",
+          "quote": "Before planting, confirm underground utility locations, test drainage, and prepare a rooting area appropriate to the selected species."
+        },
+        {
+          "document": "urban_tree_canopy_guide.pdf",
+          "quote": "Set the root flare level with the finished ground, backfill with the excavated soil, and water slowly until the root zone is moist."
+        }
+      ],
+      "claims": ["confirm underground utility locations", "Set the root flare level"]
+    },
+    {
+      "id": "tree-example",
+      "intent": "example",
+      "query": "Give an example of matching a tree planting site to its location.",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "urban_tree_canopy_guide.pdf",
+          "quote": "For example, a street with compacted paving may use structural soil cells, while a wide park verge may use an open soil bed."
+        }
+      ],
+      "claims": ["compacted paving", "wide park verge"]
+    },
+    {
+      "id": "rainwater-definition",
+      "intent": "definition",
+      "query": "What is rainwater harvesting?",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "community_water_plan.docx",
+          "quote": "Rainwater harvesting collects roof runoff for later non-potable use."
+        }
+      ],
+      "claims": ["collects roof runoff", "non-potable use"]
+    },
+    {
+      "id": "rainwater-process",
+      "intent": "process",
+      "query": "How does a basic rainwater harvesting system collect and store water?",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "community_water_plan.docx",
+          "quote": "A basic system routes roof runoff through gutters and a leaf screen, diverts the initial roof wash with a first-flush device, filters remaining debris, and stores the water in a covered tank."
+        },
+        {
+          "document": "community_water_plan.docx",
+          "quote": "An overflow pipe directs excess water to a safe drainage area."
+        }
+      ],
+      "claims": ["leaf screen", "first-flush device", "covered tank"]
+    },
+    {
+      "id": "rainwater-benefits-limits",
+      "intent": "multi_part",
+      "query": "What are the benefits and limitations of stored rainwater?",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "community_water_plan.docx",
+          "quote": "Stored rainwater can reduce demand on treated municipal water for approved outdoor uses."
+        },
+        {
+          "document": "community_water_plan.docx",
+          "quote": "Supply varies with rainfall, roof area, and tank capacity, so it cannot guarantee irrigation during a long dry period."
+        }
+      ],
+      "claims": ["reduce demand", "cannot guarantee irrigation"]
+    },
+    {
+      "id": "rainwater-greywater-comparison",
+      "intent": "comparison",
+      "query": "How does greywater differ from roof-collected rainwater?",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "community_water_plan.docx",
+          "quote": "Greywater is lightly used water from showers, bathroom sinks, or laundry, excluding toilet wastewater."
+        },
+        {
+          "document": "community_water_plan.docx",
+          "quote": "Unlike roof-collected rainwater, greywater requires plumbing separation and additional local approval."
+        }
+      ],
+      "claims": ["showers, bathroom sinks, or laundry", "plumbing separation"]
+    },
+    {
+      "id": "rainwater-summary",
+      "intent": "summary",
+      "query": "Summarize how a rainwater system is operated and maintained.",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "community_water_plan.docx",
+          "quote": "Inspect roof screens and gutters after storms and remove leaves before they block flow."
+        },
+        {
+          "document": "community_water_plan.docx",
+          "quote": "Empty and clean the first-flush device after each significant rainfall."
+        },
+        {
+          "document": "community_water_plan.docx",
+          "quote": "Check the tank cover, mosquito screen, outlet, and overflow monthly."
+        }
+      ],
+      "claims": ["Inspect roof screens", "first-flush device", "overflow monthly"]
+    },
+    {
+      "id": "cross-document-tree-watering",
+      "intent": "cross_document",
+      "query": "Which watering and soil-cover measures are recommended for new trees?",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "urban_tree_canopy_guide.pdf",
+          "quote": "During dry periods, use stored rainwater where available and apply a 5-centimeter organic mulch ring."
+        },
+        {
+          "document": "community_water_plan.docx",
+          "quote": "For gardens and new trees, stored rainwater can supplement municipal irrigation; a 5-centimeter mulch layer slows evaporation."
+        }
+      ],
+      "claims": ["stored rainwater", "5-centimeter"]
+    },
+    {
+      "id": "observatory-multipart",
+      "intent": "multi_part",
+      "query": "Describe the observatory opening checks and the steps for safely closing a session.",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "observatory_operations.txt",
+          "quote": "Confirm that the weather forecast and all-sky camera show no approaching lightning or unsafe wind."
+        },
+        {
+          "document": "observatory_operations.txt",
+          "quote": "Inspect the dome path and observing floor for water, loose cables, or objects that could obstruct movement."
+        },
+        {
+          "document": "observatory_operations.txt",
+          "quote": "Park the telescope in its marked home position before closing the dome."
+        },
+        {
+          "document": "observatory_operations.txt",
+          "quote": "Confirm the dome is closed, secure the entrance, and record the end time, unresolved faults, and next operator handoff."
+        }
+      ],
+      "claims": ["no approaching lightning", "loose cables", "home position", "secure the entrance"]
+    },
+    {
+      "id": "observatory-weather",
+      "intent": "process",
+      "query": "What should an observatory operator do if clouds arrive?",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "observatory_operations.txt",
+          "quote": "If clouds arrive, pause long exposures and save the current sequence."
+        },
+        {
+          "document": "observatory_operations.txt",
+          "quote": "Do not resume observing until the all-sky camera and local forecast show that the hazard has passed."
+        }
+      ],
+      "claims": ["pause long exposures", "hazard has passed"]
+    },
+    {
+      "id": "contextual-rainwater-followup",
+      "intent": "contextual_follow_up",
+      "conversation": {
+        "prior_query": "What is rainwater harvesting?",
+        "follow_up": "What are its benefits?",
+        "expected_resolved_query": "What are the benefits of rainwater harvesting?"
+      },
+      "query": "What are its benefits?",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "community_water_plan.docx",
+          "quote": "Stored rainwater can reduce demand on treated municipal water for approved outdoor uses."
+        }
+      ],
+      "claims": ["reduce demand", "approved outdoor uses"]
+    },
+    {
+      "id": "csv-harbor-trend",
+      "intent": "cross_section",
+      "query": "How did Harbor Ferry boardings change from Q1 through Q4?",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "regional_transit_metrics.csv",
+          "quote": "period: Q1 ; district: Harbor ; service: Ferry ; boardings: 18200 ; on_time_percent: 91 ; change: Added a morning departure"
+        },
+        {
+          "document": "regional_transit_metrics.csv",
+          "quote": "period: Q2 ; district: Harbor ; service: Ferry ; boardings: 19600 ; on_time_percent: 93 ; change: Added a morning departure"
+        },
+        {
+          "document": "regional_transit_metrics.csv",
+          "quote": "period: Q3 ; district: Harbor ; service: Ferry ; boardings: 21100 ; on_time_percent: 92 ; change: Added a morning departure"
+        },
+        {
+          "document": "regional_transit_metrics.csv",
+          "quote": "period: Q4 ; district: Harbor ; service: Ferry ; boardings: 20700 ; on_time_percent: 94 ; change: Added a morning departure"
+        }
+      ],
+      "claims": ["18200", "19600", "21100", "20700"]
+    },
+    {
+      "id": "csv-service-comparison",
+      "intent": "comparison",
+      "query": "Compare the Q4 on-time percentages for Harbor Ferry and Hill Shuttle.",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "regional_transit_metrics.csv",
+          "quote": "period: Q4 ; district: Harbor ; service: Ferry ; boardings: 20700 ; on_time_percent: 94 ; change: Added a morning departure"
+        },
+        {
+          "document": "regional_transit_metrics.csv",
+          "quote": "period: Q4 ; district: Hill ; service: Shuttle ; boardings: 14500 ; on_time_percent: 92 ; change: Adjusted transfer timing"
+        }
+      ],
+      "claims": ["94", "92"]
+    },
+    {
+      "id": "unsupported-europa-temperature",
+      "intent": "insufficient_evidence",
+      "query": "What is the average surface temperature of Europa?",
+      "answerable": false,
+      "evidence": [],
+      "claims": []
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # AI-Based Knowledge Retrieval Platform
 
-An AI-based knowledge retrieval platform that allows users to upload documents, process their content, generate semantic embeddings, retrieve relevant information and prepare grounded answers using natural-language queries. Milestones 2.1-2.4 provide deterministic query understanding, semantic retrieval, response generation and sequential agent orchestration.
+An AI-based knowledge retrieval platform that allows users to upload documents, process their content, generate semantic embeddings, retrieve relevant information and prepare grounded answers using natural-language queries. Milestones 2.1-2.4 provide deterministic query understanding, semantic retrieval, response generation and sequential agent orchestration; Milestone 3 adds query clarification, per-conversation memory, browser voice interaction and expandable response evidence.
 
 ## 1. Current Features
 
@@ -21,6 +21,10 @@ An AI-based knowledge retrieval platform that allows users to upload documents, 
 - Attribute each answer to the actual retrieved document, chunk, relevance score and available metadata.
 - Show an evidence-strength confidence indicator that is explicitly not a guarantee of factual correctness.
 - Orchestrate query classification, retrieval and response generation, including clarification, no-evidence and low-confidence outcomes.
+- Ask targeted follow-up questions for selected ambiguous, incomplete or multi-part queries, then route the refined query through the existing pipeline.
+- Keep bounded, relevant conversation context within each conversation without adding it to the permanent knowledge base or treating it as answer evidence.
+- Use browser speech recognition to review a transcription before submission, and optionally read generated answers aloud with playback controls.
+- Inspect expandable, citation-linked evidence passages with source metadata, relevance scores and confidence information.
 - Navigate a responsive NEXUS dashboard for knowledge search, library management, retrieval intelligence, response-workspace staging and local retrieval settings.
 - Review indexed document and chunk counts, inspect retrieved passages, and clear the local index after confirmation.
 
@@ -48,10 +52,10 @@ An AI-based knowledge retrieval platform that allows users to upload documents, 
 4. **Chunking:** The text is divided into smaller overlapping sections.
 5. **Embedding Generation:** Sentence Transformers converts each chunk into a numerical embedding.
 6. **Storage:** Document chunks, source information and serialized embeddings are stored in SQLite.
-7. **Query Understanding:** A deterministic standard-library classifier identifies factual, procedural, comparative or ambiguous intent and returns an explainable confidence score and routing decision.
-8. **Retrieval Agent:** The existing semantic search removes exact duplicate chunks, converts cosine distance to a relevance score (`1 - distance`), applies the configured threshold and selects Top-K results. Ambiguous queries are not searched.
-9. **Response Generation:** The M2.3 agent sends only retrieved passages and the query to a configured provider, or selects and organizes sentences from those passages when using the extractive fallback.
-10. **Orchestration and response:** The M2.4 orchestrator coordinates the existing classification/retrieval result with grounded answer generation. The interface displays the answer, generation mode, evidence confidence and citations linked to retrieved passages.
+7. **Clarification and query understanding:** The M3 clarification agent asks targeted questions for selected ambiguous or multi-part requests. After the user's response, the refined query is classified by the existing deterministic M2.1 classifier.
+8. **Conversation memory and retrieval:** Relevant, bounded context from the current conversation helps resolve follow-ups. The existing semantic search removes exact duplicate chunks, converts cosine distance to a relevance score (`1 - distance`), applies the configured threshold and selects Top-K results; conversation memory is not stored in the knowledge base or used as source evidence.
+9. **Response generation:** The M2.3 agent grounds its answer in retrieved passages using a configured provider, or selects and organizes sentences from those passages when using the extractive fallback.
+10. **Transparency and voice:** The interface displays the answer, generation mode, evidence confidence and citations linked to expandable retrieved passages. Supported browsers can transcribe a query for review before submission and read the generated answer aloud.
 
 ## 4. Installation and Setup
 
@@ -161,15 +165,7 @@ The SQLite database is generated locally when the application runs and is exclud
 
 ## 6. Current Implementation Limitations
 
-This repository contains document ingestion, deterministic query understanding, thresholded semantic retrieval, grounded response generation and sequential query orchestration.
-
-The following capabilities are planned for subsequent development:
-
-- Interactive query clarification; M2.1 currently flags ambiguous queries only.
-- Conversation memory.
-- Voice input and output using the Web Speech API.
-
-The Clarification and Conversation Memory Agents remain proposed architecture components and are not implemented. The provider grounding prompt and an evidence-vocabulary check reduce unsupported output, but cannot prove semantic entailment; review generated answers and source passages for high-stakes use.
+Clarification decisions use deterministic heuristics and may not recognize every ambiguous request. Conversation memory is session-local and bounded; it is not durable across sessions. Voice features depend on browser support, microphone permissions and a secure browser context (HTTPS or localhost). The provider grounding prompt and an evidence-vocabulary check reduce unsupported output, but cannot prove semantic entailment; review generated answers and source passages for high-stakes use.
 
 ## 7. Evaluation
 

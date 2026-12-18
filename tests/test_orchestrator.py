@@ -28,11 +28,17 @@ MACHINE_LEARNING_CANDIDATE = {
 
 
 def retrieval_for(*candidates: dict):
-    def run(query: str, top_k: int, min_relevance_score: float):
+    def run(
+        query: str,
+        top_k: int,
+        min_relevance_score: float,
+        include_diagnostics: bool = False,
+    ):
         return retrieve(
             query,
             top_k=top_k,
             min_relevance_score=min_relevance_score,
+            include_diagnostics=include_diagnostics,
             search_function=lambda _query, _limit: list(candidates),
         )
 
@@ -49,12 +55,32 @@ class OrchestratorTests(unittest.TestCase):
         response = orchestrate_query(
             "What is the CIA triad in cybersecurity?",
             retrieval_function=retrieval_for(CYBERSECURITY_CANDIDATE),
+            include_diagnostics=True,
         )
 
         self.assertEqual(response.processing_status, "completed_with_fallback")
         self.assertEqual(response.query_understanding.query_type, "factual")
         self.assertIn("confidentiality", response.generated_answer.lower())
         self.assertEqual(response.sources[0].chunk_id, "cyber-1")
+        diagnostic = response.to_diagnostic_dict()
+        self.assertEqual(
+            diagnostic["query_processing"]["original_query"],
+            "What is the CIA triad in cybersecurity?",
+        )
+        self.assertEqual(
+            diagnostic["query_processing"]["resolved_query"],
+            "What is the CIA triad in cybersecurity?",
+        )
+        self.assertEqual(diagnostic["query_processing"]["intent"], "factual")
+        self.assertEqual(
+            diagnostic["retrieval"]["candidates"][0]["decision"],
+            "selected",
+        )
+        self.assertEqual(
+            diagnostic["answer_generation"]["citations"][0]["chunk_id"],
+            "cyber-1",
+        )
+        self.assertNotIn("diagnostics", response.to_dict())
 
     def test_ambiguous_query_stops_before_generation(self) -> None:
         def unexpected_generation(*_args, **_kwargs):
@@ -68,6 +94,50 @@ class OrchestratorTests(unittest.TestCase):
         self.assertEqual(response.processing_status, "clarification_required")
         self.assertIsNone(response.response_generation)
         self.assertEqual(response.retrieval_results, ())
+        self.assertIn("topic", response.clarification.follow_up_question.lower())
+
+    def test_context_resolves_reference_without_contaminating_retrieval(self) -> None:
+        received = {"retrieval": None, "generation": None}
+
+        def contextual_retrieval(query, top_k, min_relevance_score):
+            received["retrieval"] = query
+            return retrieval_for(CYBERSECURITY_CANDIDATE)(
+                query,
+                top_k,
+                min_relevance_score,
+            )
+
+        def contextual_generation(query, understanding, passages):
+            received["generation"] = query
+            from src.response_generation import generate_response
+
+            return generate_response(query, understanding, passages)
+
+        response = orchestrate_query(
+            "What about its availability?",
+            conversation_context=(
+                "Earlier user question: Explain the CIA triad in cybersecurity.\n"
+                "Earlier answer: It covers confidentiality and integrity."
+            ),
+            retrieval_function=contextual_retrieval,
+            generation_function=contextual_generation,
+        )
+
+        self.assertEqual(response.processing_status, "completed_with_fallback")
+        for stage in received.values():
+            self.assertEqual(
+                stage,
+                "What about the availability of CIA triad in cybersecurity?",
+            )
+        self.assertEqual(response.original_query, "What about its availability?")
+        self.assertEqual(
+            response.resolved_query,
+            "What about the availability of CIA triad in cybersecurity?",
+        )
+        self.assertEqual(
+            response.to_diagnostic_dict()["query_processing"]["resolved_query"],
+            "What about the availability of CIA triad in cybersecurity?",
+        )
 
     def test_unavailable_query_stops_with_insufficient_evidence(self) -> None:
         unrelated = {
@@ -89,10 +159,12 @@ class OrchestratorTests(unittest.TestCase):
             **CYBERSECURITY_CANDIDATE,
             "chunk_id": "weak-1",
             "distance": 0.62,
-            "text": "The passage discusses a topic unrelated to the question.",
+            "text": (
+                "The CIA triad consists of confidentiality, integrity, and availability."
+            ),
         }
         response = orchestrate_query(
-            "What is the CIA triad in cybersecurity?",
+            "What is the CIA triad?",
             retrieval_function=retrieval_for(weak_candidate),
         )
 
@@ -172,6 +244,10 @@ class OrchestratorTests(unittest.TestCase):
         self.assertEqual(len(data["sources"]), 1)
         self.assertIn("processing_status", data)
         self.assertIsNone(data["error_info"])
+        self.assertNotIn("diagnostics", data)
+        diagnostic = response.to_diagnostic_dict()
+        self.assertFalse(diagnostic["diagnostics_enabled"])
+        self.assertEqual(diagnostic["retrieval"]["candidates"], [])
 
 
 if __name__ == "__main__":

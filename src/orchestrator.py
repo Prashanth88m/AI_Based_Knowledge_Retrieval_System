@@ -3,7 +3,15 @@
 from dataclasses import asdict, dataclass
 from typing import Callable
 
-from src.query_understanding import QueryUnderstandingResult, understand_query
+from src.clarification_agent import (
+    ClarificationAssessment,
+    clarification_agent,
+)
+from src.conversation_memory_agent import conversation_memory_agent
+from src.query_understanding import (
+    QueryUnderstandingResult,
+    understand_query,
+)
 from src.response_generation import (
     NO_EVIDENCE_ANSWER,
     ResponseGenerationResult,
@@ -36,6 +44,9 @@ class OrchestrationResponse:
     processing_status: str
     message: str
     error_info: PipelineError | None = None
+    clarification: ClarificationAssessment | None = None
+    resolved_query: str | None = None
+    diagnostics_enabled: bool = False
 
     @property
     def retrieval_results(self) -> tuple[RetrievalResult, ...]:
@@ -85,6 +96,85 @@ class OrchestrationResponse:
             "processing_status": self.processing_status,
             "message": self.message,
             "error_info": self.error_info.to_dict() if self.error_info else None,
+            "clarification": (
+                self.clarification.to_dict() if self.clarification else None
+            ),
+            "resolved_query": self.resolved_query or self.original_query,
+        }
+
+    def to_diagnostic_dict(self) -> dict:
+        retrieval = self.retrieval_response
+        generation = self.response_generation
+        query_understanding = self.query_understanding
+        return {
+            "diagnostics_enabled": self.diagnostics_enabled,
+            "query_processing": {
+                "original_query": self.original_query,
+                "resolved_query": self.resolved_query or self.original_query,
+                "intent": query_understanding.query_type,
+                "intent_confidence": query_understanding.classification_confidence,
+                "routing_decision": query_understanding.routing_decision,
+                "requires_clarification": query_understanding.requires_clarification,
+                "clarification": (
+                    self.clarification.to_dict() if self.clarification else None
+                ),
+            },
+            "retrieval": {
+                "query": retrieval.original_query if retrieval else None,
+                "status": retrieval.status if retrieval else "not_run",
+                "min_relevance_score": (
+                    retrieval.min_relevance_score if retrieval else None
+                ),
+                "score_semantics": (
+                    "relevance_score = clamp(1 - cosine_distance, 0, 1); "
+                    "scores are not probabilities"
+                ),
+                "candidates": (
+                    [
+                        candidate.to_dict()
+                        for candidate in retrieval.candidate_diagnostics
+                    ]
+                    if retrieval
+                    else []
+                ),
+                "selected_chunks": [
+                    result.to_dict() for result in self.retrieval_results
+                ],
+            },
+            "answer_generation": (
+                generation.to_diagnostic_dict()
+                if generation
+                else {
+                    "generation_mode": "not_generated",
+                    "status": self.processing_status,
+                    "answerable": None,
+                    "final_answer": None,
+                    "rejection_reason": (
+                        self.message
+                        if self.processing_status
+                        in {"clarification_required", "error"}
+                        else None
+                    ),
+                    "evidence_selection": {
+                        "considered_passages": [],
+                        "selected_passages": [],
+                        "unused_passages": [],
+                        "selected_sentences": [],
+                        "confidence_components": {
+                            "mean_selected_passage_relevance": None,
+                            "answer_coverage": None,
+                            "formula": (
+                                "mean_selected_passage_relevance * answer_coverage"
+                            ),
+                            "is_probability": False,
+                        },
+                    },
+                    "citations": [],
+                    "confidence": None,
+                }
+            ),
+            "processing_status": self.processing_status,
+            "pipeline_error": self.error_info.to_dict() if self.error_info else None,
         }
 
 
@@ -98,6 +188,8 @@ def _failure(
     stage: str,
     exc: Exception,
     retrieval: RetrievalResponse | None = None,
+    resolved_query: str | None = None,
+    diagnostics_enabled: bool = False,
 ) -> OrchestrationResponse:
     return OrchestrationResponse(
         original_query=query,
@@ -111,6 +203,8 @@ def _failure(
             code=type(exc).__name__,
             message=f"{stage.title()} stage failed ({type(exc).__name__}).",
         ),
+        resolved_query=resolved_query,
+        diagnostics_enabled=diagnostics_enabled,
     )
 
 
@@ -121,20 +215,46 @@ def orchestrate_query(
     *,
     retrieval_function: RetrievalFunction | None = None,
     generation_function: GenerationFunction | None = None,
+    conversation_context: str | None = None,
+    include_diagnostics: bool = False,
 ) -> OrchestrationResponse:
     """Run retrieval (including existing query classification), then generation.
 
     Classification is obtained from the Retrieval Agent's existing structured
     response. This avoids a second classifier implementation or retrieval pass.
+    Detailed source-text diagnostics are opt-in and excluded from ``to_dict``.
     """
     run_retrieval = retrieval_function or retrieve
     run_generation = generation_function or generate_response
+    context = conversation_context.strip() if conversation_context else ""
+    resolved_query = (
+        conversation_memory_agent.resolve_query(query, context)
+        if context
+        else query.strip()
+    )
+    clarification = clarification_agent.assess(query, context)
+    if clarification.requires_clarification:
+        return OrchestrationResponse(
+            original_query=query,
+            query_understanding=understand_query(query),
+            retrieval_response=None,
+            response_generation=None,
+            processing_status="clarification_required",
+            message=clarification.follow_up_question or "Could you clarify your question?",
+            clarification=clarification,
+            resolved_query=resolved_query,
+            diagnostics_enabled=include_diagnostics,
+        )
 
     try:
+        retrieval_options = (
+            {"include_diagnostics": True} if include_diagnostics else {}
+        )
         retrieval_response = run_retrieval(
-            query,
+            resolved_query,
             top_k=top_k,
             min_relevance_score=min_relevance_score,
+            **retrieval_options,
         )
     except Exception as exc:
         return _failure(
@@ -142,6 +262,8 @@ def orchestrate_query(
             understand_query(query),
             "retrieval",
             exc,
+            resolved_query=resolved_query,
+            diagnostics_enabled=include_diagnostics,
         )
 
     understanding = retrieval_response.query_understanding
@@ -153,14 +275,21 @@ def orchestrate_query(
             response_generation=None,
             processing_status="clarification_required",
             message="Please refine the question with a specific topic before continuing.",
+            clarification=clarification_agent.assess(query, context),
+            resolved_query=resolved_query,
+            diagnostics_enabled=include_diagnostics,
         )
 
+    generation_options = (
+        {"include_diagnostics": True} if include_diagnostics else {}
+    )
     if retrieval_response.status != "retrieved":
         try:
             generation = run_generation(
-                query,
+                resolved_query,
                 understanding,
                 (),
+                **generation_options,
             )
         except Exception as exc:
             return _failure(
@@ -169,6 +298,8 @@ def orchestrate_query(
                 "response_generation",
                 exc,
                 retrieval_response,
+                resolved_query,
+                include_diagnostics,
             )
         message = (
             "The knowledge base is empty."
@@ -182,13 +313,16 @@ def orchestrate_query(
             response_generation=generation,
             processing_status="no_evidence",
             message=message,
+            resolved_query=resolved_query,
+            diagnostics_enabled=include_diagnostics,
         )
 
     try:
         generation = run_generation(
-            query,
+            resolved_query,
             understanding,
             retrieval_response.results,
+            **generation_options,
         )
     except Exception as exc:
         return _failure(
@@ -197,9 +331,14 @@ def orchestrate_query(
             "response_generation",
             exc,
             retrieval_response,
+            resolved_query,
+            include_diagnostics,
         )
 
-    if generation.status == "low_confidence":
+    if generation.status == "insufficient_evidence":
+        processing_status = "no_evidence"
+        message = NO_EVIDENCE_ANSWER
+    elif generation.status == "low_confidence":
         processing_status = "low_confidence"
         message = (
             "An answer was prepared, but the retrieved evidence has low confidence."
@@ -227,4 +366,6 @@ def orchestrate_query(
         processing_status=processing_status,
         message=message,
         error_info=error_info,
+        resolved_query=resolved_query,
+        diagnostics_enabled=include_diagnostics,
     )

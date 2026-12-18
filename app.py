@@ -4,16 +4,20 @@ from pathlib import Path
 
 import streamlit as st
 
-from src.document_loader import extract_text
+from src.document_loader import extract_document
+from src.clarification_agent import clarification_agent
 from src.orchestrator import OrchestrationResponse, orchestrate_query
+from src.analytics import initialize_analytics_db, log_query
+from src.conversation_memory_agent import conversation_memory_agent
 from src.retrieval_agent import RetrievalResponse
-from src.text_chunker import split_text
+from src.text_chunker import split_document
 from src.vector_store import (
     MODEL_NAME,
     add_chunks,
     clear_knowledge_base,
     get_knowledge_base_overview,
 )
+from src.voice_interaction import append_transcript, chat_composer, voice_interaction
 
 
 st.set_page_config(
@@ -130,7 +134,9 @@ def _render_styles() -> None:
         main.stMain > div[data-testid="stMainBlockContainer"] {{
             max-width: 62rem;
             padding-top: 1rem;
-            padding-bottom: 5rem;
+            padding-right: 2rem;
+            padding-bottom: 6rem;
+            padding-left: 2rem;
         }}
         main.stMain [data-testid="stMarkdownContainer"],
         main.stMain [data-testid="stCaptionContainer"],
@@ -246,9 +252,9 @@ def _render_styles() -> None:
             box-sizing: border-box;
             width: 100%;
             max-width: 48rem;
-            min-height: min(62vh, 34rem);
-            margin: clamp(1rem, 3vh, 2rem) auto 1rem;
-            padding: clamp(1.25rem, 3vh, 2rem);
+            min-height: min(52vh, 30rem);
+            margin: clamp(0.75rem, 2vh, 1.5rem) auto 0.75rem;
+            padding: clamp(1.15rem, 2.5vh, 1.75rem);
             border: 1px solid #e8edf3;
             border-radius: 1.1rem;
             background: #ffffff;
@@ -280,24 +286,13 @@ def _render_styles() -> None:
             color: var(--nexus-muted);
             font-size: 0.9rem;
         }}
-        [data-testid="stChatInput"] {{
-            border: 1px solid #dce3eb;
-            border-radius: 0.9rem;
-            background: #ffffff;
-            box-shadow: 0 4px 16px rgba(31, 51, 72, 0.065);
+        .st-key-chat_welcome [data-testid="stCaptionContainer"] p {{
+            margin-bottom: 0.35rem;
         }}
-        [data-testid="stChatInput"] textarea {{
-            color: var(--nexus-text);
-            font-family: var(--nexus-font);
-            font-size: 1.03rem;
-            line-height: 1.5;
-        }}
-        [data-testid="stChatInput"] textarea::placeholder {{
-            font-size: 1rem;
-        }}
-        [data-testid="stChatInput"]:focus-within {{
-            border-color: var(--nexus-blue);
-            box-shadow: 0 0 0 2px rgba(57, 133, 214, 0.13);
+        .st-key-chat_composer_shell {{
+            width: 100%;
+            max-width: 48rem;
+            margin: 0 auto;
         }}
         [data-testid="stChatMessage"] {{
             padding: 0.85rem 0;
@@ -376,13 +371,6 @@ def _render_styles() -> None:
             border-radius: 0.78rem;
             background: #ffffff;
         }}
-        [data-testid="stChatInput"] button {{
-            border-radius: 0.65rem;
-        }}
-        [data-testid="stChatInput"] button:disabled {{
-            color: #9aa5b1;
-            background: #edf1f5;
-        }}
         @media (max-width: 700px) {{
             section[data-testid="stSidebar"] {{
                 transform: translateX(0) !important;
@@ -412,7 +400,12 @@ def _render_styles() -> None:
         }}
         @media (min-width: 701px) and (max-height: 760px) {{
             .st-key-chat_welcome {{
-                min-height: min(50vh, 26rem);
+                min-height: auto;
+                margin: 0.25rem auto 0.5rem;
+                padding: 0.65rem 0.9rem;
+            }}
+            .st-key-chat_welcome h2 {{
+                font-size: 1.7rem;
             }}
         }}
         </style>
@@ -429,7 +422,7 @@ def _render_brand() -> None:
         st.caption("AI KNOWLEDGE WORKSPACE")
 
 
-def _run_retrieval(query: str) -> bool:
+def _run_retrieval(query: str, conversation_context: str = "") -> bool:
     if not query.strip():
         st.warning("Enter a question to search your knowledge base.")
         return False
@@ -440,6 +433,7 @@ def _run_retrieval(query: str) -> bool:
                 query.strip(),
                 top_k=st.session_state["top_k"],
                 min_relevance_score=st.session_state["min_relevance_score"],
+                conversation_context=conversation_context,
             )
         except Exception:
             st.error("The knowledge workflow could not be completed.")
@@ -449,16 +443,37 @@ def _run_retrieval(query: str) -> bool:
     st.session_state["last_retrieval_response"] = response.retrieval_response
     st.session_state["last_query"] = query.strip()
     st.session_state["last_activity"] = response.message
+
+    try:
+        initialize_analytics_db()
+        log_query(response)
+    except Exception as exc:
+        print(f"Analytics logging error: {exc}")
+
     return True
 
 
 def _start_new_chat() -> dict:
+    st.session_state["chat_draft"] = ""
+    st.session_state["pending_voice_transcript"] = None
+    st.session_state["voice_dialog_open"] = False
+    st.session_state["voice_reset_token"] = (
+        st.session_state.get("voice_reset_token", 0) + 1
+    )
+    st.session_state["pending_chat_prompt"] = None
+    st.session_state["last_query"] = None
+    st.session_state["last_retrieval_response"] = None
+    st.session_state["last_orchestration_response"] = None
+    st.session_state["last_activity"] = "No searches in this conversation"
+
     conversation_id = st.session_state["next_conversation_id"]
     st.session_state["next_conversation_id"] = conversation_id + 1
     conversation = {
         "id": conversation_id,
         "title": "New chat",
         "turns": [],
+        "memory": [],
+        "pending_clarification": None,
     }
     conversations = list(st.session_state["conversations"])
     conversations.append(conversation)
@@ -466,6 +481,12 @@ def _start_new_chat() -> dict:
     st.session_state["active_conversation_id"] = conversation_id
     st.session_state["active_view"] = "Chat"
     return conversation
+
+
+def _persist_chat_draft() -> None:
+    component_state = st.session_state.get("nexus_composer")
+    if isinstance(component_state, dict) and "value" in component_state:
+        st.session_state["chat_draft"] = str(component_state["value"])
 
 
 def _active_conversation() -> dict | None:
@@ -508,15 +529,81 @@ def _submit_chat_query(query: str) -> None:
         return
 
     conversation = _active_conversation() or _start_new_chat()
-    turn = {"query": query, "response": None, "error": None}
-    conversation["turns"].append(turn)
-    if conversation["title"] == "New chat":
-        conversation["title"] = query[:48] + ("..." if len(query) > 48 else "")
+    conversation.setdefault("memory", [])
+    conversation.setdefault("pending_clarification", None)
+    if not conversation["memory"] and conversation["turns"]:
+        conversation["memory"] = [
+            conversation_memory_agent.build_entry(
+                previous_turn["query"],
+                previous_turn.get("response"),
+                previous_turn.get("clarification_responses", ()),
+            )
+            for previous_turn in conversation["turns"]
+            if previous_turn.get("response") is not None
+            and previous_turn["response"].processing_status != "clarification_required"
+        ]
+    pending = conversation["pending_clarification"]
 
-    if _run_retrieval(query):
-        turn["response"] = st.session_state["last_orchestration_response"]
+    if pending is not None:
+        turn = conversation["turns"][pending["turn_index"]]
+        turn.setdefault("clarification_responses", []).append(query)
+        resolved_query = clarification_agent.refine_query(
+            pending["query"],
+            query,
+        )
+        context = conversation_memory_agent.select_context(
+            resolved_query,
+            conversation["memory"],
+        )
+        if _run_retrieval(resolved_query, context.text):
+            turn["response"] = st.session_state["last_orchestration_response"]
+            if turn["response"].processing_status == "clarification_required":
+                pending["query"] = resolved_query
+                turn.setdefault("clarification_questions", []).append(
+                    turn["response"].message
+                )
+            else:
+                conversation["pending_clarification"] = None
+                conversation["memory"].append(
+                    conversation_memory_agent.build_entry(
+                        turn["query"],
+                        turn["response"],
+                        turn.get("clarification_responses", ()),
+                    )
+                )
+        else:
+            turn["error"] = "The knowledge workflow could not be completed."
+            conversation["pending_clarification"] = None
     else:
-        turn["error"] = "The knowledge workflow could not be completed."
+        context = conversation_memory_agent.select_context(
+            query,
+            conversation["memory"],
+        )
+        turn = {
+            "query": query,
+            "clarification_questions": [],
+            "clarification_responses": [],
+            "response": None,
+            "error": None,
+        }
+        conversation["turns"].append(turn)
+        if conversation["title"] == "New chat":
+            conversation["title"] = query[:48] + ("..." if len(query) > 48 else "")
+
+        if _run_retrieval(query, context.text):
+            turn["response"] = st.session_state["last_orchestration_response"]
+            if turn["response"].processing_status == "clarification_required":
+                turn["clarification_questions"].append(turn["response"].message)
+                conversation["pending_clarification"] = {
+                    "turn_index": len(conversation["turns"]) - 1,
+                    "query": query,
+                }
+            else:
+                conversation["memory"].append(
+                    conversation_memory_agent.build_entry(query, turn["response"])
+                )
+        else:
+            turn["error"] = "The knowledge workflow could not be completed."
 
     st.session_state["conversations"] = list(st.session_state["conversations"])
 
@@ -665,7 +752,11 @@ def _render_page_heading(title: str, description: str) -> None:
     st.caption(description)
 
 
-def _render_chat_response(response: OrchestrationResponse | None, error: str | None) -> None:
+def _render_chat_response(
+    response: OrchestrationResponse | None,
+    error: str | None,
+    turn_index: int,
+) -> None:
     if error is not None:
         st.error(error)
         return
@@ -675,7 +766,12 @@ def _render_chat_response(response: OrchestrationResponse | None, error: str | N
 
     generation = response.response_generation
     if response.processing_status == "clarification_required":
-        st.info(response.message, title="Clarification needed")
+        question = (
+            response.clarification.follow_up_question
+            if response.clarification is not None
+            else response.message
+        )
+        st.info(question, title="A quick clarification")
         return
     if response.error_info is not None and generation is None:
         st.error(response.message)
@@ -696,11 +792,12 @@ def _render_chat_response(response: OrchestrationResponse | None, error: str | N
             title="Low evidence confidence",
         )
 
+    st.markdown("**Answer**")
     st.markdown(generation.answer)
     if generation.sources:
         level_color = {
-        "low": "red",
-        "moderate": "orange",
+            "low": "red",
+            "moderate": "orange",
             "high": "green",
         }.get(generation.confidence_level, "gray")
         with st.container(horizontal=True, vertical_alignment="center"):
@@ -717,8 +814,13 @@ def _render_chat_response(response: OrchestrationResponse | None, error: str | N
             }.get(generation.generation_mode, "Unavailable")
             st.caption(mode_label)
         st.caption("Evidence strength, not a guarantee of factual correctness.")
-    elif response.processing_status == "no_evidence":
-        st.caption("No evidence confidence is available without retrieved passages.")
+    else:
+        st.badge(
+            "Evidence 0% · low",
+            icon=":material/verified:",
+            color="red",
+        )
+        st.caption("No supporting passages were retrieved for this answer.")
 
     if response.error_info is not None:
         st.caption(response.error_info.message)
@@ -726,27 +828,85 @@ def _render_chat_response(response: OrchestrationResponse | None, error: str | N
         st.caption(generation.fallback_reason)
 
     if generation.sources:
-        with st.expander(
-            f"Sources · {len(generation.sources)}",
-            icon=":material/library_books:",
-        ):
-            for source in generation.sources:
-                source_name = source.source_document or "Source metadata unavailable"
-                with st.expander(
-                    f"{source_name} · relevance {source.relevance_score:.0%}",
-                    icon=":material/article:",
-                ):
-                    st.caption(f"Chunk ID: {source.chunk_id or 'Unavailable'}")
-                    details = []
-                    if source.chunk_index is not None:
-                        details.append(f"Chunk index {source.chunk_index}")
-                    if source.page is not None:
-                        details.append(f"Page {source.page}")
-                    if source.section is not None:
-                        details.append(source.section)
-                    if details:
-                        st.caption(" · ".join(details))
-                    st.write(source.retrieved_text)
+        citations = ", ".join(
+            f"[{source.evidence_id}]" for source in generation.sources
+        )
+        st.caption(f"Supporting citations: {citations}")
+    with st.expander(
+        f"Evidence & citations · {len(generation.sources)}",
+        icon=":material/library_books:",
+    ):
+        if not generation.sources:
+            st.caption(
+                "No retrieved chunks support this response. Treat the answer as insufficient evidence."
+            )
+        for source in generation.sources:
+            source_name = source.source_document or "Source metadata unavailable"
+            with st.expander(
+                f"[{source.evidence_id}] {source_name} · "
+                f"relevance {source.relevance_score:.0%}",
+                icon=":material/article:",
+            ):
+                st.caption(f"Chunk ID: {source.chunk_id or 'Unavailable'}")
+                details = []
+                if source.chunk_index is not None:
+                    details.append(f"Chunk index {source.chunk_index}")
+                if source.page is not None:
+                    details.append(f"Page {source.page}")
+                if source.section is not None:
+                    details.append(source.section)
+                if details:
+                    st.caption(" · ".join(details))
+                st.write(source.retrieved_text)
+
+    voice_interaction(
+        mode="playback",
+        key=f"voice_answer_{turn_index}",
+        language=st.session_state["voice_language"],
+        answer=generation.answer,
+    )
+
+
+def _close_voice_dialog() -> None:
+    st.session_state["voice_dialog_open"] = False
+    st.session_state["voice_reset_token"] += 1
+
+
+def _apply_voice_transcript(transcript: str) -> None:
+    if transcript.strip():
+        st.session_state["chat_draft"] = append_transcript(
+            st.session_state.get("chat_draft", ""),
+            transcript,
+        )
+    _close_voice_dialog()
+
+
+@st.dialog(
+    "Speak to NEXUS",
+    width="small",
+    icon=":material/mic:",
+    on_dismiss=_close_voice_dialog,
+)
+def _render_voice_dialog() -> None:
+    st.caption("Speak your question, then stop to add it to the composer.")
+    result = voice_interaction(
+        mode="recording",
+        key="voice_recording",
+        language=st.session_state["voice_language"],
+        reset_token=st.session_state["voice_reset_token"],
+    )
+    if result.completed:
+        st.session_state["pending_voice_transcript"] = str(result.completed)
+        _close_voice_dialog()
+        st.rerun()
+
+    if st.button(
+        "Cancel",
+        key="cancel_voice_input",
+        width="stretch",
+    ):
+        _close_voice_dialog()
+        st.rerun()
 
 
 def _render_chat() -> None:
@@ -771,9 +931,26 @@ def _render_chat() -> None:
                     width="content",
                 ):
                     st.markdown(turn["query"])
-            with st.chat_message("assistant", avatar=":material/hub:"):
-                st.caption("NEXUS")
-                _render_chat_response(turn["response"], turn["error"])
+            clarification_questions = turn.get("clarification_questions", ())
+            clarification_responses = turn.get("clarification_responses", ())
+            for clarification_index, question in enumerate(clarification_questions):
+                with st.chat_message("assistant", avatar=":material/hub:"):
+                    st.caption("NEXUS · clarification")
+                    st.info(question, title="A quick clarification")
+                if clarification_index < len(clarification_responses):
+                    with st.chat_message("user", avatar=":material/person:"):
+                        st.markdown(clarification_responses[clarification_index])
+            if turn["response"] is not None and (
+                turn["response"].processing_status != "clarification_required"
+                or turn.get("error")
+            ):
+                with st.chat_message("assistant", avatar=":material/hub:"):
+                    st.caption("NEXUS")
+                    _render_chat_response(
+                        turn["response"],
+                        turn["error"],
+                        turn_index,
+                    )
     else:
         with st.container(key="chat_welcome"):
             with st.container(key="welcome_mark"):
@@ -805,19 +982,44 @@ def _render_chat() -> None:
                             st.session_state["pending_chat_prompt"] = suggestion
                             st.rerun()
 
-    prompt = st.chat_input(
-        "Ask anything about your knowledge base...",
-        key="chat_composer",
-        submit_mode="disable",
+    pending_voice_transcript = st.session_state.pop(
+        "pending_voice_transcript",
+        None,
     )
+    if pending_voice_transcript:
+        _apply_voice_transcript(str(pending_voice_transcript))
+
+    with st.container(key="chat_composer_shell"):
+        composer = chat_composer(
+            value=st.session_state["chat_draft"],
+            key="nexus_composer",
+            sidebar_width="4.8rem" if st.session_state["sidebar_collapsed"] else "17rem",
+            on_value_change=_persist_chat_draft,
+        )
+    if (
+        getattr(composer, "mobile_compact", False)
+        and not st.session_state["sidebar_collapsed"]
+    ):
+        st.session_state["sidebar_collapsed"] = True
+        st.rerun()
+    if composer.open_voice:
+        st.session_state["voice_dialog_open"] = True
+
     pending_prompt = st.session_state.get("pending_chat_prompt")
-    if prompt:
-        _submit_chat_query(prompt)
+    if composer.submitted:
+        query = str(composer.submitted).strip()
+        st.session_state["chat_draft"] = ""
+        if query:
+            _submit_chat_query(query)
         st.rerun()
     elif pending_prompt:
         st.session_state["pending_chat_prompt"] = None
+        st.session_state["chat_draft"] = ""
         _submit_chat_query(pending_prompt)
         st.rerun()
+
+    if st.session_state["voice_dialog_open"]:
+        _render_voice_dialog()
 
 
 def _index_documents(uploaded_files: list, chunk_size: int, chunk_overlap: int) -> None:
@@ -825,8 +1027,8 @@ def _index_documents(uploaded_files: list, chunk_size: int, chunk_overlap: int) 
     progress = st.progress(0, text="Preparing document index...")
     for index, uploaded in enumerate(uploaded_files):
         try:
-            text = extract_text(uploaded.name, uploaded.getvalue())
-            chunks = split_text(text, chunk_size, chunk_overlap)
+            document = extract_document(uploaded.name, uploaded.getvalue())
+            chunks = split_document(document, chunk_size, chunk_overlap)
             if chunks:
                 add_chunks(chunks, uploaded.name)
                 total_new_chunks += len(chunks)
@@ -843,8 +1045,15 @@ def _index_documents(uploaded_files: list, chunk_size: int, chunk_overlap: int) 
     st.session_state["last_retrieval_response"] = None
     st.session_state["last_orchestration_response"] = None
     st.session_state["last_query"] = None
-    st.rerun()
 
+    if total_new_chunks > 0:
+        st.success(
+            f"Document indexing completed. {total_new_chunks} chunk(s) added."
+        )
+    else:
+        st.warning(
+            "No new chunks were indexed. Check the messages above for details."
+        )
 
 def _render_library(overview: list[dict]) -> None:
     _render_page_heading(
@@ -1079,6 +1288,23 @@ def _render_settings(overview: list[dict]) -> None:
         st.caption("The model used by the existing local vector store.")
         st.code(MODEL_NAME, language=None)
 
+    with st.container(border=True):
+        st.subheader("Voice interaction")
+        st.caption("Choose the language used for browser speech recognition and playback.")
+        st.selectbox(
+            "Speech language",
+            options=("auto", "en-US", "en-GB", "en-IN"),
+            format_func=lambda value: {
+                "auto": "Use browser language",
+                "en-US": "English (United States)",
+                "en-GB": "English (United Kingdom)",
+                "en-IN": "English (India)",
+            }[value],
+            key="voice_language",
+            on_change=_save_setting,
+            args=("voice_language",),
+        )
+
     total_chunks = sum(document["chunk_count"] for document in overview)
     with st.container(border=True):
         st.subheader("Knowledge base")
@@ -1125,11 +1351,16 @@ def main() -> None:
     st.session_state.setdefault("active_conversation_id", None)
     st.session_state.setdefault("history_search", "")
     st.session_state.setdefault("pending_chat_prompt", None)
+    st.session_state.setdefault("pending_voice_transcript", None)
+    st.session_state.setdefault("chat_draft", "")
+    st.session_state.setdefault("voice_dialog_open", False)
+    st.session_state.setdefault("voice_reset_token", 0)
     setting_defaults = {
         "top_k": 3,
         "min_relevance_score": 0.30,
         "chunk_size": 800,
         "chunk_overlap": 120,
+        "voice_language": "en-US",
     }
     for key, default in setting_defaults.items():
         if f"saved_{key}" not in st.session_state:

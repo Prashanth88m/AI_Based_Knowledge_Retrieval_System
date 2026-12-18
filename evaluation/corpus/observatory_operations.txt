@@ -1,0 +1,42 @@
+SMALL OBSERVATORY OPERATIONS MANUAL
+
+Purpose
+This manual describes a repeatable observing session for a small, staffed
+observatory. The operator is responsible for equipment checks, weather
+monitoring, visitor safety, and a complete session log.
+
+Opening checks
+1. Confirm that the weather forecast and all-sky camera show no approaching
+   lightning or unsafe wind.
+2. Inspect the dome path and observing floor for water, loose cables, or
+   objects that could obstruct movement.
+3. Switch on the mount and control computer, then verify the local time and
+   location settings before slewing the telescope.
+4. Record the instrument, operator, start time, and sky conditions in the log.
+
+Focusing and calibration
+Point the telescope at a bright, isolated star above the horizon. Capture a
+short exposure, adjust focus until the star image is smallest, and record the
+focus position. If the detector has a dust pattern, take a flat-field frame
+using an evenly illuminated panel. Calibration frames should be labelled with
+the instrument, filter, exposure, and date.
+
+Weather interruption
+If clouds arrive, pause long exposures and save the current sequence. If
+lightning is detected nearby, close the dome and move visitors indoors. Do
+not resume observing until the all-sky camera and local forecast show that
+the hazard has passed. Record the interruption and restart time in the log.
+
+Closing procedure
+1. Stop exposures and save image files with their observation metadata.
+2. Park the telescope in its marked home position before closing the dome.
+3. Turn off instrument power using the equipment sequence; do not disconnect
+   active storage devices.
+4. Confirm the dome is closed, secure the entrance, and record the end time,
+   unresolved faults, and next operator handoff.
+
+Worked example
+On a partly cloudy evening, an operator completed the opening checks and
+focused on a bright star. When clouds covered the field, the operator paused
+the sequence, saved the images, and waited for conditions to clear. The log
+contained both the interruption and the restart time.
