@@ -1615,7 +1615,9 @@ def generate_response(
             error_message = "LLM provider failed; extractive fallback used."
             fallback_reason = error_message
         else:
-            if _has_evidence_vocabulary(candidate, generation_sources):
+            if isinstance(candidate, str) and _has_evidence_vocabulary(
+                candidate, generation_sources
+            ):
                 answer = candidate
                 generation_mode = "llm"
                 fallback_reason = None
@@ -1696,9 +1698,9 @@ def generate_response(
                 selected_passages=generation_sources,
                 selected_sentences=tuple(selected_sentences),
                 mean_relevance=mean_relevance,
-                answer_coverage=(
-                    answer_coverage if extractive_available else 0.0
-                ),
+               answer_coverage=(
+                   answer_coverage if extractive_available else 0.0
+               ),
             )
             if include_diagnostics
             else GenerationDiagnostics()

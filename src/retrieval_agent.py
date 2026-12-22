@@ -545,18 +545,9 @@ def retrieve(
 
         search_function = search_chunks
 
-        candidates = search_function(
-            query_understanding.original_query.strip(), None
-        )
-
-        print("\n--- TOP RETRIEVAL CANDIDATES ---")
-        for item in sorted(candidates, key=lambda x: x["distance"])[:12]:
-            print(
-                f"Chunk: {item['chunk_index']} | "
-                f"Distance: {item['distance']:.4f} | "
-                f"Text: {item['text'][:180]}"
-            )
-        print("--- END CANDIDATES ---\n")
+    candidates = search_function(
+        query_understanding.original_query.strip(), None
+    )
     
     if not candidates:
         return RetrievalResponse(
